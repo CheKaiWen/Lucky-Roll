@@ -66,6 +66,7 @@ namespace LuckyNumber
 
         const string StoryEnding = "After the last toll, the die fell quiet.\nThis time, did luck choose you, or did you catch it?";
         const string BackdropRegion = "china";
+        const string OpeningCutscene = "opening_malaysia";
 
         enum StartMode { Menu, NewGame, LoadGame }
 
@@ -83,6 +84,7 @@ namespace LuckyNumber
 
         Camera gameCamera;
         Hud hud;
+        CutscenePlayer cutscenes;
         Room room;
         LuckMeter meter;
         LevelRules region;
@@ -104,6 +106,7 @@ namespace LuckyNumber
         public bool Ended { get; private set; }
         public bool Won { get; private set; }
         public int RoomsEntered { get; private set; }
+        public CutscenePlayer Cutscenes => cutscenes;
         public bool PlayerHasControl => running && !Ended && !paused && !choosing;
 
         public static Color FortuneColor(Fortune fortune, Color normal)
@@ -143,6 +146,8 @@ namespace LuckyNumber
             hud = gameObject.AddComponent<Hud>();
             hud.Init(meter);
             hud.RefreshRules();
+
+            cutscenes = gameObject.AddComponent<CutscenePlayer>();
         }
 
         void Start()
@@ -234,6 +239,9 @@ namespace LuckyNumber
                 var menu = new MenuResult();
                 yield return ShowMainMenu(menu);
                 mode = menu.Mode;
+
+                // Only from the menu: a retry after dying goes straight back to the action.
+                if (mode == StartMode.NewGame) yield return cutscenes.Play(OpeningCutscene);
             }
 
             SaveData save = mode == StartMode.LoadGame ? SaveGame.Load() : null;

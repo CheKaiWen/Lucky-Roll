@@ -34,3 +34,18 @@ PlayMode 测试在项目的隔离副本中通过:12 个房间打通并胜利;受
 - **地区规则**:夜市幸运 8、18,诅咒 4、14,爆点 20;赌场幸运 7、21,诅咒 13,爆点 21;古寺暂不变,等用户试玩后再定。
 - **过场文案**:`CUTSCENE_PROMPTS_FOR_CODEX.md` 中陈伯 L09、Danny L08 已按新规则更新,生成配音时请使用新台词。
 - **怪物**:普通敌人改为有预兆的攻击,接触本身不再扣血。扣血飘字会写明原因。
+
+## 开场动画接入(2026-11-06)
+
+`opening_malaysia` 已接入:主菜单选 New Game 后播放,播完进入第一房。Enter 或 Esc 跳过;读档和死亡后的 New Run 不播放。Claude 的审片结果:12 个镜头的图层位置、口型替换、雨区、地图金光和结尾标题都已在 Unity 实机渲染中核对,没有发现接入问题。是否通过检查点二由用户决定。
+
+- **无需改动的约定**:`cutscene.json` 格式可用。把声音放进 `voice/`、`music/`、`sfx/`,再在 JSON 里填路径,`CutscenePackBuilder` 会自动打包。其他地区的文件夹结构相同,放进来也会自动生成。
+- **已验证的声音通道**:在隔离副本中用临时音频确认过 voice、music、ambience 都能播放。真实配音和配乐仍然缺失,所以目前沿用菜单音乐,这只是临时安排,不算本段配乐。
+- **给后续镜头的建议**:字幕带占画面底部约 18%。S07 的发光骰子正好落在字幕后面。之后的镜头请把关键道具放在画面上方 80% 以内。
+- **Cutscene 贴图**:`Assets/Editor/CutscenePackBuilder.cs` 只给 WebGL 平台加压缩覆盖,没有改 Codex 的导入器和原图。这项压缩尚未在实际 WebGL 构建中验证。
+
+## 中文字体(2026-11-06)
+
+全部 UI、字幕和世界文字已改用 `Assets/Resources/Fonts/NotoSansSC-Regular.otf`(8.3 MB,SIL OFL 1.1,许可证在同目录 `NotoSansSC-LICENSE.txt`,发布时需附带并在 itch 署名)。来源:notofonts/noto-cjk。
+
+本机 Unity 尚未安装 WebGL Build Support,所以字体和 Cutscene 贴图压缩都还没有在实际 WebGL 构建中验证。

@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4e4301d64d1f1f4a962df3f686ec910, type: 3}
+  m_Name: opening_malaysia
+  m_EditorClassIdentifier: Assembly-CSharp::LuckyNumber.CutscenePack
+  timeline: {fileID: 4900000, guid: bd67e1eab20842f49ae5f0008e3e34e1, type: 3}
+  entries:
+  - file: images/1080p/s01_bg_v02.png
+    asset: {fileID: 2800000, guid: fbec03a26efb9c740bef7af68b401615, type: 3}
+  - file: images/1080p/s02_bg.png
+    asset: {fileID: 2800000, guid: 9d75fc466e3f5194fb44c080c6ec6a96, type: 3}
+  - file: images/1080p/s02_char.png
+    asset: {fileID: 2800000, guid: 6e8c628cb05125544a4023248f4afd86, type: 3}
+  - file: images/1080p/s02_char_blink.png
+    asset: {fileID: 2800000, guid: 1a32d480cfe3ebb48bedd9e1441dee07, type: 3}
+  - file: images/1080p/s02_char_mouth_open.png
+    asset: {fileID: 2800000, guid: 84a5bdb76ecaea645aa93764266c6228, type: 3}
+  - file: images/1080p/s03_bg.png
+    asset: {fileID: 2800000, guid: fcf6e7dc7d4d6854582c2db183265465, type: 3}
+  - file: images/1080p/s03_hand.png
+    asset: {fileID: 2800000, guid: 3c72d7fd8732ae244a30b24a69f8f605, type: 3}
+  - file: images/1080p/s04_bg.png
+    asset: {fileID: 2800000, guid: cc5dc9f206921fa47961c4e1416e00be, type: 3}
+  - file: images/1080p/s04_char.png
+    asset: {fileID: 2800000, guid: b74976061fce7004a9b4bbd199dc2f06, type: 3}
+  - file: images/1080p/s05_bg.png
+    asset: {fileID: 2800000, guid: b11a6c60c044d6249befdb75d85c25e1, type: 3}
+  - file: images/1080p/s06_bg.png
+    asset: {fileID: 2800000, guid: 8a7130737b1b46644bfb2a9f004641e7, type: 3}
+  - file: images/1080p/s07_bg.png
+    asset: {fileID: 2800000, guid: ab837139b5a74a945baba487d9202db3, type: 3}
+  - file: images/1080p/s07_char.png
+    asset: {fileID: 2800000, guid: 39c01169617ba3744ba96fb245b568a7, type: 3}
+  - file: images/1080p/s07_char_blink.png
+    asset: {fileID: 2800000, guid: 8b657f5205dc6c74faa8a0202b09d489, type: 3}
+  - file: images/1080p/s07_char_mouth_open.png
+    asset: {fileID: 2800000, guid: 408e6809afedb144f82dcf022c8ccb39, type: 3}
+  - file: images/1080p/s07_hero.png
+    asset: {fileID: 2800000, guid: 15106fbd93fd6f34799bea76aa22ac89, type: 3}
+  - file: images/1080p/s08a_char.png
+    asset: {fileID: 2800000, guid: eb9d03fa82cb0b54094e5d45044924dd, type: 3}
+  - file: images/1080p/s08b_char.png
+    asset: {fileID: 2800000, guid: 58b6b8b3a48f4c842a7b6b35e8de53a5, type: 3}
+  - file: images/1080p/s09_bg_v02.png
+    asset: {fileID: 2800000, guid: d240869f6f4c403449c5ee493900671a, type: 3}
+  - file: images/1080p/s10_bg_v02.png
+    asset: {fileID: 2800000, guid: 07f26a32542a7e044a97eae8b52d99f4, type: 3}
+  - file: images/1080p/s10_char.png
+    asset: {fileID: 2800000, guid: 9c6981e87574e4742beeae68c4addf9e, type: 3}
+  - file: images/1080p/s10_char_blink.png
+    asset: {fileID: 2800000, guid: 7b72dfded1b623048bfab921968daaca, type: 3}
+  - file: images/1080p/s10_char_mouth_open.png
+    asset: {fileID: 2800000, guid: 26827740fafdc8f45aa3cf9c241ad498, type: 3}
+  - file: images/1080p/s11_bg.png
+    asset: {fileID: 2800000, guid: 0e3be01550c19ac41a0e9126e8a6b0f1, type: 3}
+  - file: images/1080p/s11_char.png
+    asset: {fileID: 2800000, guid: b16defae94fd94749add59346ea73bf5, type: 3}

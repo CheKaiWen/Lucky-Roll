@@ -11,7 +11,7 @@ namespace LuckyNumber
 {
     /// <summary>
     /// All screen UI: hearts, the number track, banners, and the menu and upgrade screens.
-    /// English only for now: the built-in font has no Chinese glyphs on WebGL.
+    /// English for now, though the bundled font can also show Chinese.
     /// </summary>
     public class Hud : MonoBehaviour
     {
@@ -39,7 +39,8 @@ namespace LuckyNumber
         const float PageBodyY = -5f;
         const float PageButtonY = -300f;
         static readonly Vector2 PageBodySize = new Vector2(1080f, 480f);
-        const int PageFontSize = 24;
+        const int PageFontSize = 22;
+        const float PageLineSpacing = 0.85f;
         const int MenuBodyFontSize = 24;
 
         static readonly Color CellNormal = new Color(0.16f, 0.15f, 0.22f, 0.9f);
@@ -239,6 +240,7 @@ namespace LuckyNumber
             screenBody.rectTransform.sizeDelta = PageBodySize;
             screenBody.fontSize = PageFontSize;
             screenBody.alignment = TextAnchor.UpperLeft;
+            screenBody.lineSpacing = PageLineSpacing;
             screenBody.fontStyle = FontStyle.Normal;
 
             onChoice = _ => onClose();

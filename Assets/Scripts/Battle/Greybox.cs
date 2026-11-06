@@ -6,6 +6,9 @@ namespace LuckyNumber
     public static class Greybox
     {
         const int TextureSize = 32;
+
+        // Bundled because a WebGL build has no system font to fall back on for Chinese.
+        const string FontResource = "Fonts/NotoSansSC-Regular";
         const int WorldFontSize = 64;
         const float WorldCharacterSize = 0.06f;
 
@@ -17,7 +20,7 @@ namespace LuckyNumber
         public static Sprite Circle => circle ? circle : circle = MakeCircle();
         public static Sprite Square => square ? square : square = MakeSquare();
         public static Sprite Triangle => triangle ? triangle : triangle = MakeTriangle();
-        public static Font Font => font ? font : font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        public static Font Font => font ? font : font = Resources.Load<Font>(FontResource);
 
         public static SpriteRenderer AddSprite(GameObject target, Sprite sprite, Color color, int sortingOrder)
         {
