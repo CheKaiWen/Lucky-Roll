@@ -1,0 +1,1 @@
+Preview 3: readable world labels, fixed-size render capture, room label and HUD prefab.

@@ -1,0 +1,1653 @@
+fileFormatVersion: 2
+guid: ca9cdb15946a91041b584ece1fa825f8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2460342456199162208
+    second: Hero_China_hurt_v01_0
+  - first:
+      213: 3605207994684642464
+    second: Hero_China_hurt_v01_1
+  - first:
+      213: 3643313401055556149
+    second: Hero_China_hurt_v01_2
+  - first:
+      213: 2941684697257598996
+    second: Hero_China_hurt_v01_3
+  - first:
+      213: 5470307236132367088
+    second: Hero_China_hurt_v01_4
+  - first:
+      213: 574257944064042211
+    second: Hero_China_hurt_v01_5
+  - first:
+      213: -2520787523955352853
+    second: Hero_China_hurt_v01_6
+  - first:
+      213: 4494428177358375468
+    second: Hero_China_hurt_v01_7
+  - first:
+      213: -6470391148963553990
+    second: Hero_China_hurt_v01_8
+  - first:
+      213: -2733076536398337829
+    second: Hero_China_hurt_v01_9
+  - first:
+      213: -6457434390375492102
+    second: Hero_China_hurt_v01_10
+  - first:
+      213: -6594181125480473674
+    second: Hero_China_hurt_v01_11
+  - first:
+      213: 321621768177707967
+    second: Hero_China_hurt_v01_12
+  - first:
+      213: 6497761171834642007
+    second: Hero_China_hurt_v01_13
+  - first:
+      213: 3776080970127533229
+    second: Hero_China_hurt_v01_14
+  - first:
+      213: -6570151779370294117
+    second: Hero_China_hurt_v01_15
+  - first:
+      213: -3379556954897535663
+    second: Hero_China_hurt_v01_16
+  - first:
+      213: -6521080959944061064
+    second: Hero_China_hurt_v01_17
+  - first:
+      213: 1351937791583174885
+    second: Hero_China_hurt_v01_18
+  - first:
+      213: 6822256208932772953
+    second: Hero_China_hurt_v01_19
+  - first:
+      213: 8787982663186374491
+    second: Hero_China_hurt_v01_20
+  - first:
+      213: 6357453631700145420
+    second: Hero_China_hurt_v01_21
+  - first:
+      213: -5490862871149560933
+    second: Hero_China_hurt_v01_22
+  - first:
+      213: 4928078142674804245
+    second: Hero_China_hurt_v01_23
+  - first:
+      213: -5396010787678261197
+    second: Hero_China_hurt_v01_24
+  - first:
+      213: 2411023298069431562
+    second: Hero_China_hurt_v01_25
+  - first:
+      213: -1919561273964371962
+    second: Hero_China_hurt_v01_26
+  - first:
+      213: -4635874573850332135
+    second: Hero_China_hurt_v01_27
+  - first:
+      213: -1676966086041942555
+    second: Hero_China_hurt_v01_28
+  - first:
+      213: -4809635538942149330
+    second: Hero_China_hurt_v01_29
+  - first:
+      213: -3153345937592682406
+    second: Hero_China_hurt_v01_30
+  - first:
+      213: -2759181637776119654
+    second: Hero_China_hurt_v01_31
+  - first:
+      213: 2118660214731177404
+    second: Hero_China_hurt_v01_32
+  - first:
+      213: 2733962100860449593
+    second: Hero_China_hurt_v01_33
+  - first:
+      213: 7741668947581577567
+    second: Hero_China_hurt_v01_34
+  - first:
+      213: -1164862515268294924
+    second: Hero_China_hurt_v01_35
+  - first:
+      213: 8696715830566387271
+    second: Hero_China_hurt_v01_36
+  - first:
+      213: -5895262787234235629
+    second: Hero_China_hurt_v01_37
+  - first:
+      213: 4998239571320020201
+    second: Hero_China_hurt_v01_38
+  - first:
+      213: -5559831163075364739
+    second: Hero_China_hurt_v01_39
+  - first:
+      213: 484571473779238510
+    second: Hero_China_hurt_v01_40
+  - first:
+      213: 5169094190534356791
+    second: Hero_China_hurt_v01_41
+  - first:
+      213: 2747402729880149978
+    second: Hero_China_hurt_v01_42
+  - first:
+      213: 3426791753586248875
+    second: Hero_China_hurt_v01_43
+  - first:
+      213: -3483889677075510092
+    second: Hero_China_hurt_v01_44
+  - first:
+      213: 7106277812597997343
+    second: Hero_China_hurt_v01_45
+  - first:
+      213: 8873529835259772790
+    second: Hero_China_hurt_v01_46
+  - first:
+      213: 6761529685229852185
+    second: Hero_China_hurt_v01_47
+  - first:
+      213: 7240114377153710720
+    second: Hero_China_hurt_v01_48
+  - first:
+      213: -2133938981771554306
+    second: Hero_China_hurt_v01_49
+  - first:
+      213: 6064271249662139221
+    second: Hero_China_hurt_v01_50
+  - first:
+      213: -7235843617256754522
+    second: Hero_China_hurt_v01_51
+  - first:
+      213: 5650319894370126200
+    second: Hero_China_hurt_v01_52
+  - first:
+      213: 8325264741003513301
+    second: Hero_China_hurt_v01_53
+  - first:
+      213: 7822904955637135649
+    second: Hero_China_hurt_v01_54
+  - first:
+      213: -6846120580246519565
+    second: Hero_China_hurt_v01_55
+  - first:
+      213: -7436625330461857690
+    second: Hero_China_hurt_v01_56
+  - first:
+      213: -2843106460183034057
+    second: Hero_China_hurt_v01_57
+  - first:
+      213: 6750751988305291666
+    second: Hero_China_hurt_v01_58
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 378
+        width: 878
+        height: 509
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069209fad64e42220800000000000000
+      internalID: 2460342456199162208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 870
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a49398e195480230800000000000000
+      internalID: 3605207994684642464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_2
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 823
+        width: 44
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53236533c36af8230800000000000000
+      internalID: 3643313401055556149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_3
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 437
+        width: 541
+        height: 450
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410ed3d75a6f2d820800000000000000
+      internalID: 2941684697257598996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_4
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 432
+        width: 444
+        height: 439
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fa2be5c27f6aeb40800000000000000
+      internalID: 5470307236132367088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_5
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 857
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4226dbe8c28f700800000000000000
+      internalID: 574257944064042211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_6
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 870
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea97684a1d540dd0800000000000000
+      internalID: -2520787523955352853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_7
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 615
+        width: 109
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ac3f36d9a6f5e30800000000000000
+      internalID: 4494428177358375468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 396
+        height: 456
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d1238188d8436a0800000000000000
+      internalID: -6470391148963553990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 361
+        width: 39
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd8a500ee59221ad0800000000000000
+      internalID: -2733076536398337829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_10
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 0
+        width: 648
+        height: 496
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af5174982a59266a0800000000000000
+      internalID: -6457434390375492102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_11
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 436
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb962f2433cc74a0800000000000000
+      internalID: -6594181125480473674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_12
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 453
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbe34c4b41a67400800000000000000
+      internalID: 321621768177707967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_13
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 420
+        width: 45
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e9782fb5fac2a50800000000000000
+      internalID: 6497761171834642007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_14
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 436
+        width: 40
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da46093c2a5576430800000000000000
+      internalID: 3776080970127533229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_15
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 426
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b94ab3e44c122d4a0800000000000000
+      internalID: -6570151779370294117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_16
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 0
+        width: 439
+        height: 445
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15da12dead66911d0800000000000000
+      internalID: -3379556954897535663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_17
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 426
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f88f6ca677085a0800000000000000
+      internalID: -6521080959944061064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_18
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 440
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e0cdb1324c03c210800000000000000
+      internalID: 1351937791583174885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_19
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 442
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c142c40e58dae50800000000000000
+      internalID: 6822256208932772953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_20
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 384
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5fd383ebaf25f970800000000000000
+      internalID: 8787982663186374491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_21
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 0
+        width: 444
+        height: 450
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05118115663a3850800000000000000
+      internalID: 6357453631700145420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_22
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 368
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9bbfbe7f498cc3b0800000000000000
+      internalID: -5490862871149560933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_23
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 378
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e9f7fe5fc046440800000000000000
+      internalID: 4928078142674804245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_24
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 358
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330f24427c48d15b0800000000000000
+      internalID: -5396010787678261197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_25
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 378
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a058e9a5aeca57120800000000000000
+      internalID: 2411023298069431562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_26
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 376
+        width: 21
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600e1cc01395c55e0800000000000000
+      internalID: -1919561273964371962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_27
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 378
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 914b26213a01aafb0800000000000000
+      internalID: -4635874573850332135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_28
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 340
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5c71dca383ab8e0800000000000000
+      internalID: -1676966086041942555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_29
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 358
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d324ab5fdb04db0800000000000000
+      internalID: -4809635538942149330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_30
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 303
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58fddfa3901d34d0800000000000000
+      internalID: -3153345937592682406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_31
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 261
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98e2915bea65b9d0800000000000000
+      internalID: -2759181637776119654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_32
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 265
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbdfdca7d3ef66d10800000000000000
+      internalID: 2118660214731177404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_33
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 261
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 933fa2bab0cf0f520800000000000000
+      internalID: 2733962100860449593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59a54504eeef6b60800000000000000
+      internalID: 7741668947581577567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_35
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 248
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6e34dc6b395dfe0800000000000000
+      internalID: -1164862515268294924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_36
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 168
+        width: 21
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74efc6188f0f0b870800000000000000
+      internalID: 8696715830566387271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_37
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 192
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31bf25dbab1df2ea0800000000000000
+      internalID: -5895262787234235629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_38
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 194
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ec94d688605d5540800000000000000
+      internalID: 4998239571320020201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_39
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 196
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78feb1b30387d2b0800000000000000
+      internalID: -5559831163075364739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_40
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 188
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6626e2203b89b600800000000000000
+      internalID: 484571473779238510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_41
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 82
+        width: 49
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fe55d77cf4cb740800000000000000
+      internalID: 5169094190534356791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_42
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 148
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adfd179f93cb02620800000000000000
+      internalID: 2747402729880149978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_43
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 135
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac0fb7a1f86e8f20800000000000000
+      internalID: 3426791753586248875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_44
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 100
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc83411cccb6afc0800000000000000
+      internalID: -3483889677075510092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 45
+        width: 21
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1fb42715029e9260800000000000000
+      internalID: 7106277812597997343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_46
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 0
+        width: 124
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f3d760f5c152b70800000000000000
+      internalID: 8873529835259772790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_47
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 65
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9165262bc67c5dd50800000000000000
+      internalID: 6761529685229852185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_48
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 15
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a027f8aad0a7460800000000000000
+      internalID: 7240114377153710720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_49
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 0
+        width: 28
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef1d52b5dc9b262e0800000000000000
+      internalID: -2133938981771554306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_50
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 7
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55bd9b9529e982450800000000000000
+      internalID: 6064271249662139221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_51
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 11
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a23227319e159b90800000000000000
+      internalID: -7235843617256754522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_52
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 0
+        width: 76
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879014bd108f96e40800000000000000
+      internalID: 5650319894370126200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_53
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 7
+        width: 23
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd499c3c28498370800000000000000
+      internalID: 8325264741003513301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_54
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 7
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 129f4601c9a809c60800000000000000
+      internalID: 7822904955637135649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_55
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 11
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f04ae4ca91bdf0a0800000000000000
+      internalID: -6846120580246519565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_56
+      rect:
+        serializedVersion: 2
+        x: 1661
+        y: 7
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6682622b9accbc890800000000000000
+      internalID: -7436625330461857690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_57
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 18
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7370c26ecb14b88d0800000000000000
+      internalID: -2843106460183034057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_hurt_v01_58
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 17
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299e2b59a2d7fad50800000000000000
+      internalID: 6750751988305291666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hero_China_hurt_v01_0: 2460342456199162208
+      Hero_China_hurt_v01_1: 3605207994684642464
+      Hero_China_hurt_v01_10: -6457434390375492102
+      Hero_China_hurt_v01_11: -6594181125480473674
+      Hero_China_hurt_v01_12: 321621768177707967
+      Hero_China_hurt_v01_13: 6497761171834642007
+      Hero_China_hurt_v01_14: 3776080970127533229
+      Hero_China_hurt_v01_15: -6570151779370294117
+      Hero_China_hurt_v01_16: -3379556954897535663
+      Hero_China_hurt_v01_17: -6521080959944061064
+      Hero_China_hurt_v01_18: 1351937791583174885
+      Hero_China_hurt_v01_19: 6822256208932772953
+      Hero_China_hurt_v01_2: 3643313401055556149
+      Hero_China_hurt_v01_20: 8787982663186374491
+      Hero_China_hurt_v01_21: 6357453631700145420
+      Hero_China_hurt_v01_22: -5490862871149560933
+      Hero_China_hurt_v01_23: 4928078142674804245
+      Hero_China_hurt_v01_24: -5396010787678261197
+      Hero_China_hurt_v01_25: 2411023298069431562
+      Hero_China_hurt_v01_26: -1919561273964371962
+      Hero_China_hurt_v01_27: -4635874573850332135
+      Hero_China_hurt_v01_28: -1676966086041942555
+      Hero_China_hurt_v01_29: -4809635538942149330
+      Hero_China_hurt_v01_3: 2941684697257598996
+      Hero_China_hurt_v01_30: -3153345937592682406
+      Hero_China_hurt_v01_31: -2759181637776119654
+      Hero_China_hurt_v01_32: 2118660214731177404
+      Hero_China_hurt_v01_33: 2733962100860449593
+      Hero_China_hurt_v01_34: 7741668947581577567
+      Hero_China_hurt_v01_35: -1164862515268294924
+      Hero_China_hurt_v01_36: 8696715830566387271
+      Hero_China_hurt_v01_37: -5895262787234235629
+      Hero_China_hurt_v01_38: 4998239571320020201
+      Hero_China_hurt_v01_39: -5559831163075364739
+      Hero_China_hurt_v01_4: 5470307236132367088
+      Hero_China_hurt_v01_40: 484571473779238510
+      Hero_China_hurt_v01_41: 5169094190534356791
+      Hero_China_hurt_v01_42: 2747402729880149978
+      Hero_China_hurt_v01_43: 3426791753586248875
+      Hero_China_hurt_v01_44: -3483889677075510092
+      Hero_China_hurt_v01_45: 7106277812597997343
+      Hero_China_hurt_v01_46: 8873529835259772790
+      Hero_China_hurt_v01_47: 6761529685229852185
+      Hero_China_hurt_v01_48: 7240114377153710720
+      Hero_China_hurt_v01_49: -2133938981771554306
+      Hero_China_hurt_v01_5: 574257944064042211
+      Hero_China_hurt_v01_50: 6064271249662139221
+      Hero_China_hurt_v01_51: -7235843617256754522
+      Hero_China_hurt_v01_52: 5650319894370126200
+      Hero_China_hurt_v01_53: 8325264741003513301
+      Hero_China_hurt_v01_54: 7822904955637135649
+      Hero_China_hurt_v01_55: -6846120580246519565
+      Hero_China_hurt_v01_56: -7436625330461857690
+      Hero_China_hurt_v01_57: -2843106460183034057
+      Hero_China_hurt_v01_58: 6750751988305291666
+      Hero_China_hurt_v01_6: -2520787523955352853
+      Hero_China_hurt_v01_7: 4494428177358375468
+      Hero_China_hurt_v01_8: -6470391148963553990
+      Hero_China_hurt_v01_9: -2733076536398337829
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

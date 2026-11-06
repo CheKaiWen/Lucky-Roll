@@ -1,0 +1,2199 @@
+fileFormatVersion: 2
+guid: 8e0e848a56b59934f8a25669b92f724f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4058227389512134056
+    second: Hero_China_idle_v01_0
+  - first:
+      213: -6128414046637943407
+    second: Hero_China_idle_v01_1
+  - first:
+      213: 395279544690271819
+    second: Hero_China_idle_v01_2
+  - first:
+      213: -4438944120692447169
+    second: Hero_China_idle_v01_3
+  - first:
+      213: 4372693033797658700
+    second: Hero_China_idle_v01_4
+  - first:
+      213: 3208917987526980959
+    second: Hero_China_idle_v01_5
+  - first:
+      213: -7863136250773703262
+    second: Hero_China_idle_v01_6
+  - first:
+      213: 7465758625637755637
+    second: Hero_China_idle_v01_7
+  - first:
+      213: 1858332683915650596
+    second: Hero_China_idle_v01_8
+  - first:
+      213: 7956685179247140224
+    second: Hero_China_idle_v01_9
+  - first:
+      213: -670011014811713461
+    second: Hero_China_idle_v01_10
+  - first:
+      213: -1761507207815134621
+    second: Hero_China_idle_v01_11
+  - first:
+      213: -2479117649831893823
+    second: Hero_China_idle_v01_12
+  - first:
+      213: 8717082765543729558
+    second: Hero_China_idle_v01_13
+  - first:
+      213: -6377281767989091799
+    second: Hero_China_idle_v01_14
+  - first:
+      213: -4033150851429749280
+    second: Hero_China_idle_v01_15
+  - first:
+      213: -6339464244779357048
+    second: Hero_China_idle_v01_16
+  - first:
+      213: -3938672448886704385
+    second: Hero_China_idle_v01_17
+  - first:
+      213: 8097616549464674933
+    second: Hero_China_idle_v01_18
+  - first:
+      213: -8657277994714462699
+    second: Hero_China_idle_v01_19
+  - first:
+      213: 8946580598858940339
+    second: Hero_China_idle_v01_20
+  - first:
+      213: -2399050641868303274
+    second: Hero_China_idle_v01_21
+  - first:
+      213: 2321733929893736785
+    second: Hero_China_idle_v01_22
+  - first:
+      213: -8364361204957549414
+    second: Hero_China_idle_v01_23
+  - first:
+      213: 7946318132422219092
+    second: Hero_China_idle_v01_24
+  - first:
+      213: -6878149754540613823
+    second: Hero_China_idle_v01_25
+  - first:
+      213: -924108496942061611
+    second: Hero_China_idle_v01_26
+  - first:
+      213: -5880166085498411403
+    second: Hero_China_idle_v01_27
+  - first:
+      213: -5795287151340936262
+    second: Hero_China_idle_v01_28
+  - first:
+      213: -8018901663606649682
+    second: Hero_China_idle_v01_29
+  - first:
+      213: -774120175490822282
+    second: Hero_China_idle_v01_30
+  - first:
+      213: -468884283486239370
+    second: Hero_China_idle_v01_31
+  - first:
+      213: -5184604142776816441
+    second: Hero_China_idle_v01_32
+  - first:
+      213: 7156290240832246682
+    second: Hero_China_idle_v01_33
+  - first:
+      213: 3208146355369299342
+    second: Hero_China_idle_v01_34
+  - first:
+      213: -6625645861748036573
+    second: Hero_China_idle_v01_35
+  - first:
+      213: -5440033081549451590
+    second: Hero_China_idle_v01_36
+  - first:
+      213: -4611893940073868437
+    second: Hero_China_idle_v01_37
+  - first:
+      213: -7429141821577600959
+    second: Hero_China_idle_v01_38
+  - first:
+      213: 3013510968477369431
+    second: Hero_China_idle_v01_39
+  - first:
+      213: 20957637474673985
+    second: Hero_China_idle_v01_40
+  - first:
+      213: 663542586488812978
+    second: Hero_China_idle_v01_41
+  - first:
+      213: 6410352858079424861
+    second: Hero_China_idle_v01_42
+  - first:
+      213: 5494900706674370593
+    second: Hero_China_idle_v01_43
+  - first:
+      213: -1376063196816998008
+    second: Hero_China_idle_v01_44
+  - first:
+      213: -5790139379851817080
+    second: Hero_China_idle_v01_45
+  - first:
+      213: -3732311587899259855
+    second: Hero_China_idle_v01_46
+  - first:
+      213: 3187180981724740171
+    second: Hero_China_idle_v01_47
+  - first:
+      213: -5442958868139925333
+    second: Hero_China_idle_v01_48
+  - first:
+      213: 21423484092838132
+    second: Hero_China_idle_v01_49
+  - first:
+      213: 4118556294511349406
+    second: Hero_China_idle_v01_50
+  - first:
+      213: -7835719902156811794
+    second: Hero_China_idle_v01_51
+  - first:
+      213: -5408731659188436717
+    second: Hero_China_idle_v01_52
+  - first:
+      213: -5808059701967362987
+    second: Hero_China_idle_v01_53
+  - first:
+      213: 6655880587245665702
+    second: Hero_China_idle_v01_54
+  - first:
+      213: 4926904831084851910
+    second: Hero_China_idle_v01_55
+  - first:
+      213: 7830670355550122514
+    second: Hero_China_idle_v01_56
+  - first:
+      213: 4342751461281346801
+    second: Hero_China_idle_v01_57
+  - first:
+      213: 8795804708208468074
+    second: Hero_China_idle_v01_58
+  - first:
+      213: 448385828353825578
+    second: Hero_China_idle_v01_59
+  - first:
+      213: -8596446815655114549
+    second: Hero_China_idle_v01_60
+  - first:
+      213: 8068286890753981736
+    second: Hero_China_idle_v01_61
+  - first:
+      213: -8122642570511253221
+    second: Hero_China_idle_v01_62
+  - first:
+      213: -1715713258292866
+    second: Hero_China_idle_v01_63
+  - first:
+      213: -5096050250432871591
+    second: Hero_China_idle_v01_64
+  - first:
+      213: 5026812256260696688
+    second: Hero_China_idle_v01_65
+  - first:
+      213: -8174323875221590181
+    second: Hero_China_idle_v01_66
+  - first:
+      213: -4913454240007337324
+    second: Hero_China_idle_v01_67
+  - first:
+      213: -2977913577414804424
+    second: Hero_China_idle_v01_68
+  - first:
+      213: 9125171740622619867
+    second: Hero_China_idle_v01_69
+  - first:
+      213: -3289724142229723444
+    second: Hero_China_idle_v01_70
+  - first:
+      213: 2302291396446722335
+    second: Hero_China_idle_v01_71
+  - first:
+      213: -8133274387675054688
+    second: Hero_China_idle_v01_72
+  - first:
+      213: -883768404958791345
+    second: Hero_China_idle_v01_73
+  - first:
+      213: 788060025598856504
+    second: Hero_China_idle_v01_74
+  - first:
+      213: 6274557065166343520
+    second: Hero_China_idle_v01_75
+  - first:
+      213: 269467156502554736
+    second: Hero_China_idle_v01_76
+  - first:
+      213: 3587393740072660940
+    second: Hero_China_idle_v01_77
+  - first:
+      213: -4483454731926723494
+    second: Hero_China_idle_v01_78
+  - first:
+      213: -4957167575540490307
+    second: Hero_China_idle_v01_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_0
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 741
+        width: 84
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8525e5ec0b74ea7c0800000000000000
+      internalID: -4058227389512134056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_1
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 878
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19591a1f4ef73faa0800000000000000
+      internalID: -6128414046637943407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_2
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 297
+        width: 501
+        height: 590
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b46ed30d6a05c7500800000000000000
+      internalID: 395279544690271819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_3
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 376
+        width: 427
+        height: 507
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f38615c37d3b562c0800000000000000
+      internalID: -4438944120692447169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 404
+        width: 493
+        height: 471
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48a55f852deeac30800000000000000
+      internalID: 4372693033797658700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_5
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 840
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5538e778ed588c20800000000000000
+      internalID: 3208917987526980959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_6
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 438
+        width: 334
+        height: 437
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5f2289d3780e290800000000000000
+      internalID: -7863136250773703262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_7
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 781
+        width: 42
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa62fb2ae3bb9760800000000000000
+      internalID: 7465758625637755637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_8
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 813
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4266a4beabf1ac910800000000000000
+      internalID: 1858332683915650596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_9
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 829
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d14a2a303db6e60800000000000000
+      internalID: 7956685179247140224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_10
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 811
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b408c8a2884a3b6f0800000000000000
+      internalID: -670011014811713461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_11
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 696
+        width: 52
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36283e0078edd87e0800000000000000
+      internalID: -1761507207815134621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_12
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 725
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c46e55e1a7689dd0800000000000000
+      internalID: -2479117649831893823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_13
+      rect:
+        serializedVersion: 2
+        x: 1709
+        y: 741
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699e9e5179c49f870800000000000000
+      internalID: 8717082765543729558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_14
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 709
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9226f6235085f77a0800000000000000
+      internalID: -6377281767989091799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_15
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 721
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed27fe4bae5708c0800000000000000
+      internalID: -4033150851429749280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_16
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 682
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ce2a77bd2b508a0800000000000000
+      internalID: -6339464244779357048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_17
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 668
+        width: 41
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff67d7596460759c0800000000000000
+      internalID: -3938672448886704385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_18
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 692
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5729a264953806070800000000000000
+      internalID: 8097616549464674933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_19
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 678
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5160d33388b2bd780800000000000000
+      internalID: -8657277994714462699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_20
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 684
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf736557a3a82c70800000000000000
+      internalID: 8946580598858940339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_21
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 644
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6545445e62cd4bed0800000000000000
+      internalID: -2399050641868303274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_22
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 607
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 151b94a45b4783020800000000000000
+      internalID: 2321733929893736785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_23
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 565
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c6275ecc1dbeb80800000000000000
+      internalID: -8364361204957549414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_24
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 559
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45595437d3ef64e60800000000000000
+      internalID: 7946318132422219092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_25
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 537
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f9aa08d37eb80a0800000000000000
+      internalID: -6878149754540613823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_26
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 479
+        width: 25
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d729d9d738ec23f0800000000000000
+      internalID: -924108496942061611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_27
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 491
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57661958914756ea0800000000000000
+      internalID: -5880166085498411403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_28
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 507
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab320f46a01039fa0800000000000000
+      internalID: -5795287151340936262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_29
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 471
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaccfe34c6327b090800000000000000
+      internalID: -8018901663606649682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_30
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 481
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f08664dc5c145f0800000000000000
+      internalID: -774120175490822282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_31
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 467
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6750a0a7a303e79f0800000000000000
+      internalID: -468884283486239370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_32
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 473
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cce4c850069c08b0800000000000000
+      internalID: -5184604142776816441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_33
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 473
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a939662fe00405360800000000000000
+      internalID: 7156290240832246682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_34
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 452
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d404bdc10a58c20800000000000000
+      internalID: 3208146355369299342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_35
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 457
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ca8f2613afc04a0800000000000000
+      internalID: -6625645861748036573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_36
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 23
+        width: 348
+        height: 437
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abe0fdf1cbe1184b0800000000000000
+      internalID: -5440033081549451590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_37
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 422
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63de1875e24fffb0800000000000000
+      internalID: -4611893940073868437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_38
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 444
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1406ed2efd266e890800000000000000
+      internalID: -7429141821577600959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_39
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 0
+        width: 503
+        height: 446
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75446d2724422d920800000000000000
+      internalID: 3013510968477369431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_40
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 446
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14562093cd47a4000800000000000000
+      internalID: 20957637474673985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 376
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b572018770653900800000000000000
+      internalID: 663542586488812978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_42
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 21
+        width: 433
+        height: 419
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d51fbbef5f526f850800000000000000
+      internalID: 6410352858079424861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_43
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 307
+        width: 48
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1286e59541fc14c40800000000000000
+      internalID: 5494900706674370593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_44
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 428
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8810c3d20dd37ece0800000000000000
+      internalID: -1376063196816998008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_45
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 426
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f8ee759ea45afa0800000000000000
+      internalID: -5790139379851817080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_46
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 376
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134c03ca26a243cc0800000000000000
+      internalID: -3732311587899259855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_47
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 374
+        width: 34
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a759a67342b3c20800000000000000
+      internalID: 3187180981724740171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_48
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 378
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba025795fb9b674b0800000000000000
+      internalID: -5442958868139925333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_49
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 372
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f074379b8c1c4000800000000000000
+      internalID: 21423484092838132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_50
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 370
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e4cc9f02d082930800000000000000
+      internalID: 4118556294511349406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_51
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 368
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee11c70b34ee14390800000000000000
+      internalID: -7835719902156811794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_52
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 380
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3110aa0763350f4b0800000000000000
+      internalID: -5408731659188436717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_53
+      rect:
+        serializedVersion: 2
+        x: 1701
+        y: 372
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55469f53970a56fa0800000000000000
+      internalID: -5808059701967362987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_54
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 362
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ad323631207e5c50800000000000000
+      internalID: 6655880587245665702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_55
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 309
+        width: 70
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c2f7fa07d1ef5440800000000000000
+      internalID: 4926904831084851910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_56
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 265
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2123fbf13312cac60800000000000000
+      internalID: 7830670355550122514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_57
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 319
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4bb75f17d844c30800000000000000
+      internalID: 4342751461281346801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_58
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 309
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60697aa7c9f01a70800000000000000
+      internalID: 8795804708208468074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_59
+      rect:
+        serializedVersion: 2
+        x: 1715
+        y: 299
+        width: 22
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b5955098cf83600800000000000000
+      internalID: 448385828353825578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 280
+        width: 5
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8c656ca2943b880800000000000000
+      internalID: -8596446815655114549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_61
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 259
+        width: 32
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82df455fd2058ff60800000000000000
+      internalID: 8068286890753981736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_62
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 225
+        width: 57
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1106332e93964f80800000000000000
+      internalID: -8122642570511253221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_63
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 239
+        width: 58
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e79f3b06197e9fff0800000000000000
+      internalID: -1715713258292866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_64
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 249
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95388691c413749b0800000000000000
+      internalID: -5096050250432871591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_65
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 223
+        width: 58
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07aaff62d13d2c540800000000000000
+      internalID: 5026812256260696688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_66
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 231
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f2c62beb7fe8e80800000000000000
+      internalID: -8174323875221590181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_67
+      rect:
+        serializedVersion: 2
+        x: 1709
+        y: 205
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ac93cb667efcbb0800000000000000
+      internalID: -4913454240007337324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_68
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 180
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83cb06601635ca6d0800000000000000
+      internalID: -2977913577414804424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_69
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 180
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd48e32d95f13ae70800000000000000
+      internalID: 9125171740622619867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_70
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 144
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6ee55825d8852d0800000000000000
+      internalID: -3289724142229723444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_71
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 166
+        width: 24
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1915a6b3d163ff10800000000000000
+      internalID: 2302291396446722335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_72
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 98
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad78dd490ec02f80800000000000000
+      internalID: -8133274387675054688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_73
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 92
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49b7be61593cb3f0800000000000000
+      internalID: -883768404958791345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_74
+      rect:
+        serializedVersion: 2
+        x: 1671
+        y: 80
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d418ffa60cfea00800000000000000
+      internalID: 788060025598856504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_75
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 65
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d48202864b31750800000000000000
+      internalID: 6274557065166343520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_76
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 63
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07828fd73f65db300800000000000000
+      internalID: 269467156502554736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_77
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 49
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccfad7a899bf8c130800000000000000
+      internalID: 3587393740072660940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_78
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 6
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54a6f8fca197c1c0800000000000000
+      internalID: -4483454731926723494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_idle_v01_79
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 31
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf13dfaa5a943bb0800000000000000
+      internalID: -4957167575540490307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hero_China_idle_v01_0: -4058227389512134056
+      Hero_China_idle_v01_1: -6128414046637943407
+      Hero_China_idle_v01_10: -670011014811713461
+      Hero_China_idle_v01_11: -1761507207815134621
+      Hero_China_idle_v01_12: -2479117649831893823
+      Hero_China_idle_v01_13: 8717082765543729558
+      Hero_China_idle_v01_14: -6377281767989091799
+      Hero_China_idle_v01_15: -4033150851429749280
+      Hero_China_idle_v01_16: -6339464244779357048
+      Hero_China_idle_v01_17: -3938672448886704385
+      Hero_China_idle_v01_18: 8097616549464674933
+      Hero_China_idle_v01_19: -8657277994714462699
+      Hero_China_idle_v01_2: 395279544690271819
+      Hero_China_idle_v01_20: 8946580598858940339
+      Hero_China_idle_v01_21: -2399050641868303274
+      Hero_China_idle_v01_22: 2321733929893736785
+      Hero_China_idle_v01_23: -8364361204957549414
+      Hero_China_idle_v01_24: 7946318132422219092
+      Hero_China_idle_v01_25: -6878149754540613823
+      Hero_China_idle_v01_26: -924108496942061611
+      Hero_China_idle_v01_27: -5880166085498411403
+      Hero_China_idle_v01_28: -5795287151340936262
+      Hero_China_idle_v01_29: -8018901663606649682
+      Hero_China_idle_v01_3: -4438944120692447169
+      Hero_China_idle_v01_30: -774120175490822282
+      Hero_China_idle_v01_31: -468884283486239370
+      Hero_China_idle_v01_32: -5184604142776816441
+      Hero_China_idle_v01_33: 7156290240832246682
+      Hero_China_idle_v01_34: 3208146355369299342
+      Hero_China_idle_v01_35: -6625645861748036573
+      Hero_China_idle_v01_36: -5440033081549451590
+      Hero_China_idle_v01_37: -4611893940073868437
+      Hero_China_idle_v01_38: -7429141821577600959
+      Hero_China_idle_v01_39: 3013510968477369431
+      Hero_China_idle_v01_4: 4372693033797658700
+      Hero_China_idle_v01_40: 20957637474673985
+      Hero_China_idle_v01_41: 663542586488812978
+      Hero_China_idle_v01_42: 6410352858079424861
+      Hero_China_idle_v01_43: 5494900706674370593
+      Hero_China_idle_v01_44: -1376063196816998008
+      Hero_China_idle_v01_45: -5790139379851817080
+      Hero_China_idle_v01_46: -3732311587899259855
+      Hero_China_idle_v01_47: 3187180981724740171
+      Hero_China_idle_v01_48: -5442958868139925333
+      Hero_China_idle_v01_49: 21423484092838132
+      Hero_China_idle_v01_5: 3208917987526980959
+      Hero_China_idle_v01_50: 4118556294511349406
+      Hero_China_idle_v01_51: -7835719902156811794
+      Hero_China_idle_v01_52: -5408731659188436717
+      Hero_China_idle_v01_53: -5808059701967362987
+      Hero_China_idle_v01_54: 6655880587245665702
+      Hero_China_idle_v01_55: 4926904831084851910
+      Hero_China_idle_v01_56: 7830670355550122514
+      Hero_China_idle_v01_57: 4342751461281346801
+      Hero_China_idle_v01_58: 8795804708208468074
+      Hero_China_idle_v01_59: 448385828353825578
+      Hero_China_idle_v01_6: -7863136250773703262
+      Hero_China_idle_v01_60: -8596446815655114549
+      Hero_China_idle_v01_61: 8068286890753981736
+      Hero_China_idle_v01_62: -8122642570511253221
+      Hero_China_idle_v01_63: -1715713258292866
+      Hero_China_idle_v01_64: -5096050250432871591
+      Hero_China_idle_v01_65: 5026812256260696688
+      Hero_China_idle_v01_66: -8174323875221590181
+      Hero_China_idle_v01_67: -4913454240007337324
+      Hero_China_idle_v01_68: -2977913577414804424
+      Hero_China_idle_v01_69: 9125171740622619867
+      Hero_China_idle_v01_7: 7465758625637755637
+      Hero_China_idle_v01_70: -3289724142229723444
+      Hero_China_idle_v01_71: 2302291396446722335
+      Hero_China_idle_v01_72: -8133274387675054688
+      Hero_China_idle_v01_73: -883768404958791345
+      Hero_China_idle_v01_74: 788060025598856504
+      Hero_China_idle_v01_75: 6274557065166343520
+      Hero_China_idle_v01_76: 269467156502554736
+      Hero_China_idle_v01_77: 3587393740072660940
+      Hero_China_idle_v01_78: -4483454731926723494
+      Hero_China_idle_v01_79: -4957167575540490307
+      Hero_China_idle_v01_8: 1858332683915650596
+      Hero_China_idle_v01_9: 7956685179247140224
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,4955 @@
+fileFormatVersion: 2
+guid: 1a335160c7c0d2840a7b1c74eff228bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -207659082792366277
+    second: Hero_China_throw_v01_0
+  - first:
+      213: -3285567398747464175
+    second: Hero_China_throw_v01_1
+  - first:
+      213: -5938993089396920966
+    second: Hero_China_throw_v01_2
+  - first:
+      213: -2748509865912137411
+    second: Hero_China_throw_v01_3
+  - first:
+      213: -2391075735688525620
+    second: Hero_China_throw_v01_4
+  - first:
+      213: -4610409588673331582
+    second: Hero_China_throw_v01_5
+  - first:
+      213: 3393298796466350228
+    second: Hero_China_throw_v01_6
+  - first:
+      213: 1164187320862576868
+    second: Hero_China_throw_v01_7
+  - first:
+      213: 5442082994116515693
+    second: Hero_China_throw_v01_8
+  - first:
+      213: -1262997258137081518
+    second: Hero_China_throw_v01_9
+  - first:
+      213: -2788301344631046158
+    second: Hero_China_throw_v01_10
+  - first:
+      213: -7411477826559606788
+    second: Hero_China_throw_v01_11
+  - first:
+      213: 2968919202895834028
+    second: Hero_China_throw_v01_12
+  - first:
+      213: 1788813102415965659
+    second: Hero_China_throw_v01_13
+  - first:
+      213: -2718618586416514741
+    second: Hero_China_throw_v01_14
+  - first:
+      213: -4745626300670921881
+    second: Hero_China_throw_v01_15
+  - first:
+      213: -2158850969736593398
+    second: Hero_China_throw_v01_16
+  - first:
+      213: -179693912550175762
+    second: Hero_China_throw_v01_17
+  - first:
+      213: -4903728408322978568
+    second: Hero_China_throw_v01_18
+  - first:
+      213: -2867846116093330383
+    second: Hero_China_throw_v01_19
+  - first:
+      213: -5605003180600234305
+    second: Hero_China_throw_v01_20
+  - first:
+      213: 2218535855375935138
+    second: Hero_China_throw_v01_21
+  - first:
+      213: 8512411509316360539
+    second: Hero_China_throw_v01_22
+  - first:
+      213: 8300102683183415795
+    second: Hero_China_throw_v01_23
+  - first:
+      213: 1772312592834614227
+    second: Hero_China_throw_v01_24
+  - first:
+      213: -1141736903136624910
+    second: Hero_China_throw_v01_25
+  - first:
+      213: -4316543608730216609
+    second: Hero_China_throw_v01_26
+  - first:
+      213: -1654714322404470883
+    second: Hero_China_throw_v01_27
+  - first:
+      213: -4424014455588800422
+    second: Hero_China_throw_v01_28
+  - first:
+      213: 5315283054889392561
+    second: Hero_China_throw_v01_29
+  - first:
+      213: -5196701127987894444
+    second: Hero_China_throw_v01_30
+  - first:
+      213: 7193376407721446311
+    second: Hero_China_throw_v01_31
+  - first:
+      213: 6837820560905762345
+    second: Hero_China_throw_v01_32
+  - first:
+      213: 887185574254586555
+    second: Hero_China_throw_v01_33
+  - first:
+      213: -6486721796916107230
+    second: Hero_China_throw_v01_34
+  - first:
+      213: 7020133704839525629
+    second: Hero_China_throw_v01_35
+  - first:
+      213: 7529626986418613524
+    second: Hero_China_throw_v01_36
+  - first:
+      213: -2675261522895666145
+    second: Hero_China_throw_v01_37
+  - first:
+      213: 3603500028639362178
+    second: Hero_China_throw_v01_38
+  - first:
+      213: -6068629082100216717
+    second: Hero_China_throw_v01_39
+  - first:
+      213: 47813481975428026
+    second: Hero_China_throw_v01_40
+  - first:
+      213: 3060062535252268764
+    second: Hero_China_throw_v01_41
+  - first:
+      213: -7216272322938474875
+    second: Hero_China_throw_v01_42
+  - first:
+      213: -1768136296530561638
+    second: Hero_China_throw_v01_43
+  - first:
+      213: 2433869234424585254
+    second: Hero_China_throw_v01_44
+  - first:
+      213: -5945100225499973298
+    second: Hero_China_throw_v01_45
+  - first:
+      213: -48091118523953281
+    second: Hero_China_throw_v01_46
+  - first:
+      213: -4344064087896604146
+    second: Hero_China_throw_v01_47
+  - first:
+      213: -6106554779182273370
+    second: Hero_China_throw_v01_48
+  - first:
+      213: -3741150128221517499
+    second: Hero_China_throw_v01_49
+  - first:
+      213: -3563224007373652475
+    second: Hero_China_throw_v01_50
+  - first:
+      213: 3341601799279845046
+    second: Hero_China_throw_v01_51
+  - first:
+      213: -3940980835214223374
+    second: Hero_China_throw_v01_52
+  - first:
+      213: 3951347908914296179
+    second: Hero_China_throw_v01_53
+  - first:
+      213: -3889214699682421843
+    second: Hero_China_throw_v01_54
+  - first:
+      213: -2494954432505324323
+    second: Hero_China_throw_v01_55
+  - first:
+      213: -3647005161447672549
+    second: Hero_China_throw_v01_56
+  - first:
+      213: -1497715844163972431
+    second: Hero_China_throw_v01_57
+  - first:
+      213: 730398122092123969
+    second: Hero_China_throw_v01_58
+  - first:
+      213: 3570454137683239180
+    second: Hero_China_throw_v01_59
+  - first:
+      213: 1016802027972115337
+    second: Hero_China_throw_v01_60
+  - first:
+      213: -3452779409562651513
+    second: Hero_China_throw_v01_61
+  - first:
+      213: -6446097225020729056
+    second: Hero_China_throw_v01_62
+  - first:
+      213: 46364968742916929
+    second: Hero_China_throw_v01_63
+  - first:
+      213: -2820235426722315282
+    second: Hero_China_throw_v01_64
+  - first:
+      213: 2414237699813341483
+    second: Hero_China_throw_v01_65
+  - first:
+      213: 4663449899225137372
+    second: Hero_China_throw_v01_66
+  - first:
+      213: -4905400789515770869
+    second: Hero_China_throw_v01_67
+  - first:
+      213: 93395369558521791
+    second: Hero_China_throw_v01_68
+  - first:
+      213: 6129739428951203488
+    second: Hero_China_throw_v01_69
+  - first:
+      213: 1037674887649535245
+    second: Hero_China_throw_v01_70
+  - first:
+      213: 1851440943470819488
+    second: Hero_China_throw_v01_71
+  - first:
+      213: -4325063029285960293
+    second: Hero_China_throw_v01_72
+  - first:
+      213: -3786778775079678710
+    second: Hero_China_throw_v01_73
+  - first:
+      213: 7858890515566720174
+    second: Hero_China_throw_v01_74
+  - first:
+      213: 3776184382474790613
+    second: Hero_China_throw_v01_75
+  - first:
+      213: 4836077773040522927
+    second: Hero_China_throw_v01_76
+  - first:
+      213: 8698966612594630035
+    second: Hero_China_throw_v01_77
+  - first:
+      213: 591722482691587382
+    second: Hero_China_throw_v01_78
+  - first:
+      213: -1772318298246558617
+    second: Hero_China_throw_v01_79
+  - first:
+      213: 5497433223315576116
+    second: Hero_China_throw_v01_80
+  - first:
+      213: 8996725027570401820
+    second: Hero_China_throw_v01_81
+  - first:
+      213: 5451838462482043686
+    second: Hero_China_throw_v01_82
+  - first:
+      213: -1960562194680069051
+    second: Hero_China_throw_v01_83
+  - first:
+      213: 2547177336329238201
+    second: Hero_China_throw_v01_84
+  - first:
+      213: -9118643291916038647
+    second: Hero_China_throw_v01_85
+  - first:
+      213: 7259515815337902334
+    second: Hero_China_throw_v01_86
+  - first:
+      213: -2207204655888043106
+    second: Hero_China_throw_v01_87
+  - first:
+      213: -3990542419046177150
+    second: Hero_China_throw_v01_88
+  - first:
+      213: 687820664084664659
+    second: Hero_China_throw_v01_89
+  - first:
+      213: 911991080704972067
+    second: Hero_China_throw_v01_90
+  - first:
+      213: 8301220858778422829
+    second: Hero_China_throw_v01_91
+  - first:
+      213: -2440150779955007455
+    second: Hero_China_throw_v01_92
+  - first:
+      213: -6111642207953340491
+    second: Hero_China_throw_v01_93
+  - first:
+      213: 8207198572300437497
+    second: Hero_China_throw_v01_94
+  - first:
+      213: -4189488765680811035
+    second: Hero_China_throw_v01_95
+  - first:
+      213: -3008125191473628661
+    second: Hero_China_throw_v01_96
+  - first:
+      213: 3736615692334912666
+    second: Hero_China_throw_v01_97
+  - first:
+      213: -5197590940960684421
+    second: Hero_China_throw_v01_98
+  - first:
+      213: -1305735470896627018
+    second: Hero_China_throw_v01_99
+  - first:
+      213: 8492053644720834571
+    second: Hero_China_throw_v01_100
+  - first:
+      213: 320799030093589370
+    second: Hero_China_throw_v01_101
+  - first:
+      213: -4920200613585662447
+    second: Hero_China_throw_v01_102
+  - first:
+      213: -2327168602974793865
+    second: Hero_China_throw_v01_103
+  - first:
+      213: -8244963964516185712
+    second: Hero_China_throw_v01_104
+  - first:
+      213: -7185549060095395139
+    second: Hero_China_throw_v01_105
+  - first:
+      213: 8263779031720720157
+    second: Hero_China_throw_v01_106
+  - first:
+      213: -3864085815296575091
+    second: Hero_China_throw_v01_107
+  - first:
+      213: -902527326960641674
+    second: Hero_China_throw_v01_108
+  - first:
+      213: -7464766080372952619
+    second: Hero_China_throw_v01_109
+  - first:
+      213: -1348045980335696823
+    second: Hero_China_throw_v01_110
+  - first:
+      213: -5345107046138345034
+    second: Hero_China_throw_v01_111
+  - first:
+      213: 674399996730083354
+    second: Hero_China_throw_v01_112
+  - first:
+      213: -6697823220233773977
+    second: Hero_China_throw_v01_113
+  - first:
+      213: 2501124026403291318
+    second: Hero_China_throw_v01_114
+  - first:
+      213: 4867763735301760216
+    second: Hero_China_throw_v01_115
+  - first:
+      213: 7098882956193628331
+    second: Hero_China_throw_v01_116
+  - first:
+      213: -7953369066058220241
+    second: Hero_China_throw_v01_117
+  - first:
+      213: 2296417228762276232
+    second: Hero_China_throw_v01_118
+  - first:
+      213: -7187850486194141128
+    second: Hero_China_throw_v01_119
+  - first:
+      213: 7090449691831076207
+    second: Hero_China_throw_v01_120
+  - first:
+      213: 5406510021300350466
+    second: Hero_China_throw_v01_121
+  - first:
+      213: 5749118463329651431
+    second: Hero_China_throw_v01_122
+  - first:
+      213: -3427280260078424003
+    second: Hero_China_throw_v01_123
+  - first:
+      213: 1589162264295173418
+    second: Hero_China_throw_v01_124
+  - first:
+      213: 8741836594648301759
+    second: Hero_China_throw_v01_125
+  - first:
+      213: 2358908173254045983
+    second: Hero_China_throw_v01_126
+  - first:
+      213: 6229250128998007087
+    second: Hero_China_throw_v01_127
+  - first:
+      213: -2933232833765259459
+    second: Hero_China_throw_v01_128
+  - first:
+      213: 2990410146380506659
+    second: Hero_China_throw_v01_129
+  - first:
+      213: -3312132073661187435
+    second: Hero_China_throw_v01_130
+  - first:
+      213: -4388061943857017148
+    second: Hero_China_throw_v01_131
+  - first:
+      213: -7212935888858132188
+    second: Hero_China_throw_v01_132
+  - first:
+      213: -4886011914486762145
+    second: Hero_China_throw_v01_133
+  - first:
+      213: -5600878318561791823
+    second: Hero_China_throw_v01_134
+  - first:
+      213: -104992584718071458
+    second: Hero_China_throw_v01_135
+  - first:
+      213: 293066105841959610
+    second: Hero_China_throw_v01_136
+  - first:
+      213: -2434186445513583740
+    second: Hero_China_throw_v01_137
+  - first:
+      213: 416544803340394837
+    second: Hero_China_throw_v01_138
+  - first:
+      213: 8783377789968520993
+    second: Hero_China_throw_v01_139
+  - first:
+      213: -594239454549296917
+    second: Hero_China_throw_v01_140
+  - first:
+      213: -4919139220152152452
+    second: Hero_China_throw_v01_141
+  - first:
+      213: 8428199980959007535
+    second: Hero_China_throw_v01_142
+  - first:
+      213: -5419467927107977378
+    second: Hero_China_throw_v01_143
+  - first:
+      213: 3655740695205239399
+    second: Hero_China_throw_v01_144
+  - first:
+      213: -6143458965164938453
+    second: Hero_China_throw_v01_145
+  - first:
+      213: 2335781853648551155
+    second: Hero_China_throw_v01_146
+  - first:
+      213: -2854165084711216778
+    second: Hero_China_throw_v01_147
+  - first:
+      213: -7413480173842017501
+    second: Hero_China_throw_v01_148
+  - first:
+      213: -3086625118387609377
+    second: Hero_China_throw_v01_149
+  - first:
+      213: 3075766895226588458
+    second: Hero_China_throw_v01_150
+  - first:
+      213: -3913724763296016820
+    second: Hero_China_throw_v01_151
+  - first:
+      213: -6895660929513064356
+    second: Hero_China_throw_v01_152
+  - first:
+      213: 8942995181941953869
+    second: Hero_China_throw_v01_153
+  - first:
+      213: -6014927167301529971
+    second: Hero_China_throw_v01_154
+  - first:
+      213: -6049384022725164115
+    second: Hero_China_throw_v01_155
+  - first:
+      213: -8057460030720040084
+    second: Hero_China_throw_v01_156
+  - first:
+      213: 5554217557719057736
+    second: Hero_China_throw_v01_157
+  - first:
+      213: -9024827616167755557
+    second: Hero_China_throw_v01_158
+  - first:
+      213: 5046216661978312663
+    second: Hero_China_throw_v01_159
+  - first:
+      213: -6141481804503511951
+    second: Hero_China_throw_v01_160
+  - first:
+      213: -6435123309917352758
+    second: Hero_China_throw_v01_161
+  - first:
+      213: -8610631497355162494
+    second: Hero_China_throw_v01_162
+  - first:
+      213: 1941932359716653833
+    second: Hero_China_throw_v01_163
+  - first:
+      213: -773867716152862499
+    second: Hero_China_throw_v01_164
+  - first:
+      213: 4412816614506076040
+    second: Hero_China_throw_v01_165
+  - first:
+      213: -5760432871320785311
+    second: Hero_China_throw_v01_166
+  - first:
+      213: 1712962382021310877
+    second: Hero_China_throw_v01_167
+  - first:
+      213: 4379846918651155009
+    second: Hero_China_throw_v01_168
+  - first:
+      213: 2679005360561781567
+    second: Hero_China_throw_v01_169
+  - first:
+      213: -7909182541657327191
+    second: Hero_China_throw_v01_170
+  - first:
+      213: -6385999133886453166
+    second: Hero_China_throw_v01_171
+  - first:
+      213: -1453880127765361520
+    second: Hero_China_throw_v01_172
+  - first:
+      213: -1376915440820005064
+    second: Hero_China_throw_v01_173
+  - first:
+      213: -5039404457401226197
+    second: Hero_China_throw_v01_174
+  - first:
+      213: 2292880520976302240
+    second: Hero_China_throw_v01_175
+  - first:
+      213: -5148916493404947089
+    second: Hero_China_throw_v01_176
+  - first:
+      213: 6746406467738088588
+    second: Hero_China_throw_v01_177
+  - first:
+      213: 2370543833848492809
+    second: Hero_China_throw_v01_178
+  - first:
+      213: -6399609406748652636
+    second: Hero_China_throw_v01_179
+  - first:
+      213: -745503310661966962
+    second: Hero_China_throw_v01_180
+  - first:
+      213: -8091599676701520427
+    second: Hero_China_throw_v01_181
+  - first:
+      213: 3524319631367303040
+    second: Hero_China_throw_v01_182
+  - first:
+      213: -6972363161194721578
+    second: Hero_China_throw_v01_183
+  - first:
+      213: -7133569515022823018
+    second: Hero_China_throw_v01_184
+  - first:
+      213: 3173053473797758467
+    second: Hero_China_throw_v01_185
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 852
+        width: 10
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3f07c71a2f3e1df0800000000000000
+      internalID: -207659082792366277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_1
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 852
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e9d08cbd15762d0800000000000000
+      internalID: -3285567398747464175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_2
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 422
+        width: 364
+        height: 465
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d2ff65045749da0800000000000000
+      internalID: -5938993089396920966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_3
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 781
+        width: 81
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3986a4d6d45bd9d0800000000000000
+      internalID: -2748509865912137411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_4
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 384
+        width: 493
+        height: 503
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8ca3f694131ded0800000000000000
+      internalID: -2391075735688525620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_5
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 829
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e3216f7e88400c0800000000000000
+      internalID: -4610409588673331582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_6
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 386
+        width: 422
+        height: 494
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4982324e64b671f20800000000000000
+      internalID: 3393298796466350228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_7
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 805
+        width: 43
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e017004336082010800000000000000
+      internalID: 1164187320862576868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_8
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 432
+        width: 485
+        height: 433
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67528656a9268b40800000000000000
+      internalID: 5442082994116515693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_9
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 842
+        width: 32
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25962747faee87ee0800000000000000
+      internalID: -1262997258137081518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_10
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 864
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ffb58a33b6fd49d0800000000000000
+      internalID: -2788301344631046158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_11
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 854
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfffa373f24252990800000000000000
+      internalID: -7411477826559606788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_12
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 821
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cab2177f848b33920800000000000000
+      internalID: 2968919202895834028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_13
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 827
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd61130a0423d810800000000000000
+      internalID: 1788813102415965659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_14
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 811
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b497edcacc6854ad0800000000000000
+      internalID: -2718618586416514741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_15
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 819
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76332cfd506242eb0800000000000000
+      internalID: -4745626300670921881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_16
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 829
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00c7d92b783a02e0800000000000000
+      internalID: -2158850969736593398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_17
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 811
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb852ea659918df0800000000000000
+      internalID: -179693912550175762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_18
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 794
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fccae26ef472fbb0800000000000000
+      internalID: -4903728408322978568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_19
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 805
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13cf5c3e62d5338d0800000000000000
+      internalID: -2867846116093330383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_20
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 813
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe6367cd470732b0800000000000000
+      internalID: -5605003180600234305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_21
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 779
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a6662d2b92d9ce10800000000000000
+      internalID: 2218535855375935138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_22
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 789
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b599fb2ca29222670800000000000000
+      internalID: 8512411509316360539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_23
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 758
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f10a6e1a63ef2370800000000000000
+      internalID: 8300102683183415795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_24
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 759
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3dbdeb9e4889810800000000000000
+      internalID: 1772312592834614227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_25
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 683
+        width: 72
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fe3695f55cb720f0800000000000000
+      internalID: -1141736903136624910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_26
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 749
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f571728357e8814c0800000000000000
+      internalID: -4316543608730216609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_27
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 755
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f845047164909e0800000000000000
+      internalID: -1654714322404470883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_28
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 743
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58bf65ca4eba92c0800000000000000
+      internalID: -4424014455588800422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 741
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9d55fd6cda3c940800000000000000
+      internalID: 5315283054889392561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_30
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 740
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 457e86e7bdb91e7b0800000000000000
+      internalID: -5196701127987894444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_31
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 713
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab89ed0bb104d360800000000000000
+      internalID: 7193376407721446311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_32
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 725
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92676a26291d4ee50800000000000000
+      internalID: 6837820560905762345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_33
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 719
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbaab4b449aef4c00800000000000000
+      internalID: 887185574254586555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_34
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 731
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2282802d4e88af5a0800000000000000
+      internalID: -6486721796916107230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_35
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 721
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4f4b809668c6160800000000000000
+      internalID: 7020133704839525629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_36
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 706
+        width: 36
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d2da8b9db9e7860800000000000000
+      internalID: 7529626986418613524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_37
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 706
+        width: 27
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14888ea1df8fdad0800000000000000
+      internalID: -2675261522895666145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_38
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 723
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28cb8231f24320230800000000000000
+      internalID: 3603500028639362178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_39
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 668
+        width: 24
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ccfc7b006e7cba0800000000000000
+      internalID: -6068629082100216717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_40
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 714
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3be98cb1ed9a000800000000000000
+      internalID: 47813481975428026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_41
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 690
+        width: 35
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd65134b9a6877a20800000000000000
+      internalID: 3060062535252268764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_42
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 678
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ee4c44e86aadb90800000000000000
+      internalID: -7216272322938474875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_43
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 698
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9532d208615677e0800000000000000
+      internalID: -1768136296530561638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_44
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 694
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c11ab6c27d6c120800000000000000
+      internalID: 2433869234424585254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_45
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 698
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49baf8e7d2ce7da0800000000000000
+      internalID: -5945100225499973298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_46
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 688
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f478be165255ff0800000000000000
+      internalID: -48091118523953281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_47
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 596
+        width: 65
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0244675ab8c6b3c0800000000000000
+      internalID: -4344064087896604146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_48
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 686
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac606148c8214ba0800000000000000
+      internalID: -6106554779182273370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_49
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 688
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54903f3a7c3c41cc0800000000000000
+      internalID: -3741150128221517499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_50
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 638
+        width: 38
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e7951e4a2ec8ec0800000000000000
+      internalID: -3563224007373652475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_51
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 670
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be91e2c121cf5e20800000000000000
+      internalID: 3341601799279845046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_52
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 650
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f71f628fc2de49c0800000000000000
+      internalID: -3940980835214223374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_53
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 630
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375b1deecf106d630800000000000000
+      internalID: 3951347908914296179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_54
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 634
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3a33a26dbb60ac0800000000000000
+      internalID: -3889214699682421843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_55
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 632
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddcdbb79924206dd0800000000000000
+      internalID: -2494954432505324323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_56
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 621
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1535e9d02c336dc0800000000000000
+      internalID: -3647005161447672549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_57
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 630
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b2d12eff5b073be0800000000000000
+      internalID: -1497715844163972431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_58
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 602
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147d9e3e835e22a00800000000000000
+      internalID: 730398122092123969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_59
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 499
+        width: 59
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c01ee630f1dcc8130800000000000000
+      internalID: 3570454137683239180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_60
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 561
+        width: 45
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98bbc24ae086c1e00800000000000000
+      internalID: 1016802027972115337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_61
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 587
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7843c3dab634510d0800000000000000
+      internalID: -3452779409562651513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_62
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 611
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029120b0abcda86a0800000000000000
+      internalID: -6446097225020729056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_63
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 602
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14391f381b8b4a000800000000000000
+      internalID: 46364968742916929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_64
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 533
+        width: 44
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee38e3752d28cd8d0800000000000000
+      internalID: -2820235426722315282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_65
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 600
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29fab49568118120800000000000000
+      internalID: 2414237699813341483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_66
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 587
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0452fa9f6e7b040800000000000000
+      internalID: 4663449899225137372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_67
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 582
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04edfbc8f38cebb0800000000000000
+      internalID: -4905400789515770869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_68
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 582
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7b332089ecb4100800000000000000
+      internalID: 93395369558521791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_69
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 559
+        width: 28
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae975ca885311550800000000000000
+      internalID: 6129739428951203488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_70
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 570
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d05a1beffcf866e00800000000000000
+      internalID: 1037674887649535245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_71
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 562
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a8313e8ab3a1b910800000000000000
+      internalID: 1851440943470819488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_72
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 579
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b954c3c071a4af3c0800000000000000
+      internalID: -4325063029285960293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_73
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 523
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d036c64c8a27bc0800000000000000
+      internalID: -3786778775079678710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_74
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 575
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea47a052943601d60800000000000000
+      internalID: 7858890515566720174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_75
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 555
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6a9c350b3b76430800000000000000
+      internalID: 3776184382474790613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_76
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 566
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa61e38ac133d1340800000000000000
+      internalID: 4836077773040522927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_77
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 537
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d9fa88b00f8b870800000000000000
+      internalID: 8698966612594630035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_78
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 551
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63db1728678363800800000000000000
+      internalID: 591722482691587382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_79
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 555
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76cc61cd5e57767e0800000000000000
+      internalID: -1772318298246558617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_80
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 541
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 435d724d36eca4c40800000000000000
+      internalID: 5497433223315576116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_81
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 517
+        width: 38
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c124332feb9cadc70800000000000000
+      internalID: 8996725027570401820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_82
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 517
+        width: 17
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623dd015232d8ab40800000000000000
+      internalID: 5451838462482043686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_83
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 539
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544c80a421faac4e0800000000000000
+      internalID: -1960562194680069051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_84
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 523
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b674d7ba44695320800000000000000
+      internalID: 2547177336329238201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_85
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 513
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90e88d71d32147180800000000000000
+      internalID: -9118643291916038647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_86
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 515
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef0cb86eb2bfeb460800000000000000
+      internalID: 7259515815337902334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_87
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 475
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93743b4f0f6e51e0800000000000000
+      internalID: -2207204655888043106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_88
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 507
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286ef9b00debe98c0800000000000000
+      internalID: -3990542419046177150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_89
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 459
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35190ffef31ab8900800000000000000
+      internalID: 687820664084664659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_90
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 493
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3259eb35e0b08ac00800000000000000
+      internalID: 911991080704972067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_91
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 493
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e0d89a36cd33370800000000000000
+      internalID: 8301220858778422829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_92
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 455
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 120b36a4bc7d22ed0800000000000000
+      internalID: -2440150779955007455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_93
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 475
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b738a0fac51f2ba0800000000000000
+      internalID: -6111642207953340491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_94
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 473
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f78f0f2e93d5e170800000000000000
+      internalID: 8207198572300437497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_95
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 450
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e30b1b1a22fbd5c0800000000000000
+      internalID: -4189488765680811035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_96
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 430
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0a7f4a731ef046d0800000000000000
+      internalID: -3008125191473628661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_97
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 446
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94d5cbbc202bd330800000000000000
+      internalID: 3736615692334912666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_98
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 459
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b760044c3927ed7b0800000000000000
+      internalID: -5197590940960684421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_99
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 457
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2449ed18811ede0800000000000000
+      internalID: -1305735470896627018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_100
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 408
+        width: 54
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08852b0cc5d9d570800000000000000
+      internalID: 8492053644720834571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_101
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 0
+        width: 449
+        height: 460
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ba409a405b37400800000000000000
+      internalID: 320799030093589370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_102
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 452
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e419b3c9fe7bbb0800000000000000
+      internalID: -4920200613585662447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_103
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 448
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fce374c7c34bfd0800000000000000
+      internalID: -2327168602974793865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_104
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099cd1d35f0049d80800000000000000
+      internalID: -8244963964516185712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_105
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 450
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dba3fd4533dc74c90800000000000000
+      internalID: -7185549060095395139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_106
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 428
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d17f808fe37dea270800000000000000
+      internalID: 8263779031720720157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_107
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 434
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d893f9d7c62006ac0800000000000000
+      internalID: -3864085815296575091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_108
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 436
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6799d6c8d249973f0800000000000000
+      internalID: -902527326960641674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_109
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 443
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d13cf7ccc2d76890800000000000000
+      internalID: -7464766080372952619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_110
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 434
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9449239b257ca4de0800000000000000
+      internalID: -1348045980335696823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_111
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 437
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b98c7c067d52d5b0800000000000000
+      internalID: -5345107046138345034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_112
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 434
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a180f915933fb5900800000000000000
+      internalID: 674399996730083354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_113
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 438
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c5a9d844d8c03a0800000000000000
+      internalID: -6697823220233773977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_114
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 442
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b086fcec07c5b220800000000000000
+      internalID: 2501124026403291318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_115
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 440
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4a035a355cd8340800000000000000
+      internalID: 4867763735301760216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_116
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 424
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba00ff9ef6c448260800000000000000
+      internalID: 7098882956193628331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_117
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 442
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2df40229f4ff9190800000000000000
+      internalID: -7953369066058220241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_118
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 436
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88166787d438edf10800000000000000
+      internalID: 2296417228762276232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_119
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 447
+        height: 423
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83887cfc010af3c90800000000000000
+      internalID: -7187850486194141128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_120
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 422
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f658e5b8d66566260800000000000000
+      internalID: 7090449691831076207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_121
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 15
+        width: 417
+        height: 416
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e623e2838c70b40800000000000000
+      internalID: 5406510021300350466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_122
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 418
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea476248c8f8cf40800000000000000
+      internalID: 5749118463329651431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_123
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 415
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d30315013cadf60d0800000000000000
+      internalID: -3427280260078424003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_124
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 0
+        width: 456
+        height: 441
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2de4cdd8a6dd0610800000000000000
+      internalID: 1589162264295173418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_125
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 390
+        width: 40
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0c58c011e315970800000000000000
+      internalID: 8741836594648301759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_126
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 394
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f11b29c4c768cb020800000000000000
+      internalID: 2358908173254045983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_127
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 372
+        width: 9
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f218bf30dfdb27650800000000000000
+      internalID: 6229250128998007087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_128
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 368
+        width: 9
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37c8e357401b47d0800000000000000
+      internalID: -2933232833765259459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_129
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 354
+        width: 44
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 326ebbb2f22108920800000000000000
+      internalID: 2990410146380506659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_130
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 388
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a3f3c6d61f802d0800000000000000
+      internalID: -3312132073661187435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_131
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 301
+        width: 39
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce0ef739e87a13c0800000000000000
+      internalID: -4388061943857017148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_132
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 342
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 421d1fc560186eb90800000000000000
+      internalID: -7212935888858132188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_133
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 344
+        width: 34
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f55b0bc0d06613cb0800000000000000
+      internalID: -4886011914486762145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_134
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 239
+        width: 157
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b0ffef08dea542b0800000000000000
+      internalID: -5600878318561791823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_135
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 336
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5944dbeccdfa8ef0800000000000000
+      internalID: -104992584718071458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_136
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 277
+        width: 41
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2ca6e021e211400800000000000000
+      internalID: 293066105841959610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_137
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 345
+        width: 34
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 483971e1358083ed0800000000000000
+      internalID: -2434186445513583740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_138
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 330
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551a32caa4dd7c500800000000000000
+      internalID: 416544803340394837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_139
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 307
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 127112b4093d4e970800000000000000
+      internalID: 8783377789968520993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_140
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 251
+        width: 30
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be831105d56d0c7f0800000000000000
+      internalID: -594239454549296917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_141
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 297
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e832621f4bbbbb0800000000000000
+      internalID: -4919139220152152452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_142
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 265
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2304096a3bf6f470800000000000000
+      internalID: 8428199980959007535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_143
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 255
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f3b1542ae2ac4b0800000000000000
+      internalID: -5419467927107977378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_144
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 232
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76ad5a81bcccbb230800000000000000
+      internalID: 3655740695205239399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_145
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 263
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ba721ee9c0ebaa0800000000000000
+      internalID: -6143458965164938453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_146
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 166
+        width: 6
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc768b683d5a6020800000000000000
+      internalID: 2335781853648551155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_147
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 154
+        width: 28
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 679177b3af7f368d0800000000000000
+      internalID: -2854165084711216778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_148
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 197
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323deb86f070e1990800000000000000
+      internalID: -7413480173842017501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_149
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 195
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd065b7feca1a25d0800000000000000
+      internalID: -3086625118387609377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_150
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 211
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d03e1f1b15faa20800000000000000
+      internalID: 3075766895226588458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_151
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 158
+        width: 40
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4657174018afa9c0800000000000000
+      internalID: -3913724763296016820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_152
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 176
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5875dc5be0bd40a0800000000000000
+      internalID: -6895660929513064356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_153
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 61
+        width: 84
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d451ea76cb6eb1c70800000000000000
+      internalID: 8942995181941953869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_154
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 213
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e452b1c9fa68ca0800000000000000
+      internalID: -6014927167301529971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_155
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 176
+        width: 36
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da30b8748454c0ca0800000000000000
+      internalID: -6049384022725164115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_156
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 176
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c632605dac62e2090800000000000000
+      internalID: -8057460030720040084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_157
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 193
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8450515f07b841d40800000000000000
+      internalID: 5554217557719057736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_158
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 111
+        width: 66
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd08f23491f51c280800000000000000
+      internalID: -9024827616167755557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_159
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 162
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dfefdc6153c70640800000000000000
+      internalID: 5046216661978312663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_160
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 154
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c0b0876d215caa0800000000000000
+      internalID: -6141481804503511951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_161
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 146
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acc4a82c179d1b6a0800000000000000
+      internalID: -6435123309917352758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_162
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 138
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c0b543644e08880800000000000000
+      internalID: -8610631497355162494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_163
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 132
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90b4fbe313123fa10800000000000000
+      internalID: 1941932359716653833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_164
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 51
+        width: 58
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8d09b896ba245f0800000000000000
+      internalID: -773867716152862499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_165
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 123
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887939ea4597d3d30800000000000000
+      internalID: 4412816614506076040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_166
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 103
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ee078d2d4de00b0800000000000000
+      internalID: -5760432871320785311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_167
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 47
+        width: 45
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99bcf5f53aa5c710800000000000000
+      internalID: 1712962382021310877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_168
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 106
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1429acc219758cc30800000000000000
+      internalID: 4379846918651155009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_169
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 84
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3bf6a37e2dbd2520800000000000000
+      internalID: 2679005360561781567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_170
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 83
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a93bcc0260fc3290800000000000000
+      internalID: -7909182541657327191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_171
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 76
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25aeeb84f9f5067a0800000000000000
+      internalID: -6385999133886453166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_172
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 69
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ccb8e0ab7c2dbe0800000000000000
+      internalID: -1453880127765361520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_173
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 61
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8375c28a3b634ece0800000000000000
+      internalID: -1376915440820005064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_174
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 43
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c641d8850701ab0800000000000000
+      internalID: -5039404457401226197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_175
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a084358fa2f1df10800000000000000
+      internalID: 2292880520976302240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_176
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 66
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6db278babf5b88b0800000000000000
+      internalID: -5148916493404947089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_177
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 66
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c843deb30fc00ad50800000000000000
+      internalID: 6746406467738088588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_178
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 45
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9033805ae0dd5e020800000000000000
+      internalID: 2370543833848492809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_179
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 55
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab8f71b6250037a0800000000000000
+      internalID: -6399609406748652636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_180
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 61
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83ad1550b077a5f0800000000000000
+      internalID: -745503310661966962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_181
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 18
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd4a8517fcd4bf80800000000000000
+      internalID: -8091599676701520427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_182
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 15
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f65963806e8e030800000000000000
+      internalID: 3524319631367303040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_183
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 19
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de08f365a03d3f90800000000000000
+      internalID: -6972363161194721578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_184
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 17
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69152844258700d90800000000000000
+      internalID: -7133569515022823018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_throw_v01_185
+      rect:
+        serializedVersion: 2
+        x: 1750
+        y: 13
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ed807a253f80c20800000000000000
+      internalID: 3173053473797758467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hero_China_throw_v01_0: -207659082792366277
+      Hero_China_throw_v01_1: -3285567398747464175
+      Hero_China_throw_v01_10: -2788301344631046158
+      Hero_China_throw_v01_100: 8492053644720834571
+      Hero_China_throw_v01_101: 320799030093589370
+      Hero_China_throw_v01_102: -4920200613585662447
+      Hero_China_throw_v01_103: -2327168602974793865
+      Hero_China_throw_v01_104: -8244963964516185712
+      Hero_China_throw_v01_105: -7185549060095395139
+      Hero_China_throw_v01_106: 8263779031720720157
+      Hero_China_throw_v01_107: -3864085815296575091
+      Hero_China_throw_v01_108: -902527326960641674
+      Hero_China_throw_v01_109: -7464766080372952619
+      Hero_China_throw_v01_11: -7411477826559606788
+      Hero_China_throw_v01_110: -1348045980335696823
+      Hero_China_throw_v01_111: -5345107046138345034
+      Hero_China_throw_v01_112: 674399996730083354
+      Hero_China_throw_v01_113: -6697823220233773977
+      Hero_China_throw_v01_114: 2501124026403291318
+      Hero_China_throw_v01_115: 4867763735301760216
+      Hero_China_throw_v01_116: 7098882956193628331
+      Hero_China_throw_v01_117: -7953369066058220241
+      Hero_China_throw_v01_118: 2296417228762276232
+      Hero_China_throw_v01_119: -7187850486194141128
+      Hero_China_throw_v01_12: 2968919202895834028
+      Hero_China_throw_v01_120: 7090449691831076207
+      Hero_China_throw_v01_121: 5406510021300350466
+      Hero_China_throw_v01_122: 5749118463329651431
+      Hero_China_throw_v01_123: -3427280260078424003
+      Hero_China_throw_v01_124: 1589162264295173418
+      Hero_China_throw_v01_125: 8741836594648301759
+      Hero_China_throw_v01_126: 2358908173254045983
+      Hero_China_throw_v01_127: 6229250128998007087
+      Hero_China_throw_v01_128: -2933232833765259459
+      Hero_China_throw_v01_129: 2990410146380506659
+      Hero_China_throw_v01_13: 1788813102415965659
+      Hero_China_throw_v01_130: -3312132073661187435
+      Hero_China_throw_v01_131: -4388061943857017148
+      Hero_China_throw_v01_132: -7212935888858132188
+      Hero_China_throw_v01_133: -4886011914486762145
+      Hero_China_throw_v01_134: -5600878318561791823
+      Hero_China_throw_v01_135: -104992584718071458
+      Hero_China_throw_v01_136: 293066105841959610
+      Hero_China_throw_v01_137: -2434186445513583740
+      Hero_China_throw_v01_138: 416544803340394837
+      Hero_China_throw_v01_139: 8783377789968520993
+      Hero_China_throw_v01_14: -2718618586416514741
+      Hero_China_throw_v01_140: -594239454549296917
+      Hero_China_throw_v01_141: -4919139220152152452
+      Hero_China_throw_v01_142: 8428199980959007535
+      Hero_China_throw_v01_143: -5419467927107977378
+      Hero_China_throw_v01_144: 3655740695205239399
+      Hero_China_throw_v01_145: -6143458965164938453
+      Hero_China_throw_v01_146: 2335781853648551155
+      Hero_China_throw_v01_147: -2854165084711216778
+      Hero_China_throw_v01_148: -7413480173842017501
+      Hero_China_throw_v01_149: -3086625118387609377
+      Hero_China_throw_v01_15: -4745626300670921881
+      Hero_China_throw_v01_150: 3075766895226588458
+      Hero_China_throw_v01_151: -3913724763296016820
+      Hero_China_throw_v01_152: -6895660929513064356
+      Hero_China_throw_v01_153: 8942995181941953869
+      Hero_China_throw_v01_154: -6014927167301529971
+      Hero_China_throw_v01_155: -6049384022725164115
+      Hero_China_throw_v01_156: -8057460030720040084
+      Hero_China_throw_v01_157: 5554217557719057736
+      Hero_China_throw_v01_158: -9024827616167755557
+      Hero_China_throw_v01_159: 5046216661978312663
+      Hero_China_throw_v01_16: -2158850969736593398
+      Hero_China_throw_v01_160: -6141481804503511951
+      Hero_China_throw_v01_161: -6435123309917352758
+      Hero_China_throw_v01_162: -8610631497355162494
+      Hero_China_throw_v01_163: 1941932359716653833
+      Hero_China_throw_v01_164: -773867716152862499
+      Hero_China_throw_v01_165: 4412816614506076040
+      Hero_China_throw_v01_166: -5760432871320785311
+      Hero_China_throw_v01_167: 1712962382021310877
+      Hero_China_throw_v01_168: 4379846918651155009
+      Hero_China_throw_v01_169: 2679005360561781567
+      Hero_China_throw_v01_17: -179693912550175762
+      Hero_China_throw_v01_170: -7909182541657327191
+      Hero_China_throw_v01_171: -6385999133886453166
+      Hero_China_throw_v01_172: -1453880127765361520
+      Hero_China_throw_v01_173: -1376915440820005064
+      Hero_China_throw_v01_174: -5039404457401226197
+      Hero_China_throw_v01_175: 2292880520976302240
+      Hero_China_throw_v01_176: -5148916493404947089
+      Hero_China_throw_v01_177: 6746406467738088588
+      Hero_China_throw_v01_178: 2370543833848492809
+      Hero_China_throw_v01_179: -6399609406748652636
+      Hero_China_throw_v01_18: -4903728408322978568
+      Hero_China_throw_v01_180: -745503310661966962
+      Hero_China_throw_v01_181: -8091599676701520427
+      Hero_China_throw_v01_182: 3524319631367303040
+      Hero_China_throw_v01_183: -6972363161194721578
+      Hero_China_throw_v01_184: -7133569515022823018
+      Hero_China_throw_v01_185: 3173053473797758467
+      Hero_China_throw_v01_19: -2867846116093330383
+      Hero_China_throw_v01_2: -5938993089396920966
+      Hero_China_throw_v01_20: -5605003180600234305
+      Hero_China_throw_v01_21: 2218535855375935138
+      Hero_China_throw_v01_22: 8512411509316360539
+      Hero_China_throw_v01_23: 8300102683183415795
+      Hero_China_throw_v01_24: 1772312592834614227
+      Hero_China_throw_v01_25: -1141736903136624910
+      Hero_China_throw_v01_26: -4316543608730216609
+      Hero_China_throw_v01_27: -1654714322404470883
+      Hero_China_throw_v01_28: -4424014455588800422
+      Hero_China_throw_v01_29: 5315283054889392561
+      Hero_China_throw_v01_3: -2748509865912137411
+      Hero_China_throw_v01_30: -5196701127987894444
+      Hero_China_throw_v01_31: 7193376407721446311
+      Hero_China_throw_v01_32: 6837820560905762345
+      Hero_China_throw_v01_33: 887185574254586555
+      Hero_China_throw_v01_34: -6486721796916107230
+      Hero_China_throw_v01_35: 7020133704839525629
+      Hero_China_throw_v01_36: 7529626986418613524
+      Hero_China_throw_v01_37: -2675261522895666145
+      Hero_China_throw_v01_38: 3603500028639362178
+      Hero_China_throw_v01_39: -6068629082100216717
+      Hero_China_throw_v01_4: -2391075735688525620
+      Hero_China_throw_v01_40: 47813481975428026
+      Hero_China_throw_v01_41: 3060062535252268764
+      Hero_China_throw_v01_42: -7216272322938474875
+      Hero_China_throw_v01_43: -1768136296530561638
+      Hero_China_throw_v01_44: 2433869234424585254
+      Hero_China_throw_v01_45: -5945100225499973298
+      Hero_China_throw_v01_46: -48091118523953281
+      Hero_China_throw_v01_47: -4344064087896604146
+      Hero_China_throw_v01_48: -6106554779182273370
+      Hero_China_throw_v01_49: -3741150128221517499
+      Hero_China_throw_v01_5: -4610409588673331582
+      Hero_China_throw_v01_50: -3563224007373652475
+      Hero_China_throw_v01_51: 3341601799279845046
+      Hero_China_throw_v01_52: -3940980835214223374
+      Hero_China_throw_v01_53: 3951347908914296179
+      Hero_China_throw_v01_54: -3889214699682421843
+      Hero_China_throw_v01_55: -2494954432505324323
+      Hero_China_throw_v01_56: -3647005161447672549
+      Hero_China_throw_v01_57: -1497715844163972431
+      Hero_China_throw_v01_58: 730398122092123969
+      Hero_China_throw_v01_59: 3570454137683239180
+      Hero_China_throw_v01_6: 3393298796466350228
+      Hero_China_throw_v01_60: 1016802027972115337
+      Hero_China_throw_v01_61: -3452779409562651513
+      Hero_China_throw_v01_62: -6446097225020729056
+      Hero_China_throw_v01_63: 46364968742916929
+      Hero_China_throw_v01_64: -2820235426722315282
+      Hero_China_throw_v01_65: 2414237699813341483
+      Hero_China_throw_v01_66: 4663449899225137372
+      Hero_China_throw_v01_67: -4905400789515770869
+      Hero_China_throw_v01_68: 93395369558521791
+      Hero_China_throw_v01_69: 6129739428951203488
+      Hero_China_throw_v01_7: 1164187320862576868
+      Hero_China_throw_v01_70: 1037674887649535245
+      Hero_China_throw_v01_71: 1851440943470819488
+      Hero_China_throw_v01_72: -4325063029285960293
+      Hero_China_throw_v01_73: -3786778775079678710
+      Hero_China_throw_v01_74: 7858890515566720174
+      Hero_China_throw_v01_75: 3776184382474790613
+      Hero_China_throw_v01_76: 4836077773040522927
+      Hero_China_throw_v01_77: 8698966612594630035
+      Hero_China_throw_v01_78: 591722482691587382
+      Hero_China_throw_v01_79: -1772318298246558617
+      Hero_China_throw_v01_8: 5442082994116515693
+      Hero_China_throw_v01_80: 5497433223315576116
+      Hero_China_throw_v01_81: 8996725027570401820
+      Hero_China_throw_v01_82: 5451838462482043686
+      Hero_China_throw_v01_83: -1960562194680069051
+      Hero_China_throw_v01_84: 2547177336329238201
+      Hero_China_throw_v01_85: -9118643291916038647
+      Hero_China_throw_v01_86: 7259515815337902334
+      Hero_China_throw_v01_87: -2207204655888043106
+      Hero_China_throw_v01_88: -3990542419046177150
+      Hero_China_throw_v01_89: 687820664084664659
+      Hero_China_throw_v01_9: -1262997258137081518
+      Hero_China_throw_v01_90: 911991080704972067
+      Hero_China_throw_v01_91: 8301220858778422829
+      Hero_China_throw_v01_92: -2440150779955007455
+      Hero_China_throw_v01_93: -6111642207953340491
+      Hero_China_throw_v01_94: 8207198572300437497
+      Hero_China_throw_v01_95: -4189488765680811035
+      Hero_China_throw_v01_96: -3008125191473628661
+      Hero_China_throw_v01_97: 3736615692334912666
+      Hero_China_throw_v01_98: -5197590940960684421
+      Hero_China_throw_v01_99: -1305735470896627018
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

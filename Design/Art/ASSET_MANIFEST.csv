@@ -1,0 +1,22 @@
+id,asset_path,type,status,intended_use,notes
+HERO_CN_IDLE,Assets/CodexArt/Textures/Hero_China_Idle_v01.png,PNG,created_static_concept,player visual concept,transparent static concept not animation sheet
+ENV_CN_ARENA,Assets/CodexArt/Textures/China_Arena_Backdrop_v01.png,PNG,created_static_concept,arena background concept,whole image not tilemap or collision
+MUSIC_CN_LOOP,Assets/CodexArt/Audio/MUS_NightMarket_Loop_v01.wav,WAV,created_audio_sketch,music sketch,original procedural synthesis 112 BPM 8 bars
+SFX_LUCKY_READY,Assets/CodexArt/Audio/SFX_LuckyReady_v01.wav,WAV,created_audio_sketch,lucky ready,original procedural synthesis
+SFX_CURSE,Assets/CodexArt/Audio/SFX_Curse_v01.wav,WAV,created_audio_sketch,curse trigger,original procedural synthesis
+SFX_DICE,Assets/CodexArt/Audio/SFX_DiceHit_v01.wav,WAV,created_audio_sketch,dice impact,original procedural synthesis
+ART_PREVIEW,Assets/CodexArt/Scenes/ArtPreview.unity,Scene,generated_in_unity,isolated editor preview,not Battle integration
+HERO_PREFAB,Assets/CodexArt/Prefabs/Hero_China_Visual_v01.prefab,Prefab,generated_in_unity,visual only,no physics or gameplay scripts
+HUD_PREFAB,Assets/CodexArt/Prefabs/HUD_Style_v01.prefab,Prefab,generated_in_unity,HUD style only,static preview values not gameplay bound
+HERO_IDLE_ATLAS,Assets/CodexArt/Animations/Hero_China_v01/Atlases/Hero_China_idle_v01.png,PNG,verified_in_unity,idle animation,eight distinct source frames
+HERO_WALK_ATLAS,Assets/CodexArt/Animations/Hero_China_v01/Atlases/Hero_China_walk_v01.png,PNG,verified_in_unity,walk animation,eight distinct source frames
+HERO_SPRINT_ATLAS,Assets/CodexArt/Animations/Hero_China_v01/Atlases/Hero_China_sprint_v01.png,PNG,verified_in_unity,sprint animation,eight distinct source frames
+HERO_THROW_ATLAS,Assets/CodexArt/Animations/Hero_China_v01/Atlases/Hero_China_throw_v01.png,PNG,verified_in_unity,throw animation,eight distinct source frames
+HERO_HURT_ATLAS,Assets/CodexArt/Animations/Hero_China_v01/Atlases/Hero_China_hurt_v01.png,PNG,verified_in_unity,hurt animation,eight distinct source frames
+HERO_DEATH_ATLAS,Assets/CodexArt/Animations/Hero_China_v01/Atlases/Hero_China_death_v01.png,PNG,verified_in_unity,death animation,eight distinct source frames ending prone
+HERO_ANIMATION_LIBRARY,Assets/CodexArt/Animations/Hero_China_v01/Data/Hero_China_12fps.asset,AnimationLibrary,verified_in_unity,48 persistent sprite subassets,includes a four frame reused dash sequence
+HERO_ANIMATOR,Assets/CodexArt/Animations/Hero_China_v01/Hero_China_12fps.controller,AnimatorController,generated_in_unity,seven motion states,Speed Sprint Throw Hurt Die Dash parameters
+HERO_ANIMATED_PREFAB,Assets/CodexArt/Prefabs/Hero_China_Animated_v01.prefab,Prefab,verified_in_unity,animated visual and audio events,no gameplay or collision replacement
+AUDIO_LIBRARY_V02,Assets/CodexArt/Audio/Pack_v02/LuckyAudioLibrary_v02.asset,AudioLibrary,verified_in_unity,8 music and 26 SFX categories,53 distinct WAV files including variations
+ANIMATION_AUDIO_PREVIEW,Assets/CodexArt/Scenes/AnimationAudioPreview.unity,Scene,verified_render,animated gallery and audio audition,press Play for audio buttons
+ANIMATION_REVIEW_GIF,Design/Art/Review/Hero_Animations_12fps.gif,GIF,verified_decode,24 frame two second motion preview,12 fps

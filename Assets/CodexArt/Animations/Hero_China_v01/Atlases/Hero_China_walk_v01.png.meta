@@ -1,0 +1,3005 @@
+fileFormatVersion: 2
+guid: 29e90aef2932ae5499997776687c7bf2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7924050174709392766
+    second: Hero_China_walk_v01_0
+  - first:
+      213: -5196064706117769995
+    second: Hero_China_walk_v01_1
+  - first:
+      213: -2044569722761135537
+    second: Hero_China_walk_v01_2
+  - first:
+      213: 4648955768596836528
+    second: Hero_China_walk_v01_3
+  - first:
+      213: -4998966934321820768
+    second: Hero_China_walk_v01_4
+  - first:
+      213: -8583810291327144820
+    second: Hero_China_walk_v01_5
+  - first:
+      213: -6657225516698351901
+    second: Hero_China_walk_v01_6
+  - first:
+      213: -271327580916977290
+    second: Hero_China_walk_v01_7
+  - first:
+      213: -8431246651917865801
+    second: Hero_China_walk_v01_8
+  - first:
+      213: -1443585639365603670
+    second: Hero_China_walk_v01_9
+  - first:
+      213: 5924462882512826483
+    second: Hero_China_walk_v01_10
+  - first:
+      213: 7038655344252685745
+    second: Hero_China_walk_v01_11
+  - first:
+      213: 2948936090482510451
+    second: Hero_China_walk_v01_12
+  - first:
+      213: -1483577857764149680
+    second: Hero_China_walk_v01_13
+  - first:
+      213: -7906407317024469613
+    second: Hero_China_walk_v01_14
+  - first:
+      213: -6739869297690341697
+    second: Hero_China_walk_v01_15
+  - first:
+      213: -6109177580163006566
+    second: Hero_China_walk_v01_16
+  - first:
+      213: -4857204390947137069
+    second: Hero_China_walk_v01_17
+  - first:
+      213: -4791839689621813205
+    second: Hero_China_walk_v01_18
+  - first:
+      213: 1137811980262988738
+    second: Hero_China_walk_v01_19
+  - first:
+      213: -183169439450330291
+    second: Hero_China_walk_v01_20
+  - first:
+      213: -7625390494063134165
+    second: Hero_China_walk_v01_21
+  - first:
+      213: 5172915318855353393
+    second: Hero_China_walk_v01_22
+  - first:
+      213: -5363190398349336923
+    second: Hero_China_walk_v01_23
+  - first:
+      213: 7770088968102852806
+    second: Hero_China_walk_v01_24
+  - first:
+      213: -5154888636728965356
+    second: Hero_China_walk_v01_25
+  - first:
+      213: 4403927312516118249
+    second: Hero_China_walk_v01_26
+  - first:
+      213: -1505892755646271192
+    second: Hero_China_walk_v01_27
+  - first:
+      213: -844578203558031166
+    second: Hero_China_walk_v01_28
+  - first:
+      213: 8820986004446850876
+    second: Hero_China_walk_v01_29
+  - first:
+      213: -8864238427861591609
+    second: Hero_China_walk_v01_30
+  - first:
+      213: 2683251233001106163
+    second: Hero_China_walk_v01_31
+  - first:
+      213: -9031766435267980327
+    second: Hero_China_walk_v01_32
+  - first:
+      213: 7458446319905053778
+    second: Hero_China_walk_v01_33
+  - first:
+      213: -5418498685183832226
+    second: Hero_China_walk_v01_34
+  - first:
+      213: -5163926826225849144
+    second: Hero_China_walk_v01_35
+  - first:
+      213: -2510103561340879315
+    second: Hero_China_walk_v01_36
+  - first:
+      213: -6206409056030237968
+    second: Hero_China_walk_v01_37
+  - first:
+      213: 2141076901127504112
+    second: Hero_China_walk_v01_38
+  - first:
+      213: 3729265696626214089
+    second: Hero_China_walk_v01_39
+  - first:
+      213: -7465521788640675176
+    second: Hero_China_walk_v01_40
+  - first:
+      213: 1009017700865086454
+    second: Hero_China_walk_v01_41
+  - first:
+      213: -4934678128646356337
+    second: Hero_China_walk_v01_42
+  - first:
+      213: -6056171597027546679
+    second: Hero_China_walk_v01_43
+  - first:
+      213: 3668330417391405793
+    second: Hero_China_walk_v01_44
+  - first:
+      213: 791214912417485010
+    second: Hero_China_walk_v01_45
+  - first:
+      213: -7243348529634397425
+    second: Hero_China_walk_v01_46
+  - first:
+      213: 5582608717589651709
+    second: Hero_China_walk_v01_47
+  - first:
+      213: -4512989428833576242
+    second: Hero_China_walk_v01_48
+  - first:
+      213: -8133514014955508867
+    second: Hero_China_walk_v01_49
+  - first:
+      213: -6662007338352140259
+    second: Hero_China_walk_v01_50
+  - first:
+      213: -7988077500800019391
+    second: Hero_China_walk_v01_51
+  - first:
+      213: -7513077418166688589
+    second: Hero_China_walk_v01_52
+  - first:
+      213: -7462374494254562656
+    second: Hero_China_walk_v01_53
+  - first:
+      213: 6464667740912415787
+    second: Hero_China_walk_v01_54
+  - first:
+      213: -7138432522905470040
+    second: Hero_China_walk_v01_55
+  - first:
+      213: 2214148053849298028
+    second: Hero_China_walk_v01_56
+  - first:
+      213: 5577596991640343651
+    second: Hero_China_walk_v01_57
+  - first:
+      213: 2601905706652541608
+    second: Hero_China_walk_v01_58
+  - first:
+      213: 759203133309744069
+    second: Hero_China_walk_v01_59
+  - first:
+      213: 3530297913870328099
+    second: Hero_China_walk_v01_60
+  - first:
+      213: 4955593820412321017
+    second: Hero_China_walk_v01_61
+  - first:
+      213: 8473901485262832355
+    second: Hero_China_walk_v01_62
+  - first:
+      213: 6525667955886056096
+    second: Hero_China_walk_v01_63
+  - first:
+      213: -384059979037404281
+    second: Hero_China_walk_v01_64
+  - first:
+      213: 8570115630596718518
+    second: Hero_China_walk_v01_65
+  - first:
+      213: 7555723935922939236
+    second: Hero_China_walk_v01_66
+  - first:
+      213: -7817894735792184200
+    second: Hero_China_walk_v01_67
+  - first:
+      213: 9178696302437821185
+    second: Hero_China_walk_v01_68
+  - first:
+      213: 444446488102682962
+    second: Hero_China_walk_v01_69
+  - first:
+      213: -1241686919298101277
+    second: Hero_China_walk_v01_70
+  - first:
+      213: 5554662524572082883
+    second: Hero_China_walk_v01_71
+  - first:
+      213: -4133431187430303035
+    second: Hero_China_walk_v01_72
+  - first:
+      213: 2020156047682288843
+    second: Hero_China_walk_v01_73
+  - first:
+      213: 3779281393284741271
+    second: Hero_China_walk_v01_74
+  - first:
+      213: -7083983152109096954
+    second: Hero_China_walk_v01_75
+  - first:
+      213: 2763884824230216939
+    second: Hero_China_walk_v01_76
+  - first:
+      213: -7809573170223182611
+    second: Hero_China_walk_v01_77
+  - first:
+      213: 5266003251947902648
+    second: Hero_China_walk_v01_78
+  - first:
+      213: -1948847282995458109
+    second: Hero_China_walk_v01_79
+  - first:
+      213: 6252990284676107436
+    second: Hero_China_walk_v01_80
+  - first:
+      213: -8215277207854036930
+    second: Hero_China_walk_v01_81
+  - first:
+      213: -8260634712550211842
+    second: Hero_China_walk_v01_82
+  - first:
+      213: 865549198536083055
+    second: Hero_China_walk_v01_83
+  - first:
+      213: 8843802375573137200
+    second: Hero_China_walk_v01_84
+  - first:
+      213: -7547245885100441554
+    second: Hero_China_walk_v01_85
+  - first:
+      213: -7355982849502846056
+    second: Hero_China_walk_v01_86
+  - first:
+      213: 5931804356741677434
+    second: Hero_China_walk_v01_87
+  - first:
+      213: 7879917738277826320
+    second: Hero_China_walk_v01_88
+  - first:
+      213: -3649713819865620775
+    second: Hero_China_walk_v01_89
+  - first:
+      213: -26463163992349534
+    second: Hero_China_walk_v01_90
+  - first:
+      213: 2933453566254115144
+    second: Hero_China_walk_v01_91
+  - first:
+      213: -3367722981700619390
+    second: Hero_China_walk_v01_92
+  - first:
+      213: 5975419916819879023
+    second: Hero_China_walk_v01_93
+  - first:
+      213: -8653129815232550679
+    second: Hero_China_walk_v01_94
+  - first:
+      213: -973381449810720979
+    second: Hero_China_walk_v01_95
+  - first:
+      213: -4586590712548636640
+    second: Hero_China_walk_v01_96
+  - first:
+      213: 2186584772375924741
+    second: Hero_China_walk_v01_97
+  - first:
+      213: -297463368499373945
+    second: Hero_China_walk_v01_98
+  - first:
+      213: 2306305987401844748
+    second: Hero_China_walk_v01_99
+  - first:
+      213: 6183565915298855621
+    second: Hero_China_walk_v01_100
+  - first:
+      213: 1755029323780347804
+    second: Hero_China_walk_v01_101
+  - first:
+      213: 5464223266260654771
+    second: Hero_China_walk_v01_102
+  - first:
+      213: -7766821158368223763
+    second: Hero_China_walk_v01_103
+  - first:
+      213: 1944867235790960235
+    second: Hero_China_walk_v01_104
+  - first:
+      213: -295134797517096195
+    second: Hero_China_walk_v01_105
+  - first:
+      213: -1553393913095457918
+    second: Hero_China_walk_v01_106
+  - first:
+      213: -8047307661620530274
+    second: Hero_China_walk_v01_107
+  - first:
+      213: 1731196670595999917
+    second: Hero_China_walk_v01_108
+  - first:
+      213: -724507278222064527
+    second: Hero_China_walk_v01_109
+  - first:
+      213: -8385505009162655229
+    second: Hero_China_walk_v01_110
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 461
+        height: 887
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a131a795e180290800000000000000
+      internalID: -7924050174709392766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 821
+        width: 17
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4e7e10eaed3e7b0800000000000000
+      internalID: -5196064706117769995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 858
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4abd447baa30a3e0800000000000000
+      internalID: -2044569722761135537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_3
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 0
+        width: 447
+        height: 887
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0b7bbe3a8648040800000000000000
+      internalID: 4648955768596836528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_4
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 829
+        width: 28
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab03d31f0a10aab0800000000000000
+      internalID: -4998966934321820768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_5
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 852
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c6a1ed40e20e880800000000000000
+      internalID: -8583810291327144820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_6
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 0
+        width: 447
+        height: 887
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6478ff9a8cc93a0800000000000000
+      internalID: -6657225516698351901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_7
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 0
+        width: 460
+        height: 887
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6717da1b00d0c3cf0800000000000000
+      internalID: -271327580916977290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_8
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 829
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bcebba37d13efa80800000000000000
+      internalID: -8431246651917865801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_9
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 825
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae02ca628a57fbe0800000000000000
+      internalID: -1443585639365603670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_10
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 829
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 370f92d3a9be73250800000000000000
+      internalID: 5924462882512826483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_11
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 789
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd06924eb35ea160800000000000000
+      internalID: 7038655344252685745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_12
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 811
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37a0a8a00c9bce820800000000000000
+      internalID: 2948936090482510451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_13
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 804
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05635577cc5496be0800000000000000
+      internalID: -1483577857764149680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_14
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 813
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d05336f6cc64290800000000000000
+      internalID: -7906407317024469613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_15
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 811
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe0b96459c2772a0800000000000000
+      internalID: -6739869297690341697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_16
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 799
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f7a90db57d73ba0800000000000000
+      internalID: -6109177580163006566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_17
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 789
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d9d02c475eb79cb0800000000000000
+      internalID: -4857204390947137069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_18
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 775
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b284977c037ff7db0800000000000000
+      internalID: -4791839689621813205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_19
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 721
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cb52c8b7f15acf00800000000000000
+      internalID: 1137811980262988738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_20
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 743
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4b0bd38d50457df0800000000000000
+      internalID: -183169439450330291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_21
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 743
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2af9b72fbb2d2690800000000000000
+      internalID: -7625390494063134165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_22
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 729
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134cc814313e9c740800000000000000
+      internalID: 5172915318855353393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_23
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 705
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae1a938fbe1295b0800000000000000
+      internalID: -5363190398349336923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_24
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 709
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8b3f0bfb6e4db60800000000000000
+      internalID: 7770088968102852806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_25
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 698
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417821fb8182678b0800000000000000
+      internalID: -5154888636728965356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_26
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 696
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6f927ce84ed1d30800000000000000
+      internalID: 4403927312516118249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_27
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 696
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 821bedd648ef91be0800000000000000
+      internalID: -1505892755646271192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_28
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 687
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c0d2ef39947744f0800000000000000
+      internalID: -844578203558031166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_29
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 696
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f2fb319007a6a70800000000000000
+      internalID: 8820986004446850876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_30
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 670
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c951f65d16ebf480800000000000000
+      internalID: -8864238427861591609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_31
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 676
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fae82aa7c2dc3520800000000000000
+      internalID: 2683251233001106163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_32
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 644
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d35e8b8748b8a280800000000000000
+      internalID: -9031766435267980327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_33
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 650
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c92425969b18760800000000000000
+      internalID: 7458446319905053778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_34
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 630
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f42bd7720adc4b0800000000000000
+      internalID: -5418498685183832226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_35
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 630
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cca2b449eb0658b0800000000000000
+      internalID: -5163926826225849144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_36
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 580
+        width: 19
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e75dc2c125a2dd0800000000000000
+      internalID: -2510103561340879315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_37
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 606
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fadc84b8d76ed9a0800000000000000
+      internalID: -6206409056030237968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_38
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 590
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f0cf700912a6bd10800000000000000
+      internalID: 2141076901127504112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_39
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 582
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c48470846301c330800000000000000
+      internalID: 3729265696626214089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_40
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 582
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89a322dbc73256890800000000000000
+      internalID: -7465521788640675176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_41
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 579
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f31520c040c00e00800000000000000
+      internalID: 1009017700865086454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_42
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 571
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8205251360848bb0800000000000000
+      internalID: -4934678128646356337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_43
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 545
+        width: 36
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9ec5cf40824fba0800000000000000
+      internalID: -6056171597027546679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_44
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 532
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea0067341788e230800000000000000
+      internalID: 3668330417391405793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_45
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 531
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d0d2a355c5fafa00800000000000000
+      internalID: 791214912417485010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_46
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 530
+        width: 63
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f033bc2a3e47a7b90800000000000000
+      internalID: -7243348529634397425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_47
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 539
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df02eebfc09697d40800000000000000
+      internalID: 5582608717589651709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_48
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 517
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca184b7604ae51c0800000000000000
+      internalID: -4512989428833576242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_49
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 495
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b6aeab814ff1f80800000000000000
+      internalID: -8133514014955508867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_50
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 521
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10a9726f9bcb83a0800000000000000
+      internalID: -6662007338352140259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_51
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 517
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144568ee5d5a42190800000000000000
+      internalID: -7988077500800019391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_52
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 517
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b46a28e4ef2cb790800000000000000
+      internalID: -7513077418166688589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_53
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 505
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a285015fe1507890800000000000000
+      internalID: -7462374494254562656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_54
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 436
+        width: 46
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b24f2002f0d17b950800000000000000
+      internalID: 6464667740912415787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_55
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 491
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8abbf1301713fec90800000000000000
+      internalID: -7138432522905470040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_56
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 491
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c645fc58ceb3abe10800000000000000
+      internalID: 2214148053849298028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_57
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 483
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364920b99ea976d40800000000000000
+      internalID: 5577596991640343651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_58
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 490
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a226186473db1420800000000000000
+      internalID: 2601905706652541608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_59
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 491
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c37a413a3b398a00800000000000000
+      internalID: 759203133309744069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_60
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 475
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3212b839f332ef030800000000000000
+      internalID: 3530297913870328099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_61
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 468
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc1cc4e25ec5c440800000000000000
+      internalID: 4955593820412321017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_62
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 457
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e20fb21188599570800000000000000
+      internalID: 8473901485262832355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_63
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 445
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a2ecb07e64df8a50800000000000000
+      internalID: 6525667955886056096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_64
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 420
+        width: 35
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7831801eb7b8baaf0800000000000000
+      internalID: -384059979037404281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_65
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 6
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf7db572ca2fe670800000000000000
+      internalID: 8570115630596718518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_66
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 418
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4656a9543e25bd860800000000000000
+      internalID: 7555723935922939236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_67
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 414
+        width: 44
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874e5b5a822418390800000000000000
+      internalID: -7817894735792184200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_68
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 442
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b6ffff7a7416f70800000000000000
+      internalID: 9178696302437821185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_69
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 431
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 251c705e9bdfa2600800000000000000
+      internalID: 444446488102682962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_70
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 422
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3efccfc5354a4cee0800000000000000
+      internalID: -1241686919298101277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_71
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 418
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c22b40e220261d40800000000000000
+      internalID: 5554662524572082883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_72
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 418
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca12b12c3a13a6c0800000000000000
+      internalID: -4133431187430303035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_73
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 410
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bccb5fcd839090c10800000000000000
+      internalID: 2020156047682288843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_74
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 380
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798faf85764b27430800000000000000
+      internalID: 3779281393284741271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_75
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 401
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6007faf0bd2a0bd90800000000000000
+      internalID: -7083983152109096954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_76
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 351
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4c55c9a9a4b5620800000000000000
+      internalID: 2763884824230216939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_77
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 354
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec0d6d1492de9390800000000000000
+      internalID: -7809573170223182611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_78
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 359
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b61862ae0a941940800000000000000
+      internalID: 5266003251947902648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_79
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 344
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf0297b8bd44f4e0800000000000000
+      internalID: -1948847282995458109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_80
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 344
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac861eb88517c650800000000000000
+      internalID: 6252990284676107436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_81
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 332
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e384f76e7e87dfd80800000000000000
+      internalID: -8215277207854036930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_82
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 246
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efefe23ee745c5d80800000000000000
+      internalID: -8260634712550211842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_83
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 257
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f660e52096c030c00800000000000000
+      internalID: 865549198536083055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_84
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 207
+        width: 41
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 037eac3776f7bba70800000000000000
+      internalID: 8843802375573137200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_85
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 201
+        width: 33
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e204f02cadbc24790800000000000000
+      internalID: -7547245885100441554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_86
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 221
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8936481729c4ae990800000000000000
+      internalID: -7355982849502846056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_87
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 203
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a71c3b862a0025250800000000000000
+      internalID: 5931804356741677434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_88
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 176
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01f6951fe671b5d60800000000000000
+      internalID: 7879917738277826320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_89
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 178
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de531b2e9c995dc0800000000000000
+      internalID: -3649713819865620775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_90
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 178
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a46a9e74ebf1aff0800000000000000
+      internalID: -26463163992349534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_91
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 183
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849eda5f978b5b820800000000000000
+      internalID: 2933453566254115144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_92
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 132
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283b0d58ac17341d0800000000000000
+      internalID: -3367722981700619390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_93
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 154
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f64d7d551c4fce250800000000000000
+      internalID: 5975419916819879023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_94
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 137
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e8e8bf7748e9e780800000000000000
+      internalID: -8653129815232550679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_95
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 112
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d27c3158abadd72f0800000000000000
+      internalID: -973381449810720979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_96
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 112
+        width: 44
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028ce683c082950c0800000000000000
+      internalID: -4586590712548636640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_97
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 96
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500deb4f34f485e10800000000000000
+      internalID: 2186584772375924741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_98
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 84
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78857e274a23fdbf0800000000000000
+      internalID: -297463368499373945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_99
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 82
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0881728315a10020800000000000000
+      internalID: 2306305987401844748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_100
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 45
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5caf992207070d550800000000000000
+      internalID: 6183565915298855621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_101
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 63
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9752561fdd1b5810800000000000000
+      internalID: 1755029323780347804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_102
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 51
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba14e62c12d4db40800000000000000
+      internalID: 5464223266260654771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_103
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 49
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded597d8e45b63490800000000000000
+      internalID: -7766821158368223763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_104
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 27
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66bd94527e8dfa10800000000000000
+      internalID: 1944867235790960235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_105
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 29
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfaf221277877ebf0800000000000000
+      internalID: -295134797517096195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_106
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 37
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283f0bd577c317ae0800000000000000
+      internalID: -1553393913095457918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_107
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 0
+        width: 52
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9334d67158325090800000000000000
+      internalID: -8047307661620530274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_108
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 17
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da8a63b1332760810800000000000000
+      internalID: 1731196670595999917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_109
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1748364187802f5f0800000000000000
+      internalID: -724507278222064527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_walk_v01_110
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 0
+        width: 40
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ae99a5f93b0ab80800000000000000
+      internalID: -8385505009162655229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hero_China_walk_v01_0: -7924050174709392766
+      Hero_China_walk_v01_1: -5196064706117769995
+      Hero_China_walk_v01_10: 5924462882512826483
+      Hero_China_walk_v01_100: 6183565915298855621
+      Hero_China_walk_v01_101: 1755029323780347804
+      Hero_China_walk_v01_102: 5464223266260654771
+      Hero_China_walk_v01_103: -7766821158368223763
+      Hero_China_walk_v01_104: 1944867235790960235
+      Hero_China_walk_v01_105: -295134797517096195
+      Hero_China_walk_v01_106: -1553393913095457918
+      Hero_China_walk_v01_107: -8047307661620530274
+      Hero_China_walk_v01_108: 1731196670595999917
+      Hero_China_walk_v01_109: -724507278222064527
+      Hero_China_walk_v01_11: 7038655344252685745
+      Hero_China_walk_v01_110: -8385505009162655229
+      Hero_China_walk_v01_12: 2948936090482510451
+      Hero_China_walk_v01_13: -1483577857764149680
+      Hero_China_walk_v01_14: -7906407317024469613
+      Hero_China_walk_v01_15: -6739869297690341697
+      Hero_China_walk_v01_16: -6109177580163006566
+      Hero_China_walk_v01_17: -4857204390947137069
+      Hero_China_walk_v01_18: -4791839689621813205
+      Hero_China_walk_v01_19: 1137811980262988738
+      Hero_China_walk_v01_2: -2044569722761135537
+      Hero_China_walk_v01_20: -183169439450330291
+      Hero_China_walk_v01_21: -7625390494063134165
+      Hero_China_walk_v01_22: 5172915318855353393
+      Hero_China_walk_v01_23: -5363190398349336923
+      Hero_China_walk_v01_24: 7770088968102852806
+      Hero_China_walk_v01_25: -5154888636728965356
+      Hero_China_walk_v01_26: 4403927312516118249
+      Hero_China_walk_v01_27: -1505892755646271192
+      Hero_China_walk_v01_28: -844578203558031166
+      Hero_China_walk_v01_29: 8820986004446850876
+      Hero_China_walk_v01_3: 4648955768596836528
+      Hero_China_walk_v01_30: -8864238427861591609
+      Hero_China_walk_v01_31: 2683251233001106163
+      Hero_China_walk_v01_32: -9031766435267980327
+      Hero_China_walk_v01_33: 7458446319905053778
+      Hero_China_walk_v01_34: -5418498685183832226
+      Hero_China_walk_v01_35: -5163926826225849144
+      Hero_China_walk_v01_36: -2510103561340879315
+      Hero_China_walk_v01_37: -6206409056030237968
+      Hero_China_walk_v01_38: 2141076901127504112
+      Hero_China_walk_v01_39: 3729265696626214089
+      Hero_China_walk_v01_4: -4998966934321820768
+      Hero_China_walk_v01_40: -7465521788640675176
+      Hero_China_walk_v01_41: 1009017700865086454
+      Hero_China_walk_v01_42: -4934678128646356337
+      Hero_China_walk_v01_43: -6056171597027546679
+      Hero_China_walk_v01_44: 3668330417391405793
+      Hero_China_walk_v01_45: 791214912417485010
+      Hero_China_walk_v01_46: -7243348529634397425
+      Hero_China_walk_v01_47: 5582608717589651709
+      Hero_China_walk_v01_48: -4512989428833576242
+      Hero_China_walk_v01_49: -8133514014955508867
+      Hero_China_walk_v01_5: -8583810291327144820
+      Hero_China_walk_v01_50: -6662007338352140259
+      Hero_China_walk_v01_51: -7988077500800019391
+      Hero_China_walk_v01_52: -7513077418166688589
+      Hero_China_walk_v01_53: -7462374494254562656
+      Hero_China_walk_v01_54: 6464667740912415787
+      Hero_China_walk_v01_55: -7138432522905470040
+      Hero_China_walk_v01_56: 2214148053849298028
+      Hero_China_walk_v01_57: 5577596991640343651
+      Hero_China_walk_v01_58: 2601905706652541608
+      Hero_China_walk_v01_59: 759203133309744069
+      Hero_China_walk_v01_6: -6657225516698351901
+      Hero_China_walk_v01_60: 3530297913870328099
+      Hero_China_walk_v01_61: 4955593820412321017
+      Hero_China_walk_v01_62: 8473901485262832355
+      Hero_China_walk_v01_63: 6525667955886056096
+      Hero_China_walk_v01_64: -384059979037404281
+      Hero_China_walk_v01_65: 8570115630596718518
+      Hero_China_walk_v01_66: 7555723935922939236
+      Hero_China_walk_v01_67: -7817894735792184200
+      Hero_China_walk_v01_68: 9178696302437821185
+      Hero_China_walk_v01_69: 444446488102682962
+      Hero_China_walk_v01_7: -271327580916977290
+      Hero_China_walk_v01_70: -1241686919298101277
+      Hero_China_walk_v01_71: 5554662524572082883
+      Hero_China_walk_v01_72: -4133431187430303035
+      Hero_China_walk_v01_73: 2020156047682288843
+      Hero_China_walk_v01_74: 3779281393284741271
+      Hero_China_walk_v01_75: -7083983152109096954
+      Hero_China_walk_v01_76: 2763884824230216939
+      Hero_China_walk_v01_77: -7809573170223182611
+      Hero_China_walk_v01_78: 5266003251947902648
+      Hero_China_walk_v01_79: -1948847282995458109
+      Hero_China_walk_v01_8: -8431246651917865801
+      Hero_China_walk_v01_80: 6252990284676107436
+      Hero_China_walk_v01_81: -8215277207854036930
+      Hero_China_walk_v01_82: -8260634712550211842
+      Hero_China_walk_v01_83: 865549198536083055
+      Hero_China_walk_v01_84: 8843802375573137200
+      Hero_China_walk_v01_85: -7547245885100441554
+      Hero_China_walk_v01_86: -7355982849502846056
+      Hero_China_walk_v01_87: 5931804356741677434
+      Hero_China_walk_v01_88: 7879917738277826320
+      Hero_China_walk_v01_89: -3649713819865620775
+      Hero_China_walk_v01_9: -1443585639365603670
+      Hero_China_walk_v01_90: -26463163992349534
+      Hero_China_walk_v01_91: 2933453566254115144
+      Hero_China_walk_v01_92: -3367722981700619390
+      Hero_China_walk_v01_93: 5975419916819879023
+      Hero_China_walk_v01_94: -8653129815232550679
+      Hero_China_walk_v01_95: -973381449810720979
+      Hero_China_walk_v01_96: -4586590712548636640
+      Hero_China_walk_v01_97: 2186584772375924741
+      Hero_China_walk_v01_98: -297463368499373945
+      Hero_China_walk_v01_99: 2306305987401844748
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

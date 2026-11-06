@@ -1,0 +1,68 @@
+{
+    "revision": 1,
+    "fps": 12,
+    "sourceFrames": 48,
+    "animationClips": 7,
+    "musicCues": 8,
+    "sfxFiles": 45,
+    "scene": "Assets/CodexArt/Scenes/AnimationAudioPreview.unity",
+    "gameplayIntegrated": false,
+    "verifiedAtUtc": "2026-11-06T00:02:21.2080733Z",
+    "motions": [
+        {
+            "id": "idle",
+            "frames": 8,
+            "fps": 12,
+            "loop": true,
+            "atlasWidth": 1774,
+            "atlasHeight": 887,
+            "uniqueFrameHashes": 8
+        },
+        {
+            "id": "walk",
+            "frames": 8,
+            "fps": 12,
+            "loop": true,
+            "atlasWidth": 1774,
+            "atlasHeight": 887,
+            "uniqueFrameHashes": 8
+        },
+        {
+            "id": "sprint",
+            "frames": 8,
+            "fps": 12,
+            "loop": true,
+            "atlasWidth": 1774,
+            "atlasHeight": 887,
+            "uniqueFrameHashes": 8
+        },
+        {
+            "id": "throw",
+            "frames": 8,
+            "fps": 12,
+            "loop": false,
+            "atlasWidth": 1774,
+            "atlasHeight": 887,
+            "uniqueFrameHashes": 8
+        },
+        {
+            "id": "hurt",
+            "frames": 8,
+            "fps": 12,
+            "loop": false,
+            "atlasWidth": 1774,
+            "atlasHeight": 887,
+            "uniqueFrameHashes": 8
+        },
+        {
+            "id": "death",
+            "frames": 8,
+            "fps": 12,
+            "loop": false,
+            "atlasWidth": 1774,
+            "atlasHeight": 887,
+            "uniqueFrameHashes": 8
+        }
+    ],
+    "warnings": []
+}

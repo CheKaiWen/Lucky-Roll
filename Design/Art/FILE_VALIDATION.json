@@ -1,0 +1,58 @@
+[
+  {
+    "file": "China_Arena_Backdrop_v01.png",
+    "width": 1672,
+    "height": 941,
+    "depth": 8,
+    "colorType": 2,
+    "alpha": null
+  },
+  {
+    "file": "Hero_China_Idle_v01.png",
+    "width": 1199,
+    "height": 1312,
+    "depth": 8,
+    "colorType": 6,
+    "alpha": {
+      "transparentPixels": 935815,
+      "opaquePixels": 1392,
+      "transparentFraction": 0.5948904320673732
+    }
+  },
+  {
+    "file": "MUS_NightMarket_Loop_v01.wav",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bits": 16,
+    "seconds": 17.142857142857142,
+    "peak": 10562,
+    "validSize": true
+  },
+  {
+    "file": "SFX_Curse_v01.wav",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bits": 16,
+    "seconds": 0.65,
+    "peak": 8327,
+    "validSize": true
+  },
+  {
+    "file": "SFX_DiceHit_v01.wav",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bits": 16,
+    "seconds": 0.2,
+    "peak": 10070,
+    "validSize": true
+  },
+  {
+    "file": "SFX_LuckyReady_v01.wav",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bits": 16,
+    "seconds": 1,
+    "peak": 16133,
+    "validSize": true
+  }
+]

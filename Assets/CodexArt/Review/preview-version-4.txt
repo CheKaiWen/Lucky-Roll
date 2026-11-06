@@ -1,0 +1,1 @@
+Preview 4: fixed review canvas, readable labels and hero prefab at local origin.

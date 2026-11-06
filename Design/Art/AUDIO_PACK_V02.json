@@ -1,0 +1,509 @@
+{
+  "version": 2,
+  "originalProceduralSynthesis": true,
+  "files": [
+    {
+      "id": "SFX_ThrowDice_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_ThrowDice_1.wav",
+      "seconds": 0.32,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.09860398154800536
+    },
+    {
+      "id": "SFX_DiceImpact_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_DiceImpact_1.wav",
+      "seconds": 0.24,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.10619830692939654
+    },
+    {
+      "id": "SFX_Dash_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_Dash_1.wav",
+      "seconds": 0.36,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.1064897135706155
+    },
+    {
+      "id": "SFX_FootstepStone_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_FootstepStone_1.wav",
+      "seconds": 0.14,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.07178209127310903
+    },
+    {
+      "id": "SFX_FootstepWood_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_FootstepWood_1.wav",
+      "seconds": 0.18,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.09834068440373485
+    },
+    {
+      "id": "SFX_LootCoin_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_LootCoin_1.wav",
+      "seconds": 0.6,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.14489964502020336
+    },
+    {
+      "id": "SFX_UIClick_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_UIClick_1.wav",
+      "seconds": 0.12,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.14216113356905186
+    },
+    {
+      "id": "SFX_ThrowDice_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_ThrowDice_2.wav",
+      "seconds": 0.32,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.09639871101126188
+    },
+    {
+      "id": "SFX_DiceImpact_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_DiceImpact_2.wav",
+      "seconds": 0.24,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.1057378375816092
+    },
+    {
+      "id": "SFX_Dash_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_Dash_2.wav",
+      "seconds": 0.36,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.10726249565967133
+    },
+    {
+      "id": "SFX_FootstepStone_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_FootstepStone_2.wav",
+      "seconds": 0.14,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.07137093407703553
+    },
+    {
+      "id": "SFX_FootstepWood_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_FootstepWood_2.wav",
+      "seconds": 0.18,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.09824699448791982
+    },
+    {
+      "id": "SFX_LootCoin_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_LootCoin_2.wav",
+      "seconds": 0.6,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.14667576284688566
+    },
+    {
+      "id": "SFX_UIClick_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_UIClick_2.wav",
+      "seconds": 0.12,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.14205687203032924
+    },
+    {
+      "id": "SFX_ThrowDice_3",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_ThrowDice_3.wav",
+      "seconds": 0.32,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.09799034139965947
+    },
+    {
+      "id": "SFX_DiceImpact_3",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_DiceImpact_3.wav",
+      "seconds": 0.24,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.1038522369627424
+    },
+    {
+      "id": "SFX_Dash_3",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_Dash_3.wav",
+      "seconds": 0.36,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.10615508590136728
+    },
+    {
+      "id": "SFX_FootstepStone_3",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_FootstepStone_3.wav",
+      "seconds": 0.14,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.07297580097273328
+    },
+    {
+      "id": "SFX_FootstepWood_3",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_FootstepWood_3.wav",
+      "seconds": 0.18,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.09816268088796895
+    },
+    {
+      "id": "SFX_LootCoin_3",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_LootCoin_3.wav",
+      "seconds": 0.6,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.14549537310062105
+    },
+    {
+      "id": "SFX_UIClick_3",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_UIClick_3.wav",
+      "seconds": 0.12,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.142108475519664
+    },
+    {
+      "id": "SFX_DiceMiss_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_DiceMiss_1.wav",
+      "seconds": 0.2,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.06513560394593101
+    },
+    {
+      "id": "SFX_PlayerHurt_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_PlayerHurt_1.wav",
+      "seconds": 0.48,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.08182387328080626
+    },
+    {
+      "id": "SFX_EnemyHit_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_EnemyHit_1.wav",
+      "seconds": 0.23,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.13752216771041254
+    },
+    {
+      "id": "SFX_EnemyDeath_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_EnemyDeath_1.wav",
+      "seconds": 0.5,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.07311527169927218
+    },
+    {
+      "id": "SFX_BlastNormal_1",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_BlastNormal_1.wav",
+      "seconds": 0.65,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.08163492393911571
+    },
+    {
+      "id": "SFX_DiceMiss_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_DiceMiss_2.wav",
+      "seconds": 0.2,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.06490871682753739
+    },
+    {
+      "id": "SFX_PlayerHurt_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_PlayerHurt_2.wav",
+      "seconds": 0.48,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.08784705580523793
+    },
+    {
+      "id": "SFX_EnemyHit_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_EnemyHit_2.wav",
+      "seconds": 0.23,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.13717130958778506
+    },
+    {
+      "id": "SFX_EnemyDeath_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_EnemyDeath_2.wav",
+      "seconds": 0.5,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.07571648072633823
+    },
+    {
+      "id": "SFX_BlastNormal_2",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_BlastNormal_2.wav",
+      "seconds": 0.65,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.07620923135284452
+    },
+    {
+      "id": "SFX_PlayerDeath",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_PlayerDeath.wav",
+      "seconds": 1.1,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.11108856745071842
+    },
+    {
+      "id": "SFX_LootUpgrade",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_LootUpgrade.wav",
+      "seconds": 1.3,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.12636626560620656
+    },
+    {
+      "id": "SFX_UIHover",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_UIHover.wav",
+      "seconds": 0.09,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.08338418978442647
+    },
+    {
+      "id": "SFX_UIBack",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_UIBack.wav",
+      "seconds": 0.23,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.11528932371311235
+    },
+    {
+      "id": "SFX_UIDeny",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_UIDeny.wav",
+      "seconds": 0.3,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.10248905155423518
+    },
+    {
+      "id": "SFX_BlastLucky",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_BlastLucky.wav",
+      "seconds": 1,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.07427081251529459
+    },
+    {
+      "id": "SFX_LuckyReady",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_LuckyReady.wav",
+      "seconds": 0.85,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.1304963465350507
+    },
+    {
+      "id": "SFX_Curse",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_Curse.wav",
+      "seconds": 0.8,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.0934284820190296
+    },
+    {
+      "id": "SFX_Bust",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_Bust.wav",
+      "seconds": 0.9,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.063084353714313
+    },
+    {
+      "id": "SFX_RoomClear",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_RoomClear.wav",
+      "seconds": 1.2,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.11776568309000515
+    },
+    {
+      "id": "SFX_DoorOpen",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_DoorOpen.wav",
+      "seconds": 0.7,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.06645448174809887
+    },
+    {
+      "id": "SFX_BossWarning",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_BossWarning.wav",
+      "seconds": 1.2,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.0998845069432087
+    },
+    {
+      "id": "SFX_SpawnWarning",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_SpawnWarning.wav",
+      "seconds": 0.35,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.06506554473542397
+    },
+    {
+      "id": "SFX_Bell108",
+      "path": "Assets/CodexArt/Audio/Pack_v02/SFX_Bell108.wav",
+      "seconds": 2.4,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.10353007787748947
+    },
+    {
+      "id": "MUS_Combat_NightMarket",
+      "path": "Assets/CodexArt/Audio/Pack_v02/MUS_Combat_NightMarket.wav",
+      "seconds": 32,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.09164371193471874,
+      "music": true,
+      "loop": true,
+      "bpm": 120,
+      "bars": 16
+    },
+    {
+      "id": "MUS_Combat_NeonCasino",
+      "path": "Assets/CodexArt/Audio/Pack_v02/MUS_Combat_NeonCasino.wav",
+      "seconds": 29.09090702947846,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.11038968486352153,
+      "music": true,
+      "loop": true,
+      "bpm": 132,
+      "bars": 16
+    },
+    {
+      "id": "MUS_Combat_MountainTemple",
+      "path": "Assets/CodexArt/Audio/Pack_v02/MUS_Combat_MountainTemple.wav",
+      "seconds": 36.92308390022676,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.10375581287255016,
+      "music": true,
+      "loop": true,
+      "bpm": 104,
+      "bars": 16
+    },
+    {
+      "id": "MUS_Boss_LuckyNumber",
+      "path": "Assets/CodexArt/Audio/Pack_v02/MUS_Boss_LuckyNumber.wav",
+      "seconds": 27.428571428571427,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.08433770729238563,
+      "music": true,
+      "loop": true,
+      "bpm": 140,
+      "bars": 16
+    },
+    {
+      "id": "MUS_Menu_TravellersCharm",
+      "path": "Assets/CodexArt/Audio/Pack_v02/MUS_Menu_TravellersCharm.wav",
+      "seconds": 21.333333333333332,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.08293177192605757,
+      "music": true,
+      "loop": true,
+      "bpm": 90,
+      "bars": 8
+    },
+    {
+      "id": "MUS_Death_FadingFortune",
+      "path": "Assets/CodexArt/Audio/Pack_v02/MUS_Death_FadingFortune.wav",
+      "seconds": 5,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.09270398095114334,
+      "music": true,
+      "loop": false
+    },
+    {
+      "id": "MUS_Victory_LastToll",
+      "path": "Assets/CodexArt/Audio/Pack_v02/MUS_Victory_LastToll.wav",
+      "seconds": 4.2,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.05894208138826485,
+      "music": true,
+      "loop": false
+    },
+    {
+      "id": "MUS_Hurt_Accent",
+      "path": "Assets/CodexArt/Audio/Pack_v02/MUS_Hurt_Accent.wav",
+      "seconds": 0.45,
+      "pcmBits": 16,
+      "sampleRate": 44100,
+      "channels": 1,
+      "rms": 0.09091405537022644,
+      "music": true,
+      "loop": false
+    }
+  ]
+}

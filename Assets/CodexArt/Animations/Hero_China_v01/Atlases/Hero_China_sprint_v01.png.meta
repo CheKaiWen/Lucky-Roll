@@ -1,0 +1,3837 @@
+fileFormatVersion: 2
+guid: 04c89924ea043b6498bddfef9e3c3fef
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2752817471104474282
+    second: Hero_China_sprint_v01_0
+  - first:
+      213: -2532178841892896085
+    second: Hero_China_sprint_v01_1
+  - first:
+      213: -806787635233467119
+    second: Hero_China_sprint_v01_2
+  - first:
+      213: 1540969958205737686
+    second: Hero_China_sprint_v01_3
+  - first:
+      213: 4270060732005273532
+    second: Hero_China_sprint_v01_4
+  - first:
+      213: 4128576105293251883
+    second: Hero_China_sprint_v01_5
+  - first:
+      213: -277267234750332240
+    second: Hero_China_sprint_v01_6
+  - first:
+      213: -8637673894627278713
+    second: Hero_China_sprint_v01_7
+  - first:
+      213: 7888414745919882934
+    second: Hero_China_sprint_v01_8
+  - first:
+      213: 6608202804068663791
+    second: Hero_China_sprint_v01_9
+  - first:
+      213: -2915263665702486704
+    second: Hero_China_sprint_v01_10
+  - first:
+      213: 3373934621434864822
+    second: Hero_China_sprint_v01_11
+  - first:
+      213: 7879290719076152233
+    second: Hero_China_sprint_v01_12
+  - first:
+      213: -3611129211950786152
+    second: Hero_China_sprint_v01_13
+  - first:
+      213: -924001437532620611
+    second: Hero_China_sprint_v01_14
+  - first:
+      213: -1607299051802969892
+    second: Hero_China_sprint_v01_15
+  - first:
+      213: 7382563023763423996
+    second: Hero_China_sprint_v01_16
+  - first:
+      213: 5230012953345679321
+    second: Hero_China_sprint_v01_17
+  - first:
+      213: -6615255864596385253
+    second: Hero_China_sprint_v01_18
+  - first:
+      213: -8097556485679160946
+    second: Hero_China_sprint_v01_19
+  - first:
+      213: -9197770295214656157
+    second: Hero_China_sprint_v01_20
+  - first:
+      213: -3466450002157103003
+    second: Hero_China_sprint_v01_21
+  - first:
+      213: -2488793468458946962
+    second: Hero_China_sprint_v01_22
+  - first:
+      213: -832256233746747560
+    second: Hero_China_sprint_v01_23
+  - first:
+      213: 1219922632574983419
+    second: Hero_China_sprint_v01_24
+  - first:
+      213: -1127218591960761633
+    second: Hero_China_sprint_v01_25
+  - first:
+      213: 913628733565314038
+    second: Hero_China_sprint_v01_26
+  - first:
+      213: 1312051524592182985
+    second: Hero_China_sprint_v01_27
+  - first:
+      213: 5521499313508982104
+    second: Hero_China_sprint_v01_28
+  - first:
+      213: -5956351737234221495
+    second: Hero_China_sprint_v01_29
+  - first:
+      213: -3073861863755274223
+    second: Hero_China_sprint_v01_30
+  - first:
+      213: 7912138696693062095
+    second: Hero_China_sprint_v01_31
+  - first:
+      213: 653997495757439890
+    second: Hero_China_sprint_v01_32
+  - first:
+      213: 6980321592244688759
+    second: Hero_China_sprint_v01_33
+  - first:
+      213: -8648825880590789987
+    second: Hero_China_sprint_v01_34
+  - first:
+      213: 3743877845217060037
+    second: Hero_China_sprint_v01_35
+  - first:
+      213: 8204020248737218215
+    second: Hero_China_sprint_v01_36
+  - first:
+      213: -807693917698500970
+    second: Hero_China_sprint_v01_37
+  - first:
+      213: 9035735071146828313
+    second: Hero_China_sprint_v01_38
+  - first:
+      213: -6671215905749620049
+    second: Hero_China_sprint_v01_39
+  - first:
+      213: 4725620366764334426
+    second: Hero_China_sprint_v01_40
+  - first:
+      213: 1372076854927071762
+    second: Hero_China_sprint_v01_41
+  - first:
+      213: -2346357900876579952
+    second: Hero_China_sprint_v01_42
+  - first:
+      213: 424081923083912980
+    second: Hero_China_sprint_v01_43
+  - first:
+      213: 7738218965289860730
+    second: Hero_China_sprint_v01_44
+  - first:
+      213: 6393411151340553437
+    second: Hero_China_sprint_v01_45
+  - first:
+      213: -6730760379780810423
+    second: Hero_China_sprint_v01_46
+  - first:
+      213: -3105840102736569262
+    second: Hero_China_sprint_v01_47
+  - first:
+      213: -3427783612590791929
+    second: Hero_China_sprint_v01_48
+  - first:
+      213: -1582247365809095166
+    second: Hero_China_sprint_v01_49
+  - first:
+      213: 1671447230289008833
+    second: Hero_China_sprint_v01_50
+  - first:
+      213: -8013778967069608217
+    second: Hero_China_sprint_v01_51
+  - first:
+      213: -3000491997344271930
+    second: Hero_China_sprint_v01_52
+  - first:
+      213: -5559322790745678032
+    second: Hero_China_sprint_v01_53
+  - first:
+      213: 610359301346404351
+    second: Hero_China_sprint_v01_54
+  - first:
+      213: -6933769385688832114
+    second: Hero_China_sprint_v01_55
+  - first:
+      213: 3783430328045398964
+    second: Hero_China_sprint_v01_56
+  - first:
+      213: 7765839646449284245
+    second: Hero_China_sprint_v01_57
+  - first:
+      213: -7750391227132264424
+    second: Hero_China_sprint_v01_58
+  - first:
+      213: 4424194540089508389
+    second: Hero_China_sprint_v01_59
+  - first:
+      213: -5674499717428749702
+    second: Hero_China_sprint_v01_60
+  - first:
+      213: 2103001319681851547
+    second: Hero_China_sprint_v01_61
+  - first:
+      213: 8246811371260821628
+    second: Hero_China_sprint_v01_62
+  - first:
+      213: -6656635705383681872
+    second: Hero_China_sprint_v01_63
+  - first:
+      213: -5105980301186846161
+    second: Hero_China_sprint_v01_64
+  - first:
+      213: 6122138926226098564
+    second: Hero_China_sprint_v01_65
+  - first:
+      213: -6787088800454168424
+    second: Hero_China_sprint_v01_66
+  - first:
+      213: -7358092534960713935
+    second: Hero_China_sprint_v01_67
+  - first:
+      213: 9056823425454123156
+    second: Hero_China_sprint_v01_68
+  - first:
+      213: -6534806258013818766
+    second: Hero_China_sprint_v01_69
+  - first:
+      213: -375896362079380217
+    second: Hero_China_sprint_v01_70
+  - first:
+      213: 9087543059482342615
+    second: Hero_China_sprint_v01_71
+  - first:
+      213: 1721092364512683965
+    second: Hero_China_sprint_v01_72
+  - first:
+      213: -7718559628940457191
+    second: Hero_China_sprint_v01_73
+  - first:
+      213: -8731234568015481567
+    second: Hero_China_sprint_v01_74
+  - first:
+      213: 1622953672065972567
+    second: Hero_China_sprint_v01_75
+  - first:
+      213: 7068914337181625456
+    second: Hero_China_sprint_v01_76
+  - first:
+      213: 8395099514551089506
+    second: Hero_China_sprint_v01_77
+  - first:
+      213: 9074277958610457964
+    second: Hero_China_sprint_v01_78
+  - first:
+      213: 6960154448175148324
+    second: Hero_China_sprint_v01_79
+  - first:
+      213: -1028131849512485762
+    second: Hero_China_sprint_v01_80
+  - first:
+      213: -2543203707423075000
+    second: Hero_China_sprint_v01_81
+  - first:
+      213: -3417594521630783362
+    second: Hero_China_sprint_v01_82
+  - first:
+      213: 4980443336310559784
+    second: Hero_China_sprint_v01_83
+  - first:
+      213: 834941628446948950
+    second: Hero_China_sprint_v01_84
+  - first:
+      213: -7163360509342262872
+    second: Hero_China_sprint_v01_85
+  - first:
+      213: 3363711015795084839
+    second: Hero_China_sprint_v01_86
+  - first:
+      213: 2074694562666631027
+    second: Hero_China_sprint_v01_87
+  - first:
+      213: -1391964729664097541
+    second: Hero_China_sprint_v01_88
+  - first:
+      213: 4138500455271876277
+    second: Hero_China_sprint_v01_89
+  - first:
+      213: -1390698426759548703
+    second: Hero_China_sprint_v01_90
+  - first:
+      213: 734379190400928981
+    second: Hero_China_sprint_v01_91
+  - first:
+      213: 3987531473515244391
+    second: Hero_China_sprint_v01_92
+  - first:
+      213: -3690811493106866722
+    second: Hero_China_sprint_v01_93
+  - first:
+      213: -5193287521417000046
+    second: Hero_China_sprint_v01_94
+  - first:
+      213: -7287358952182652193
+    second: Hero_China_sprint_v01_95
+  - first:
+      213: 6501393144107417520
+    second: Hero_China_sprint_v01_96
+  - first:
+      213: 7944680989428175807
+    second: Hero_China_sprint_v01_97
+  - first:
+      213: 5561879817044352187
+    second: Hero_China_sprint_v01_98
+  - first:
+      213: -4873418576184971439
+    second: Hero_China_sprint_v01_99
+  - first:
+      213: 3902707305126176729
+    second: Hero_China_sprint_v01_100
+  - first:
+      213: -8730092040657808616
+    second: Hero_China_sprint_v01_101
+  - first:
+      213: -6753822178297623986
+    second: Hero_China_sprint_v01_102
+  - first:
+      213: -6331208430668063698
+    second: Hero_China_sprint_v01_103
+  - first:
+      213: 2816546858429213143
+    second: Hero_China_sprint_v01_104
+  - first:
+      213: -87475808869691428
+    second: Hero_China_sprint_v01_105
+  - first:
+      213: -3968064798100708224
+    second: Hero_China_sprint_v01_106
+  - first:
+      213: -8374583182162317204
+    second: Hero_China_sprint_v01_107
+  - first:
+      213: -8241292990214726550
+    second: Hero_China_sprint_v01_108
+  - first:
+      213: -5332583521378932228
+    second: Hero_China_sprint_v01_109
+  - first:
+      213: 7107216917417838870
+    second: Hero_China_sprint_v01_110
+  - first:
+      213: -7214634990569994007
+    second: Hero_China_sprint_v01_111
+  - first:
+      213: -3489699254351756123
+    second: Hero_China_sprint_v01_112
+  - first:
+      213: 4292403449776363360
+    second: Hero_China_sprint_v01_113
+  - first:
+      213: 7636082739492930658
+    second: Hero_China_sprint_v01_114
+  - first:
+      213: -1448743740827604388
+    second: Hero_China_sprint_v01_115
+  - first:
+      213: 8297203343407170774
+    second: Hero_China_sprint_v01_116
+  - first:
+      213: -5812024462830549717
+    second: Hero_China_sprint_v01_117
+  - first:
+      213: 2377715553530871957
+    second: Hero_China_sprint_v01_118
+  - first:
+      213: 2916584110277651587
+    second: Hero_China_sprint_v01_119
+  - first:
+      213: 1436640540055698792
+    second: Hero_China_sprint_v01_120
+  - first:
+      213: 5740747656100068691
+    second: Hero_China_sprint_v01_121
+  - first:
+      213: 6648074296881042790
+    second: Hero_China_sprint_v01_122
+  - first:
+      213: -1708426722023376736
+    second: Hero_China_sprint_v01_123
+  - first:
+      213: 8184571721045115422
+    second: Hero_China_sprint_v01_124
+  - first:
+      213: 3342658375241594725
+    second: Hero_China_sprint_v01_125
+  - first:
+      213: -6842110834812253539
+    second: Hero_China_sprint_v01_126
+  - first:
+      213: 4227566061384052776
+    second: Hero_China_sprint_v01_127
+  - first:
+      213: 5099933669452710783
+    second: Hero_China_sprint_v01_128
+  - first:
+      213: 7850975283469682391
+    second: Hero_China_sprint_v01_129
+  - first:
+      213: -5319799001264877411
+    second: Hero_China_sprint_v01_130
+  - first:
+      213: -8715975626410346079
+    second: Hero_China_sprint_v01_131
+  - first:
+      213: 5422468930499533797
+    second: Hero_China_sprint_v01_132
+  - first:
+      213: -4404231264809448632
+    second: Hero_China_sprint_v01_133
+  - first:
+      213: -1932414155859004739
+    second: Hero_China_sprint_v01_134
+  - first:
+      213: -4188849759281692202
+    second: Hero_China_sprint_v01_135
+  - first:
+      213: 5830566061481299191
+    second: Hero_China_sprint_v01_136
+  - first:
+      213: 6136116034419392599
+    second: Hero_China_sprint_v01_137
+  - first:
+      213: -218497364733049974
+    second: Hero_China_sprint_v01_138
+  - first:
+      213: 887534271284820034
+    second: Hero_China_sprint_v01_139
+  - first:
+      213: 8374514279877544466
+    second: Hero_China_sprint_v01_140
+  - first:
+      213: 5284064788779022419
+    second: Hero_China_sprint_v01_141
+  - first:
+      213: -3343049371273205362
+    second: Hero_China_sprint_v01_142
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 418
+        width: 422
+        height: 469
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 653245758170cc9d0800000000000000
+      internalID: -2752817471104474282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 840
+        width: 37
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba2c63562c4ebdcd0800000000000000
+      internalID: -2532178841892896085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_2
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 410
+        width: 449
+        height: 469
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1155bb89be6bdc4f0800000000000000
+      internalID: -806787635233467119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_3
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 344
+        width: 467
+        height: 535
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dac6683300a26510800000000000000
+      internalID: 1540969958205737686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_4
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 749
+        width: 80
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbfc48cac9d424b30800000000000000
+      internalID: 4270060732005273532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_5
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 830
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b258b28f716ab4930800000000000000
+      internalID: 4128576105293251883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_6
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 418
+        width: 427
+        height: 461
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b20ad44be2f62cf0800000000000000
+      internalID: -277267234750332240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 706
+        width: 100
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78083117b51d02880800000000000000
+      internalID: -8637673894627278713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_8
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 807
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b60283ba67497d60800000000000000
+      internalID: 7888414745919882934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_9
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 791
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1c044407d05bb50800000000000000
+      internalID: 6608202804068663791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_10
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 797
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d333b4427ea87d0800000000000000
+      internalID: -2915263665702486704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_11
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 775
+        width: 22
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4640e89af92de20800000000000000
+      internalID: 3373934621434864822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_12
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 699
+        width: 110
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a3f098a92dd85d60800000000000000
+      internalID: 7879290719076152233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_13
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 773
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89913a34d11b2edc0800000000000000
+      internalID: -3611129211950786152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_14
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 769
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db8faef86994d23f0800000000000000
+      internalID: -924001437532620611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_15
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 755
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd83679370ab1b9e0800000000000000
+      internalID: -1607299051802969892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_16
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 767
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf24a53a4f1247660800000000000000
+      internalID: 7382563023763423996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_17
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 727
+        width: 34
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df5cde321db49840800000000000000
+      internalID: 5230012953345679321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_18
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 763
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b12b96c17d3e134a0800000000000000
+      internalID: -6615255864596385253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_19
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 757
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81ee6a6743bf9f80800000000000000
+      internalID: -8097556485679160946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_20
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 707
+        width: 80
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365371cf5a4fa5080800000000000000
+      internalID: -9197770295214656157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_21
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 741
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56816cdc612b4efc0800000000000000
+      internalID: -3466450002157103003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_22
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 724
+        width: 10
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e2131d687067dd0800000000000000
+      internalID: -2488793468458946962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_23
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 690
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85fab696d5b3374f0800000000000000
+      internalID: -832256233746747560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_24
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 696
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfc5710cb290ee010800000000000000
+      internalID: 1219922632574983419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_25
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 696
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda76f1b9a05b50f0800000000000000
+      internalID: -1127218591960761633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_26
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 656
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f320c81e7cddac00800000000000000
+      internalID: 913628733565314038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_27
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 656
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c6a35af8e7553210800000000000000
+      internalID: 1312051524592182985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_28
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 620
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d14491f5e40ac40800000000000000
+      internalID: 5521499313508982104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_29
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 604
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9469fd037a9c65da0800000000000000
+      internalID: -5956351737234221495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_30
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 584
+        width: 28
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1182f32cbe27755d0800000000000000
+      internalID: -3073861863755274223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_31
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 620
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc9130e69309dcd60800000000000000
+      internalID: 7912138696693062095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_32
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 552
+        width: 35
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2930e92e147731900800000000000000
+      internalID: 653997495757439890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_33
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 596
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777dbbb31851fd060800000000000000
+      internalID: 6980321592244688759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_34
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 602
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d925e2f5fa239f780800000000000000
+      internalID: -8648825880590789987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_35
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 567
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c42e96701de4f330800000000000000
+      internalID: 3743877845217060037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_36
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 554
+        width: 32
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aef71013f88ad170800000000000000
+      internalID: 8204020248737218215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_37
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 577
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696565449ae7ac4f0800000000000000
+      internalID: -807693917698500970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_38
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 563
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 912ee308c21656d70800000000000000
+      internalID: 9035735071146828313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_39
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 574
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faaabd5ba741b63a0800000000000000
+      internalID: -6671215905749620049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_40
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 575
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5dd658afa6c49140800000000000000
+      internalID: 4725620366764334426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_41
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 559
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a967641a89a0310800000000000000
+      internalID: 1372076854927071762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_42
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 545
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09bf152bbef007fd0800000000000000
+      internalID: -2346357900876579952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_43
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 545
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417c41d1344a2e500800000000000000
+      internalID: 424081923083912980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_44
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 535
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7efa4c662da36b60800000000000000
+      internalID: 7738218965289860730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_45
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 533
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd4cca28195f9b850800000000000000
+      internalID: 6393411151340553437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_46
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 521
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94934ee78198792a0800000000000000
+      internalID: -6730760379780810423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_47
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 539
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c593bc1e6d5e4d0800000000000000
+      internalID: -3105840102736569262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_48
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 505
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 703ee9c27f01e60d0800000000000000
+      internalID: -3427783612590791929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_49
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 495
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20eb626676aba0ae0800000000000000
+      internalID: -1582247365809095166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_50
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 493
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8df26766c223710800000000000000
+      internalID: 1671447230289008833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_51
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 499
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6b15ffc7659c090800000000000000
+      internalID: -8013778967069608217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_52
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 501
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c174eafc6c1c56d0800000000000000
+      internalID: -3000491997344271930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_53
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 485
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03fded9506159d2b0800000000000000
+      internalID: -5559322790745678032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_54
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 479
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7ab1efc8e687800800000000000000
+      internalID: 610359301346404351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_55
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 483
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e87e98bfa7d46cf90800000000000000
+      internalID: -6933769385688832114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_56
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 239
+        width: 92
+        height: 231
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbe59f76d1718430800000000000000
+      internalID: 3783430328045398964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_57
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 436
+        width: 17
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5943145630ec5cb60800000000000000
+      internalID: 7765839646449284245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_58
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 469
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8104a740e34117490800000000000000
+      internalID: -7750391227132264424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_59
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 453
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522024b6e75e56d30800000000000000
+      internalID: 4424194540089508389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_60
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 432
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ada9062902041b0800000000000000
+      internalID: -5674499717428749702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_61
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 453
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9080ddde8c5f2d10800000000000000
+      internalID: 2103001319681851547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_62
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 457
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7047a9af3f827270800000000000000
+      internalID: 8246811371260821628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_63
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 400
+        width: 46
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b08c652811ee93a0800000000000000
+      internalID: -6656635705383681872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_64
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 457
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22bd9df7f9e329b0800000000000000
+      internalID: -5105980301186846161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_65
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 440
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4894c4bbae436f450800000000000000
+      internalID: 6122138926226098564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_66
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 436
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 890b5ed02ba6fc1a0800000000000000
+      internalID: -6787088800454168424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_67
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 448
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f863503ddc2e990800000000000000
+      internalID: -7358092534960713935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_68
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 432
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49821ab9bec40bd70800000000000000
+      internalID: 9056823425454123156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_69
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 445
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 270361bc454bf45a0800000000000000
+      internalID: -6534806258013818766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_70
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 435
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d95e1104c88caf0800000000000000
+      internalID: -375896362079380217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_71
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 430
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4f285c3407d1e70800000000000000
+      internalID: 9087543059482342615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_72
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 434
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db76a64036c82e710800000000000000
+      internalID: 1721092364512683965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_73
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 426
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b455389ea22e490800000000000000
+      internalID: -7718559628940457191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_74
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 0
+        width: 429
+        height: 441
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12573d2ab6c64d680800000000000000
+      internalID: -8731234568015481567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_75
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 426
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 759786614c3e58610800000000000000
+      internalID: 1622953672065972567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_76
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 0
+        width: 413
+        height: 423
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c606f0324d91260800000000000000
+      internalID: 7068914337181625456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_77
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 354
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2693fd28782618470800000000000000
+      internalID: 8395099514551089506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_78
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 0
+        width: 422
+        height: 412
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c65122cc9bf4eed70800000000000000
+      internalID: 9074277958610457964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_79
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 0
+        width: 401
+        height: 422
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42da559189f679060800000000000000
+      internalID: 6960154448175148324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_80
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 372
+        width: 27
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7cfa87b7875bb1f0800000000000000
+      internalID: -1028131849512485762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_81
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 360
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 845579bd3b9b4bcd0800000000000000
+      internalID: -2543203707423075000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_82
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 354
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7840e7c3e34290d0800000000000000
+      internalID: -3417594521630783362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_83
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 321
+        width: 27
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82490cca3d61e1540800000000000000
+      internalID: 4980443336310559784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 112
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e34c3ccfe469b00800000000000000
+      internalID: 834941628446948950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_85
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 346
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9d792e191a69c90800000000000000
+      internalID: -7163360509342262872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_86
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 343
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ec88fd85d4eae20800000000000000
+      internalID: 3363711015795084839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_87
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 334
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37fcd2966bbcacc10800000000000000
+      internalID: 2074694562666631027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_88
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 313
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf2bf7c047fbeace0800000000000000
+      internalID: -1391964729664097541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_89
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 279
+        width: 33
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6c543cc38ee6930800000000000000
+      internalID: 4138500455271876277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_90
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 287
+        width: 55
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e07d4b262f33bce0800000000000000
+      internalID: -1390698426759548703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_91
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 291
+        width: 47
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc49469bf9013a00800000000000000
+      internalID: 734379190400928981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_92
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 243
+        width: 56
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76be0919fbe865730800000000000000
+      internalID: 3987531473515244391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_93
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 315
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5af64708a97ccc0800000000000000
+      internalID: -3690811493106866722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_94
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 318
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b8875b38cbde7b0800000000000000
+      internalID: -5193287521417000046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_95
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 301
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd2e360a4a91eda90800000000000000
+      internalID: -7287358952182652193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_96
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 273
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfbea36e96993a50800000000000000
+      internalID: 6501393144107417520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_97
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 287
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb35aa4644d214e60800000000000000
+      internalID: 7944680989428175807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_98
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 257
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbcd75ab934cf2d40800000000000000
+      internalID: 5561879817044352187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_99
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 253
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f64bc10a32e5cb0800000000000000
+      internalID: -4873418576184971439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_100
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 257
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d72e58dd93392630800000000000000
+      internalID: 3902707305126176729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_101
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 263
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81350240b8b78d680800000000000000
+      internalID: -8730092040657808616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_102
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 249
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a4a6a138a9542a0800000000000000
+      internalID: -6753822178297623986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_103
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 251
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c521bf9770328a0800000000000000
+      internalID: -6331208430668063698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_104
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 227
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d96aede172661720800000000000000
+      internalID: 2816546858429213143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_105
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 199
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdfc1ed173939cef0800000000000000
+      internalID: -87475808869691428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_106
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 192
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084a97ff61a9ee8c0800000000000000
+      internalID: -3968064798100708224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_107
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 150
+        width: 48
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c60314d57f087cb80800000000000000
+      internalID: -8374583182162317204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_108
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 194
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c955c80bb01ad80800000000000000
+      internalID: -8241292990214726550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_109
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 208
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf96b116a8bdef5b0800000000000000
+      internalID: -5332583521378932228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_110
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 179
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61946587128e1a260800000000000000
+      internalID: 7107216917417838870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_111
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 178
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e8c8fa63b770eb90800000000000000
+      internalID: -7214634990569994007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_112
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 172
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a40b637409129fc0800000000000000
+      internalID: -3489699254351756123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_113
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 100
+        width: 78
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 067d498023ea19b30800000000000000
+      internalID: 4292403449776363360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_114
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 112
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264c7fa3bc0d8f960800000000000000
+      internalID: 7636082739492930658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_115
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 47
+        width: 67
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a66655e3705ebe0800000000000000
+      internalID: -1448743740827604388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_116
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 147
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d4c7f8fa76952370800000000000000
+      internalID: 8297203343407170774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_117
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 154
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b25ca136b8a875fa0800000000000000
+      internalID: -5812024462830549717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_118
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 111
+        width: 31
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5900121c2b75ff020800000000000000
+      internalID: 2377715553530871957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_119
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 116
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ce5aaabc9c97820800000000000000
+      internalID: 2916584110277651587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_120
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 122
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86df1f3a5f8ffe310800000000000000
+      internalID: 1436640540055698792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_121
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 82
+        width: 63
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35d3003d39b3baf40800000000000000
+      internalID: 5740747656100068691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_122
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 100
+        width: 60
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665dff99954b24c50800000000000000
+      internalID: 6648074296881042790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_123
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 106
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a8f20da2f27a48e0800000000000000
+      internalID: -1708426722023376736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_124
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 102
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e120a97dd90759170800000000000000
+      internalID: 8184571721045115422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_125
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 69
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56772c50512836e20800000000000000
+      internalID: 3342658375241594725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_126
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 80
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a0a216270fb01a0800000000000000
+      internalID: -6842110834812253539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_127
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 72
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8203b492fe45baa30800000000000000
+      internalID: 4227566061384052776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 53
+        width: 33
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7388c9d6aa96c640800000000000000
+      internalID: 5099933669452710783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_129
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 31
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6059f8c6444fc60800000000000000
+      internalID: 7850975283469682391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_130
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 47
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90112d6ef64c26b0800000000000000
+      internalID: -5319799001264877411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_131
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 47
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a939d4d852aa0780800000000000000
+      internalID: -8715975626410346079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_132
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb540843ca704b40800000000000000
+      internalID: 5422468930499533797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_133
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 33
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b0d50dff601e2c0800000000000000
+      internalID: -4404231264809448632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_134
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 7
+        width: 27
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db27619409fae25e0800000000000000
+      internalID: -1932414155859004739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_135
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 13
+        width: 29
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1c88066573ed5c0800000000000000
+      internalID: -4188849759281692202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_136
+      rect:
+        serializedVersion: 2
+        x: 1613
+        y: 23
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fc8a06f0f45ae050800000000000000
+      internalID: 5830566061481299191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_137
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 15
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7508524d50dd72550800000000000000
+      internalID: 6136116034419392599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_138
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 15
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a834abeedcdb7fcf0800000000000000
+      internalID: -218497364733049974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_139
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 18
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248bae5a7b7215c00800000000000000
+      internalID: 887534271284820034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_140
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 16
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a89821e50483470800000000000000
+      internalID: 8374514279877544466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_141
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 15
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 358b251ede4c45940800000000000000
+      internalID: 5284064788779022419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hero_China_sprint_v01_142
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 0
+        width: 81
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e89eaae1f4a1b91d0800000000000000
+      internalID: -3343049371273205362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hero_China_sprint_v01_0: -2752817471104474282
+      Hero_China_sprint_v01_1: -2532178841892896085
+      Hero_China_sprint_v01_10: -2915263665702486704
+      Hero_China_sprint_v01_100: 3902707305126176729
+      Hero_China_sprint_v01_101: -8730092040657808616
+      Hero_China_sprint_v01_102: -6753822178297623986
+      Hero_China_sprint_v01_103: -6331208430668063698
+      Hero_China_sprint_v01_104: 2816546858429213143
+      Hero_China_sprint_v01_105: -87475808869691428
+      Hero_China_sprint_v01_106: -3968064798100708224
+      Hero_China_sprint_v01_107: -8374583182162317204
+      Hero_China_sprint_v01_108: -8241292990214726550
+      Hero_China_sprint_v01_109: -5332583521378932228
+      Hero_China_sprint_v01_11: 3373934621434864822
+      Hero_China_sprint_v01_110: 7107216917417838870
+      Hero_China_sprint_v01_111: -7214634990569994007
+      Hero_China_sprint_v01_112: -3489699254351756123
+      Hero_China_sprint_v01_113: 4292403449776363360
+      Hero_China_sprint_v01_114: 7636082739492930658
+      Hero_China_sprint_v01_115: -1448743740827604388
+      Hero_China_sprint_v01_116: 8297203343407170774
+      Hero_China_sprint_v01_117: -5812024462830549717
+      Hero_China_sprint_v01_118: 2377715553530871957
+      Hero_China_sprint_v01_119: 2916584110277651587
+      Hero_China_sprint_v01_12: 7879290719076152233
+      Hero_China_sprint_v01_120: 1436640540055698792
+      Hero_China_sprint_v01_121: 5740747656100068691
+      Hero_China_sprint_v01_122: 6648074296881042790
+      Hero_China_sprint_v01_123: -1708426722023376736
+      Hero_China_sprint_v01_124: 8184571721045115422
+      Hero_China_sprint_v01_125: 3342658375241594725
+      Hero_China_sprint_v01_126: -6842110834812253539
+      Hero_China_sprint_v01_127: 4227566061384052776
+      Hero_China_sprint_v01_128: 5099933669452710783
+      Hero_China_sprint_v01_129: 7850975283469682391
+      Hero_China_sprint_v01_13: -3611129211950786152
+      Hero_China_sprint_v01_130: -5319799001264877411
+      Hero_China_sprint_v01_131: -8715975626410346079
+      Hero_China_sprint_v01_132: 5422468930499533797
+      Hero_China_sprint_v01_133: -4404231264809448632
+      Hero_China_sprint_v01_134: -1932414155859004739
+      Hero_China_sprint_v01_135: -4188849759281692202
+      Hero_China_sprint_v01_136: 5830566061481299191
+      Hero_China_sprint_v01_137: 6136116034419392599
+      Hero_China_sprint_v01_138: -218497364733049974
+      Hero_China_sprint_v01_139: 887534271284820034
+      Hero_China_sprint_v01_14: -924001437532620611
+      Hero_China_sprint_v01_140: 8374514279877544466
+      Hero_China_sprint_v01_141: 5284064788779022419
+      Hero_China_sprint_v01_142: -3343049371273205362
+      Hero_China_sprint_v01_15: -1607299051802969892
+      Hero_China_sprint_v01_16: 7382563023763423996
+      Hero_China_sprint_v01_17: 5230012953345679321
+      Hero_China_sprint_v01_18: -6615255864596385253
+      Hero_China_sprint_v01_19: -8097556485679160946
+      Hero_China_sprint_v01_2: -806787635233467119
+      Hero_China_sprint_v01_20: -9197770295214656157
+      Hero_China_sprint_v01_21: -3466450002157103003
+      Hero_China_sprint_v01_22: -2488793468458946962
+      Hero_China_sprint_v01_23: -832256233746747560
+      Hero_China_sprint_v01_24: 1219922632574983419
+      Hero_China_sprint_v01_25: -1127218591960761633
+      Hero_China_sprint_v01_26: 913628733565314038
+      Hero_China_sprint_v01_27: 1312051524592182985
+      Hero_China_sprint_v01_28: 5521499313508982104
+      Hero_China_sprint_v01_29: -5956351737234221495
+      Hero_China_sprint_v01_3: 1540969958205737686
+      Hero_China_sprint_v01_30: -3073861863755274223
+      Hero_China_sprint_v01_31: 7912138696693062095
+      Hero_China_sprint_v01_32: 653997495757439890
+      Hero_China_sprint_v01_33: 6980321592244688759
+      Hero_China_sprint_v01_34: -8648825880590789987
+      Hero_China_sprint_v01_35: 3743877845217060037
+      Hero_China_sprint_v01_36: 8204020248737218215
+      Hero_China_sprint_v01_37: -807693917698500970
+      Hero_China_sprint_v01_38: 9035735071146828313
+      Hero_China_sprint_v01_39: -6671215905749620049
+      Hero_China_sprint_v01_4: 4270060732005273532
+      Hero_China_sprint_v01_40: 4725620366764334426
+      Hero_China_sprint_v01_41: 1372076854927071762
+      Hero_China_sprint_v01_42: -2346357900876579952
+      Hero_China_sprint_v01_43: 424081923083912980
+      Hero_China_sprint_v01_44: 7738218965289860730
+      Hero_China_sprint_v01_45: 6393411151340553437
+      Hero_China_sprint_v01_46: -6730760379780810423
+      Hero_China_sprint_v01_47: -3105840102736569262
+      Hero_China_sprint_v01_48: -3427783612590791929
+      Hero_China_sprint_v01_49: -1582247365809095166
+      Hero_China_sprint_v01_5: 4128576105293251883
+      Hero_China_sprint_v01_50: 1671447230289008833
+      Hero_China_sprint_v01_51: -8013778967069608217
+      Hero_China_sprint_v01_52: -3000491997344271930
+      Hero_China_sprint_v01_53: -5559322790745678032
+      Hero_China_sprint_v01_54: 610359301346404351
+      Hero_China_sprint_v01_55: -6933769385688832114
+      Hero_China_sprint_v01_56: 3783430328045398964
+      Hero_China_sprint_v01_57: 7765839646449284245
+      Hero_China_sprint_v01_58: -7750391227132264424
+      Hero_China_sprint_v01_59: 4424194540089508389
+      Hero_China_sprint_v01_6: -277267234750332240
+      Hero_China_sprint_v01_60: -5674499717428749702
+      Hero_China_sprint_v01_61: 2103001319681851547
+      Hero_China_sprint_v01_62: 8246811371260821628
+      Hero_China_sprint_v01_63: -6656635705383681872
+      Hero_China_sprint_v01_64: -5105980301186846161
+      Hero_China_sprint_v01_65: 6122138926226098564
+      Hero_China_sprint_v01_66: -6787088800454168424
+      Hero_China_sprint_v01_67: -7358092534960713935
+      Hero_China_sprint_v01_68: 9056823425454123156
+      Hero_China_sprint_v01_69: -6534806258013818766
+      Hero_China_sprint_v01_7: -8637673894627278713
+      Hero_China_sprint_v01_70: -375896362079380217
+      Hero_China_sprint_v01_71: 9087543059482342615
+      Hero_China_sprint_v01_72: 1721092364512683965
+      Hero_China_sprint_v01_73: -7718559628940457191
+      Hero_China_sprint_v01_74: -8731234568015481567
+      Hero_China_sprint_v01_75: 1622953672065972567
+      Hero_China_sprint_v01_76: 7068914337181625456
+      Hero_China_sprint_v01_77: 8395099514551089506
+      Hero_China_sprint_v01_78: 9074277958610457964
+      Hero_China_sprint_v01_79: 6960154448175148324
+      Hero_China_sprint_v01_8: 7888414745919882934
+      Hero_China_sprint_v01_80: -1028131849512485762
+      Hero_China_sprint_v01_81: -2543203707423075000
+      Hero_China_sprint_v01_82: -3417594521630783362
+      Hero_China_sprint_v01_83: 4980443336310559784
+      Hero_China_sprint_v01_84: 834941628446948950
+      Hero_China_sprint_v01_85: -7163360509342262872
+      Hero_China_sprint_v01_86: 3363711015795084839
+      Hero_China_sprint_v01_87: 2074694562666631027
+      Hero_China_sprint_v01_88: -1391964729664097541
+      Hero_China_sprint_v01_89: 4138500455271876277
+      Hero_China_sprint_v01_9: 6608202804068663791
+      Hero_China_sprint_v01_90: -1390698426759548703
+      Hero_China_sprint_v01_91: 734379190400928981
+      Hero_China_sprint_v01_92: 3987531473515244391
+      Hero_China_sprint_v01_93: -3690811493106866722
+      Hero_China_sprint_v01_94: -5193287521417000046
+      Hero_China_sprint_v01_95: -7287358952182652193
+      Hero_China_sprint_v01_96: 6501393144107417520
+      Hero_China_sprint_v01_97: 7944680989428175807
+      Hero_China_sprint_v01_98: 5561879817044352187
+      Hero_China_sprint_v01_99: -4873418576184971439
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

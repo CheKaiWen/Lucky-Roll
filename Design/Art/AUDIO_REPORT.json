@@ -1,0 +1,40 @@
+{
+  "originalProceduralSynthesis": true,
+  "bpm": 112,
+  "meter": "4/4",
+  "bars": 8,
+  "files": [
+    {
+      "file": "MUS_NightMarket_Loop_v01.wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "seconds": 17.142857142857142,
+      "peak": 0.32235153752839607,
+      "rms": 0.046878984870445166
+    },
+    {
+      "file": "SFX_LuckyReady_v01.wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "seconds": 1,
+      "peak": 0.4923531306818595,
+      "rms": 0.09915466146276046
+    },
+    {
+      "file": "SFX_Curse_v01.wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "seconds": 0.65,
+      "peak": 0.25411964430251144,
+      "rms": 0.05792225282795621
+    },
+    {
+      "file": "SFX_DiceHit_v01.wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "seconds": 0.2,
+      "peak": 0.30733055648961927,
+      "rms": 0.03940516043506234
+    }
+  ]
+}
