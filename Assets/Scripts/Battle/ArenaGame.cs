@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using LuckyRoll.ArtAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -12,7 +13,11 @@ namespace LuckyNumber
     /// </summary>
     public class ArenaGame : MonoBehaviour
     {
-        const float CameraSize = 5.625f;
+        // Frames the painted night market exactly. Every region uses it, which leaves the HUD
+        // outside the room, clear of the door at the top.
+        const float CameraSize = 6.367f;
+        static readonly Vector3 CameraPosition = new Vector3(0f, 0.49f, -10f);
+
         const int NormalRooms = 3;
         const int UpgradeRooms = 2;
         const int UpgradeChoices = 3;
@@ -24,6 +29,7 @@ namespace LuckyNumber
         const float FadeSeconds = 0.25f;
         const float SignSeconds = 3.5f;
         const float ClearNoticeSeconds = 1.2f;
+        const float DeathScreenDelaySeconds = 1.4f;
         static readonly Vector2 BossSpawn = new Vector2(0f, 1.5f);
 
         public static readonly Color Gold = new Color(1f, 0.78f, 0.2f);
@@ -38,9 +44,15 @@ namespace LuckyNumber
         const string StoryOpening = "Some people believe numbers bring good fortune.\nThe die in your hand makes those beliefs real.";
         const string StoryEnding = "After the last toll, the die fell quiet.\nThis time, did luck choose you, or did you catch it?";
         const string ControlsHelp = "WASD move    Mouse aim    Left click throw a die    Right click detonate    Shift dash    Esc pause";
+        const string BackdropRegion = "china";
 
         // A retry skips the title screen. Static because the scene reloads.
         static bool skipMenu;
+
+        // Codex's art lives outside Resources, so the scene holds these references.
+        [SerializeField] GameObject heroVisual;
+        [SerializeField] GameAudioLibrary audioLibrary;
+        [SerializeField] Sprite chinaBackdrop;
 
         readonly System.Random rng = new System.Random();
         readonly List<EnemyController> enemies = new List<EnemyController>();
@@ -79,10 +91,12 @@ namespace LuckyNumber
         void Awake()
         {
             Time.timeScale = 1f;
+            GameSound.Init(gameObject, audioLibrary);
 
             Camera gameCamera = Camera.main;
             gameCamera.orthographic = true;
             gameCamera.orthographicSize = CameraSize;
+            gameCamera.transform.position = CameraPosition;
             gameCamera.backgroundColor = Backdrop;
 
             Feel = gameObject.AddComponent<GameFeel>();
@@ -90,7 +104,7 @@ namespace LuckyNumber
 
             region = LevelRules.Journey[0];
             meter = new LuckMeter(region, rng);
-            Player = PlayerController.Spawn(this, meter, gameCamera);
+            Player = PlayerController.Spawn(this, meter, gameCamera, heroVisual);
             Player.SetRegion(region);
 
             hud = gameObject.AddComponent<Hud>();
@@ -117,6 +131,7 @@ namespace LuckyNumber
         {
             paused = value;
             Feel.Frozen = value;
+            GameSound.Play(paused ? GameSound.UiClick : GameSound.UiBack);
 
             if (paused) hud.ShowScreen("PAUSED", ControlsHelp, "RESUME", () => SetPaused(false));
             else hud.CloseScreen();
@@ -154,6 +169,8 @@ namespace LuckyNumber
         IEnumerator ShowTitle()
         {
             bool started = false;
+            GameSound.Play(GameSound.MusicMenu);
+            ShowRoom(0, false);
             hud.ShowScreen("LUCKY ROLL", StoryOpening + "\n\n" + ControlsHelp, "START", () => started = true);
             while (!started) yield return null;
         }
@@ -168,15 +185,20 @@ namespace LuckyNumber
 
         IEnumerator EnterRoom(int roomIndex, bool isBoss)
         {
-            room?.Destroy();
             ClearProjectiles();
-
-            room = new Room(region, regionIndex + roomIndex, isBoss);
-            Player.EnterRoom(Room.PlayerStart);
+            ShowRoom(regionIndex + roomIndex, isBoss);
             RoomsEntered++;
+            GameSound.Play(isBoss ? GameSound.MusicBoss : region.combatMusic);
             hud.SetRoomLabel(isBoss ? $"{region.regionName} - BOSS" : $"{region.regionName} - ROOM {roomIndex + 1}");
 
             yield return Fade(1f, 0f);
+        }
+
+        void ShowRoom(int layoutIndex, bool isBoss)
+        {
+            room?.Destroy();
+            room = new Room(region, layoutIndex, isBoss, region.id == BackdropRegion ? chinaBackdrop : null);
+            Player.EnterRoom(Room.PlayerStart);
         }
 
         IEnumerator ShowRegionSign()
@@ -202,6 +224,7 @@ namespace LuckyNumber
             }
 
             pendingSpawns = waiting.Count;
+            GameSound.Play(GameSound.SpawnWarning);
             yield return new WaitForSeconds(SpawnWarningSeconds);
 
             foreach (var (kind, point, marker) in waiting)
@@ -218,11 +241,13 @@ namespace LuckyNumber
             enemies.Add(boss);
             hud.ShowBoss(region.bossName);
             hud.SetBossHealth(boss.Hp, boss.MaxHp);
+            GameSound.Play(GameSound.BossWarning);
         }
 
         /// <summary>Lets a boss bring in reinforcements, with no warning marker.</summary>
         public void SummonChaser()
         {
+            GameSound.Play(GameSound.SpawnWarning);
             SpawnEnemy(EnemyKind.Chaser, PickSpawnPoint());
         }
 
@@ -262,6 +287,10 @@ namespace LuckyNumber
             RemoveAllEnemies();
             ClearProjectiles();
 
+            bool finalRoom = isBoss && regionIndex == LevelRules.Journey.Length - 1;
+            GameSound.Play(GameSound.RoomClear);
+            if (isBoss && !finalRoom) GameSound.Play(GameSound.MusicMenu);
+
             bool hadPoints = meter.Total > 0;
             Player.ClearRoomState();
             hud.ShowBanner(hadPoints ? "ROOM CLEAR\nYour total resets" : "ROOM CLEAR");
@@ -270,10 +299,10 @@ namespace LuckyNumber
 
             if (!isBoss && roomIndex < UpgradeRooms) yield return ChooseUpgrade();
 
-            bool finalRoom = isBoss && regionIndex == LevelRules.Journey.Length - 1;
             if (finalRoom) yield break;
 
             room.OpenDoor();
+            GameSound.Play(GameSound.DoorOpen);
             hud.ShowBanner("The door is open");
             while (!room.IsAtExit(Player.Position)) yield return null;
             hud.ShowBanner("");
@@ -287,8 +316,10 @@ namespace LuckyNumber
 
             choosing = true;
             Feel.Frozen = true;
+            GameSound.Play(GameSound.LootCoin);
             hud.ShowChoices("CHOOSE A BLESSING", offered, index =>
             {
+                GameSound.Play(GameSound.LootUpgrade);
                 taken.Add(offered[index]);
                 offered[index].Apply(Player);
                 hud.RefreshRules();
@@ -342,6 +373,15 @@ namespace LuckyNumber
         public void OnPlayerDied()
         {
             Ended = true;
+            GameSound.Play(GameSound.PlayerDeath);
+            GameSound.Play(GameSound.MusicDeath);
+            StartCoroutine(ShowDefeat());
+        }
+
+        /// <summary>Holds on the fall before the screen covers it.</summary>
+        IEnumerator ShowDefeat()
+        {
+            yield return new WaitForSecondsRealtime(DeathScreenDelaySeconds);
             hud.ShowScreen("THE DICE RUN OUT", "Your luck ended in the " + region.regionName + ".", "TRY AGAIN", Retry);
         }
 
@@ -349,6 +389,7 @@ namespace LuckyNumber
         {
             Ended = true;
             Won = true;
+            GameSound.Play(GameSound.MusicVictory);
             hud.ShowScreen("THE BELL IS SILENT", StoryEnding, "PLAY AGAIN", Restart);
         }
 

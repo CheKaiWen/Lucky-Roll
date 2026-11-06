@@ -10,9 +10,11 @@ namespace LuckyNumber
         const float WorldCharacterSize = 0.06f;
 
         static Sprite circle;
+        static Sprite square;
         static Font font;
 
         public static Sprite Circle => circle ? circle : circle = MakeCircle();
+        public static Sprite Square => square ? square : square = MakeSquare();
         public static Font Font => font ? font : font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
         public static SpriteRenderer AddSprite(GameObject target, Sprite sprite, Color color, int sortingOrder)
@@ -42,6 +44,13 @@ namespace LuckyNumber
             renderer.sharedMaterial = Font.material;
             renderer.sortingOrder = sortingOrder;
             return text;
+        }
+
+        static Sprite MakeSquare()
+        {
+            Texture2D white = Texture2D.whiteTexture;
+            var rect = new Rect(0f, 0f, white.width, white.height);
+            return Sprite.Create(white, rect, new Vector2(0.5f, 0.5f), white.width);
         }
 
         static Sprite MakeCircle()

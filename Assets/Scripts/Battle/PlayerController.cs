@@ -1,3 +1,4 @@
+using LuckyRoll.ArtAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,9 +15,9 @@ namespace LuckyNumber
         const float HurtKnockbackSeconds = 0.1f;
         const float CursedSpeedScale = 0.6f;
         const float BustStunSeconds = 1f;
-        const float ThrowPoseSeconds = 0.15f;
-        const float WalkFrameSeconds = 0.1f;
-        const float IdleFrameSeconds = 0.45f;
+        const float ThrowPoseSeconds = 0.3f;
+        const float HurtPoseSeconds = 0.35f;
+        const int LowHp = 1;
         const float AimMarkerDistance = 1.1f;
         const float BlinkSpeed = 20f;
         const float LuckyPulseSpeed = 12f;
@@ -25,19 +26,30 @@ namespace LuckyNumber
         static readonly Vector2 ColliderSize = new Vector2(0.6f, 0.6f);
         static readonly Vector2 ColliderOffset = new Vector2(0f, -0.4f);
 
+        // The clips run long for the action, so they are cut short rather than slowing play:
+        // a throw starts part-way in, just before the arm comes over.
+        const string IdleMotion = "idle";
+        const string WalkMotion = "walk";
+        const string ThrowMotion = "throw";
+        const string HurtMotion = "hurt";
+        const string DashMotion = "dash";
+        const string DeathMotion = "death";
+        const string SpeedParameter = "Speed";
+        const float ThrowClipStart = 0.25f;
+        const float VisualFeetY = -0.7f;
+
         ArenaGame game;
         Camera aimCamera;
         Rigidbody2D body;
         Collider2D bodyCollider;
         SpriteRenderer sprite;
+        Animator animator;
+        HeroAnimationSound heroSound;
         Transform aimMarker;
         TextMesh totalText;
         DieProjectile dieInFlight;
 
-        Sprite[] idleFrames;
-        Sprite[] walkFrames;
-        Sprite throwFrame;
-        Sprite dashFrame;
+        string currentMotion;
 
         Vector2 moveInput;
         Vector2 lastMove = Vector2.right;
@@ -49,6 +61,7 @@ namespace LuckyNumber
         float dashReadyAt;
         float throwReadyAt;
         float throwPoseUntil;
+        float hurtPoseUntil;
         float stunUntil;
         float cursedUntil;
         float invulnerableUntil;
@@ -64,7 +77,7 @@ namespace LuckyNumber
         public bool IsCursed => Time.time < cursedUntil;
         bool IsInvulnerable => IsDashing || Time.time < invulnerableUntil;
 
-        public static PlayerController Spawn(ArenaGame game, LuckMeter meter, Camera aimCamera)
+        public static PlayerController Spawn(ArenaGame game, LuckMeter meter, Camera aimCamera, GameObject visualPrefab)
         {
             var playerObject = new GameObject("Player");
 
@@ -72,7 +85,7 @@ namespace LuckyNumber
             player.game = game;
             player.Meter = meter;
             player.aimCamera = aimCamera;
-            player.sprite = Greybox.AddSprite(playerObject, null, Color.white, 12);
+            player.AddVisual(visualPrefab);
 
             player.body = playerObject.AddComponent<Rigidbody2D>();
             player.body.gravityScale = 0f;
@@ -94,18 +107,28 @@ namespace LuckyNumber
             return player;
         }
 
-        /// <summary>Changes outfit for a new region.</summary>
+        /// <summary>
+        /// The art sits on a child, with its feet on the collider, so the root stays physics only.
+        /// This class chooses the motion, and the prefab's own audio is replaced by GameSound.
+        /// </summary>
+        void AddVisual(GameObject visualPrefab)
+        {
+            GameObject visual = Instantiate(visualPrefab, transform);
+            visual.name = "Visual";
+            visual.transform.localPosition = new Vector3(0f, VisualFeetY, 0f);
+
+            Destroy(visual.GetComponent<HeroAnimationAudioEvents>());
+            Destroy(visual.GetComponent<LuckyAudioPlayer>());
+
+            sprite = visual.GetComponent<SpriteRenderer>();
+            animator = visual.GetComponent<Animator>();
+            heroSound = visual.AddComponent<HeroAnimationSound>();
+        }
+
+        /// <summary>Only the red traveller is drawn so far, so a region changes the footsteps.</summary>
         public void SetRegion(LevelRules region)
         {
-            string prefix = $"player/{region.id}_";
-            idleFrames = new[] { Art.Get(prefix + "idle_0"), Art.Get(prefix + "idle_1") };
-            walkFrames = new[]
-            {
-                Art.Get(prefix + "walk_0"), Art.Get(prefix + "walk_1"),
-                Art.Get(prefix + "walk_2"), Art.Get(prefix + "walk_3"),
-            };
-            throwFrame = Art.Get(prefix + "throw_0");
-            dashFrame = Art.Get(prefix + "dash_0");
+            heroSound.FootstepCue = region.footstepCue;
         }
 
         /// <summary>Puts the player at the start of a new room with nothing carried over.</summary>
@@ -202,6 +225,7 @@ namespace LuckyNumber
             dashUntil = Time.time + DashSeconds;
             dashReadyAt = Time.time + Stats.dashCooldown;
             SetPassThroughEnemies(true);
+            GameSound.Play(GameSound.Dash);
         }
 
         void SetPassThroughEnemies(bool ignore)
@@ -216,14 +240,24 @@ namespace LuckyNumber
             if (Time.time < throwReadyAt || dieInFlight != null) return;
 
             throwReadyAt = Time.time + Stats.throwInterval;
-            throwPoseUntil = Time.time + ThrowPoseSeconds;
+            StartThrowPose();
             dieInFlight = DieProjectile.Spawn(this, Position + aimDirection * AimMarkerDistance, aimDirection,
                 Meter.RollFace(), Stats.dieRange);
+        }
+
+        /// <summary>Restarts the clip directly, because throws come faster than it plays.</summary>
+        void StartThrowPose()
+        {
+            GameSound.Play(GameSound.ThrowDice);
+            throwPoseUntil = Time.time + ThrowPoseSeconds;
+            currentMotion = ThrowMotion;
+            animator.Play(ThrowMotion, 0, ThrowClipStart);
         }
 
         /// <summary>Called by a die when it hits an enemy: its face plus bonuses is the damage.</summary>
         public void OnDieLanded(EnemyController enemy, Vector2 direction, int face)
         {
+            GameSound.Play(GameSound.DiceHit);
             enemy.TakeDamage(face + Stats.dieDamageBonus, direction);
             game.Feel.PopupSprite((Vector2)enemy.transform.position + Vector2.up * 1.3f, Art.Get("ui/die_" + face));
             game.Feel.HitStop(0.03f);
@@ -233,13 +267,16 @@ namespace LuckyNumber
             switch (Meter.Add(face))
             {
                 case RollOutcome.Lucky:
+                    GameSound.Play(GameSound.LuckyReady);
                     game.Feel.Popup(headline, "LUCKY! Right click!", ArenaGame.Gold);
                     break;
                 case RollOutcome.Cursed:
+                    GameSound.Play(GameSound.Curse);
                     cursedUntil = Time.time + Stats.curseSeconds;
                     game.Feel.Popup(headline, "CURSED!", ArenaGame.Curse);
                     break;
                 case RollOutcome.Bust:
+                    GameSound.Play(GameSound.Bust);
                     stunUntil = Time.time + BustStunSeconds;
                     game.Feel.Shake(0.5f);
                     game.Feel.Popup(headline, "BUST!", ArenaGame.Curse);
@@ -249,15 +286,20 @@ namespace LuckyNumber
 
         void Detonate()
         {
-            if (!Meter.CanDetonate) return;
+            if (!Meter.CanDetonate)
+            {
+                GameSound.Play(GameSound.UiDeny);
+                return;
+            }
 
-            throwPoseUntil = Time.time + ThrowPoseSeconds;
+            StartThrowPose();
             BlastProjectile.Spawn(game, this, Position + aimDirection * AimMarkerDistance, aimDirection,
                 Meter.Detonate(), Stats.blastDamageBonus, Stats.blastRadius);
         }
 
         public void OnLuckyBlast()
         {
+            if (Stats.healOnLuckyBlast > 0) GameSound.Play(GameSound.LootCoin);
             Heal(Stats.healOnLuckyBlast);
         }
 
@@ -267,27 +309,52 @@ namespace LuckyNumber
 
             Hp--;
             invulnerableUntil = Time.time + HurtInvulnerableSeconds;
+            hurtPoseUntil = Time.time + HurtPoseSeconds;
             knockback = (Position - source).normalized * HurtKnockbackSpeed;
             knockbackUntil = Time.time + HurtKnockbackSeconds;
             game.Feel.HitStop(0.07f);
             game.Feel.Shake(0.5f);
             game.Feel.Popup(Position + Vector2.up * 1.7f, "-1", ArenaGame.Curse);
-            if (Hp <= 0) game.OnPlayerDied();
+
+            if (Hp <= 0)
+            {
+                game.OnPlayerDied();
+                return;
+            }
+
+            GameSound.Play(GameSound.PlayerHurt);
+            if (Hp <= LowHp) GameSound.PlayHurtAccent();
         }
 
         void ShowState()
         {
             ShowTotal();
-
-            if (IsDashing) sprite.sprite = dashFrame;
-            else if (Time.time < throwPoseUntil) sprite.sprite = throwFrame;
-            else if (moveInput != Vector2.zero) sprite.sprite = walkFrames[(int)(Time.time / WalkFrameSeconds) % walkFrames.Length];
-            else sprite.sprite = idleFrames[(int)(Time.time / IdleFrameSeconds) % idleFrames.Length];
+            ShowMotion();
 
             Color color = IsCursed ? CursedTint : Color.white;
-            bool blinkedOut = Time.time < invulnerableUntil && Mathf.Sin(Time.time * BlinkSpeed) > 0f;
+            bool blinkedOut = Hp > 0 && Time.time < invulnerableUntil && Mathf.Sin(Time.time * BlinkSpeed) > 0f;
             color.a = blinkedOut ? 0.3f : IsDashing ? 0.6f : 1f;
             sprite.color = color;
+        }
+
+        void ShowMotion()
+        {
+            animator.SetFloat(SpeedParameter, moveInput.magnitude);
+
+            string motion = ChooseMotion();
+            if (motion == currentMotion) return;
+
+            currentMotion = motion;
+            animator.Play(motion, 0, 0f);
+        }
+
+        string ChooseMotion()
+        {
+            if (Hp <= 0) return DeathMotion;
+            if (IsDashing) return DashMotion;
+            if (Time.time < throwPoseUntil) return ThrowMotion;
+            if (Time.time < hurtPoseUntil || IsStunned) return HurtMotion;
+            return moveInput != Vector2.zero ? WalkMotion : IdleMotion;
         }
 
         void ShowTotal()

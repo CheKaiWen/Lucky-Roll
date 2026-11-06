@@ -1,10 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LuckyNumber
 {
     /// <summary>
     /// One fixed room: 18 by 9 floor tiles inside a one-tile wall, with a two-tile door at the
-    /// top. One world unit is one tile, so a 320x180 view shows the whole room.
+    /// top. One world unit is one tile. A region with a painted backdrop draws that instead of
+    /// tiles; the walls and layouts stay the same.
     /// </summary>
     public class Room
     {
@@ -18,6 +20,20 @@ namespace LuckyNumber
         const float DoorHalfWidth = 1f;
         const float SpawnClearance = 1.5f;
         const char BlockMark = '#';
+
+        // Where the night market painting sits: its floor is 1330 by 665 pixels, which is the
+        // room's 18 by 9 tiles at this scale, and (836, 507) is the middle of that floor.
+        const float BackdropPixelsPerUnit = 73.9f;
+        static readonly Vector2 FloorCenterPixel = new Vector2(836f, 507f);
+
+        // Painted things, in pixels from the image's top left.
+        static readonly Rect CratePixels = Rect.MinMaxRect(1404f, 781f, 1446f, 826f);
+        static readonly Rect LeftGatePixels = Rect.MinMaxRect(740f, 40f, 836f, 157f);
+        static readonly Rect RightGatePixels = Rect.MinMaxRect(836f, 40f, 930f, 157f);
+        static readonly Rect PaintedStackPixels = Rect.MinMaxRect(1404f, 760f, 1500f, 840f);
+
+        const float GateOpenWidth = 0.22f;
+        static readonly Color GateLight = new Color(1f, 0.8f, 0.4f);
 
         static readonly string[] Empty =
         {
@@ -77,22 +93,38 @@ namespace LuckyNumber
         readonly SpriteRenderer door;
         readonly GameObject doorBlocker;
         readonly Sprite openDoor;
+        readonly Sprite backdrop;
+        readonly GameObject openGate;
+        readonly List<Sprite> crops = new List<Sprite>();
 
-        public Room(LevelRules region, int layoutIndex, bool boss)
+        /// <param name="backdrop">The region's painting, or null to build the room from tiles.</param>
+        public Room(LevelRules region, int layoutIndex, bool boss, Sprite backdrop)
         {
             root = new GameObject("Room");
             layout = boss ? Empty : Layouts[layoutIndex % Layouts.Length];
+            this.backdrop = backdrop;
             string art = $"room/{region.id}_";
 
-            BuildFloor(art, region);
-            BuildWalls(art);
-            BuildBlocks(art);
+            BuildWallColliders();
 
-            var doorObject = new GameObject("Door");
-            doorObject.transform.SetParent(root.transform);
-            doorObject.transform.position = new Vector3(0f, HalfHeight + 0.5f, 0f);
-            door = Greybox.AddSprite(doorObject, Art.Get(art + "door_closed"), Color.white, 2);
-            openDoor = Art.Get(art + "door_open");
+            if (backdrop != null)
+            {
+                BuildBackdrop();
+                BuildBlocks(Crop(CratePixels, new Vector2(0.5f, 0.5f), Mathf.Max(CratePixels.width, CratePixels.height)));
+                openGate = BuildOpenGate();
+            }
+            else
+            {
+                BuildFloor(art, region);
+                BuildWallTiles(art);
+                BuildBlocks(Art.Get(art + "block"));
+
+                var doorObject = new GameObject("Door");
+                doorObject.transform.SetParent(root.transform);
+                doorObject.transform.position = new Vector3(0f, HalfHeight + 0.5f, 0f);
+                door = Greybox.AddSprite(doorObject, Art.Get(art + "door_closed"), Color.white, 2);
+                openDoor = Art.Get(art + "door_open");
+            }
 
             doorBlocker = AddCollider(new Vector2(0f, HalfHeight + 0.5f), new Vector2(DoorHalfWidth * 2f, 1f));
             AddCollider(new Vector2(0f, HalfHeight + 1.5f), new Vector2(DoorHalfWidth * 2f, 1f));
@@ -100,7 +132,8 @@ namespace LuckyNumber
 
         public void OpenDoor()
         {
-            door.sprite = openDoor;
+            if (door != null) door.sprite = openDoor;
+            if (openGate != null) openGate.SetActive(true);
             Object.Destroy(doorBlocker);
         }
 
@@ -126,11 +159,69 @@ namespace LuckyNumber
         public void Destroy()
         {
             Object.Destroy(root);
+            foreach (var crop in crops) Object.Destroy(crop);
         }
 
         static Vector2 CellCenter(int column, int row)
         {
             return new Vector2(column - HalfWidth + 0.5f, HalfHeight - 0.5f - row);
+        }
+
+        void BuildBackdrop()
+        {
+            var image = new GameObject("Backdrop");
+            image.transform.SetParent(root.transform);
+            image.transform.position = PixelToWorld(backdrop.rect.size / 2f);
+            image.transform.localScale = Vector3.one * (backdrop.pixelsPerUnit / BackdropPixelsPerUnit);
+            Greybox.AddSprite(image, backdrop, Color.white, 0);
+
+            // The crates painted into the corner stand on the floor, so they need to block.
+            AddCollider(PixelToWorld(PaintedStackPixels.center), PaintedStackPixels.size / BackdropPixelsPerUnit);
+        }
+
+        /// <summary>The gate is part of the painting. Opening it folds its two leaves back over a lit doorway.</summary>
+        GameObject BuildOpenGate()
+        {
+            var gate = new GameObject("Open Gate");
+            gate.transform.SetParent(root.transform);
+
+            var doorway = Rect.MinMaxRect(LeftGatePixels.xMin, LeftGatePixels.yMin, RightGatePixels.xMax, RightGatePixels.yMax);
+            var light = new GameObject("Doorway");
+            light.transform.SetParent(gate.transform);
+            light.transform.position = PixelToWorld(doorway.center);
+            light.transform.localScale = new Vector3(doorway.width / BackdropPixelsPerUnit, doorway.height / BackdropPixelsPerUnit, 1f);
+            Greybox.AddSprite(light, Greybox.Square, GateLight, 1);
+
+            AddGateLeaf(gate.transform, LeftGatePixels, 0f, LeftGatePixels.xMin);
+            AddGateLeaf(gate.transform, RightGatePixels, 1f, RightGatePixels.xMax);
+
+            gate.SetActive(false);
+            return gate;
+        }
+
+        void AddGateLeaf(Transform parent, Rect pixels, float hingePivot, float hingePixelX)
+        {
+            var leaf = new GameObject("Gate Leaf");
+            leaf.transform.SetParent(parent);
+            leaf.transform.position = PixelToWorld(new Vector2(hingePixelX, pixels.center.y));
+            leaf.transform.localScale = new Vector3(GateOpenWidth, 1f, 1f);
+            Sprite sprite = Crop(pixels, new Vector2(hingePivot, 0.5f), BackdropPixelsPerUnit);
+            Greybox.AddSprite(leaf, sprite, Color.white, 2);
+        }
+
+        /// <summary>Cuts a piece out of the painting, which needs no readable texture.</summary>
+        Sprite Crop(Rect pixels, Vector2 pivot, float pixelsPerUnit)
+        {
+            var flipped = new Rect(pixels.x, backdrop.rect.height - pixels.yMax, pixels.width, pixels.height);
+            Sprite crop = Sprite.Create(backdrop.texture, flipped, pivot, pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            crops.Add(crop);
+            return crop;
+        }
+
+        /// <summary>Converts a pixel in the painting, counted from its top left, to the world.</summary>
+        static Vector2 PixelToWorld(Vector2 pixel)
+        {
+            return new Vector2(pixel.x - FloorCenterPixel.x, FloorCenterPixel.y - pixel.y) / BackdropPixelsPerUnit;
         }
 
         void BuildFloor(string art, LevelRules region)
@@ -150,7 +241,7 @@ namespace LuckyNumber
             }
         }
 
-        void BuildWalls(string art)
+        void BuildWallTiles(string art)
         {
             Sprite wall = Art.Get(art + "wall");
             Sprite decor = Art.Get(art + "decor");
@@ -173,7 +264,10 @@ namespace LuckyNumber
                 AddTile(new Vector2(-HalfWidth - 0.5f, y), wall, 1);
                 AddTile(new Vector2(HalfWidth + 0.5f, y), wall, 1);
             }
+        }
 
+        void BuildWallColliders()
+        {
             float topLength = HalfWidth - DoorHalfWidth + 1f;
             float topX = DoorHalfWidth + topLength / 2f;
             AddCollider(new Vector2(-topX, HalfHeight + 0.5f), new Vector2(topLength, 1f));
@@ -183,10 +277,8 @@ namespace LuckyNumber
             AddCollider(new Vector2(HalfWidth + 0.5f, 0f), new Vector2(1f, HalfHeight * 2f + 2f));
         }
 
-        void BuildBlocks(string art)
+        void BuildBlocks(Sprite block)
         {
-            Sprite block = Art.Get(art + "block");
-
             for (int row = 0; row < Rows; row++)
             {
                 for (int column = 0; column < Columns; column++)

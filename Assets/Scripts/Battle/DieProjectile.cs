@@ -11,6 +11,7 @@ namespace LuckyNumber
         PlayerController thrower;
         Vector2 direction;
         int face;
+        float expiresAt;
         bool spent;
 
         public static DieProjectile Spawn(PlayerController thrower, Vector2 position, Vector2 direction, int face, float range)
@@ -30,13 +31,14 @@ namespace LuckyNumber
             die.thrower = thrower;
             die.direction = direction;
             die.face = face;
-            Destroy(dieObject, range / Speed);
+            die.expiresAt = Time.time + range / Speed;
             return die;
         }
 
         void Update()
         {
             transform.Rotate(0f, 0f, SpinDegreesPerSecond * Time.deltaTime);
+            if (!spent && Time.time >= expiresAt) Miss();
         }
 
         void OnTriggerEnter2D(Collider2D other)
@@ -52,9 +54,15 @@ namespace LuckyNumber
             }
             else if (other.attachedRigidbody == null)
             {
-                spent = true;
-                Destroy(gameObject);
+                Miss();
             }
+        }
+
+        void Miss()
+        {
+            spent = true;
+            GameSound.Play(GameSound.DiceMiss);
+            Destroy(gameObject);
         }
     }
 }

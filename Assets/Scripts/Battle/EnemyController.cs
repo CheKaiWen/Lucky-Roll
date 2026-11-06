@@ -77,6 +77,7 @@ namespace LuckyNumber
         public void TakeDamage(int damage, Vector2 direction)
         {
             Hp -= damage;
+            GameSound.Play(Hp <= 0 ? GameSound.EnemyDeath : GameSound.EnemyHit);
             flashUntil = Time.time + FlashSeconds;
             game.Feel.Popup((Vector2)transform.position + Vector2.up * 0.8f, damage.ToString(), Color.white);
 

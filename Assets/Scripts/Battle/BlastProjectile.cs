@@ -56,6 +56,7 @@ namespace LuckyNumber
             spent = true;
 
             Vector2 center = transform.position;
+            GameSound.Play(blast.IsLucky ? GameSound.BlastLucky : GameSound.BlastNormal);
             game.Feel.HitStop(blast.IsLucky ? 0.12f : 0.05f);
             game.Feel.Shake(blast.IsLucky ? 1f : 0.45f);
             game.ShowBlast(center, blast.IsLucky, radius);

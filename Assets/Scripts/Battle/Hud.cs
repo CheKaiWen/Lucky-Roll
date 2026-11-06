@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using LuckyRoll.ArtAssets;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -22,11 +23,14 @@ namespace LuckyNumber
         const float HeartSize = 33f;
         const int MaxHearts = 12;
         const float FlashFadePerSecond = 2.5f;
+        const float TopStripHeight = 52f;
+        const float BottomStripHeight = 56f;
 
         static readonly Color CellNormal = new Color(0.16f, 0.15f, 0.22f, 0.9f);
         static readonly Color FlashGold = new Color(1f, 0.82f, 0.25f, 0f);
         static readonly Color Shade = new Color(0.05f, 0.04f, 0.09f, 0.82f);
         static readonly Color CardColor = new Color(0.17f, 0.15f, 0.25f);
+        static readonly Color StripColor = new Color(0.05f, 0.04f, 0.09f, 0.65f);
 
         readonly List<GameObject> trackObjects = new List<GameObject>();
         readonly Image[] hearts = new Image[MaxHearts];
@@ -65,6 +69,10 @@ namespace LuckyNumber
             root = canvasObject.transform;
 
             flash = AddFullScreen(root, FlashGold);
+
+            // Keeps the text readable over a busy painted backdrop.
+            AddImage(root, new Vector2(0f, (ReferenceHeight - TopStripHeight) / 2f), new Vector2(ReferenceWidth, TopStripHeight), StripColor);
+            AddImage(root, new Vector2(0f, (BottomStripHeight - ReferenceHeight) / 2f), new Vector2(ReferenceWidth, BottomStripHeight), StripColor);
 
             for (int i = 0; i < MaxHearts; i++)
             {
@@ -212,6 +220,7 @@ namespace LuckyNumber
             image.raycastTarget = true;
             var button = image.gameObject.AddComponent<Button>();
             button.onClick.AddListener(() => Choose(index));
+            image.gameObject.AddComponent<ArtAudioButtonFeedback>().audioPlayer = GameSound.Player;
 
             var text = AddText(image.transform, Vector2.zero, size - new Vector2(24f, 24f), 24);
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -246,10 +255,16 @@ namespace LuckyNumber
             var keyboard = Keyboard.current;
             if (keyboard == null || onChoice == null) return;
 
-            if (choiceCount == 1 && keyboard.enterKey.wasPressedThisFrame) Choose(0);
-            else if (choiceCount >= 1 && keyboard.digit1Key.wasPressedThisFrame) Choose(0);
-            else if (choiceCount >= 2 && keyboard.digit2Key.wasPressedThisFrame) Choose(1);
-            else if (choiceCount >= 3 && keyboard.digit3Key.wasPressedThisFrame) Choose(2);
+            if (choiceCount == 1 && keyboard.enterKey.wasPressedThisFrame) PressKey(0);
+            else if (choiceCount >= 1 && keyboard.digit1Key.wasPressedThisFrame) PressKey(0);
+            else if (choiceCount >= 2 && keyboard.digit2Key.wasPressedThisFrame) PressKey(1);
+            else if (choiceCount >= 3 && keyboard.digit3Key.wasPressedThisFrame) PressKey(2);
+        }
+
+        void PressKey(int index)
+        {
+            GameSound.Play(GameSound.UiClick);
+            Choose(index);
         }
 
         static Image AddFullScreen(Transform parent, Color color)

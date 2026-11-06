@@ -18,6 +18,8 @@ namespace LuckyNumber
         public int luckyMultiplier = 3;
         /// <summary>Going over this total busts.</summary>
         public int bustLimit = 14;
+        public string combatMusic;
+        public string footstepCue;
 
         public static readonly LevelRules[] Journey = { Lantern(), Neon(), Temple() };
 
@@ -29,6 +31,8 @@ namespace LuckyNumber
             bossHp = 60,
             luckyNumbers = new[] { 8 },
             cursedNumbers = new[] { 4 },
+            combatMusic = GameSound.MusicChina,
+            footstepCue = GameSound.FootstepStone,
         };
 
         static LevelRules Neon() => new LevelRules
@@ -40,6 +44,8 @@ namespace LuckyNumber
             luckyNumbers = new[] { 7 },
             cursedNumbers = new[] { 13 },
             bustLimit = 21,
+            combatMusic = GameSound.MusicVegas,
+            footstepCue = GameSound.FootstepWood,
         };
 
         // The bell needs 108 points of damage, one for each worldly desire the final toll clears.
@@ -51,6 +57,8 @@ namespace LuckyNumber
             bossHp = 108,
             luckyNumbers = new[] { 7 },
             cursedNumbers = new[] { 4, 9 },
+            combatMusic = GameSound.MusicJapan,
+            footstepCue = GameSound.FootstepWood,
         };
 
         public Fortune Judge(int total)

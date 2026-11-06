@@ -104,6 +104,7 @@ namespace LuckyNumber
             if (Time.time >= nextAttackAt)
             {
                 nextAttackAt = Time.time + AttackIntervalSeconds;
+                GameSound.Play(GameSound.Bell);
                 FireRing();
             }
             TrySummon();
