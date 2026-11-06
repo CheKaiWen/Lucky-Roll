@@ -13,41 +13,64 @@ namespace LuckyNumber
     /// </summary>
     public class ArenaGame : MonoBehaviour
     {
-        // Frames the painted night market exactly. Every region uses it, which leaves the HUD
-        // outside the room, clear of the door at the top.
         const float CameraSize = 6.367f;
-        static readonly Vector3 CameraPosition = new Vector3(0f, 0.49f, -10f);
-
-        const int NormalRooms = 3;
         const int UpgradeRooms = 2;
         const int UpgradeChoices = 3;
-        const float SpawnWarningSeconds = 0.8f;
-        const float MinSpawnDistance = 4f;
+        const int BossHeal = 2;
+        const float SpawnWarningSeconds = 0.6f;
+        const float MinSpawnDistance = 5f;
+        const float MaxSpawnDistance = 12f;
+        const float SpawnEdgeMargin = 1f;
         const int SpawnAttempts = 30;
-        const float RegionHpGrowth = 0.3f;
         const float BlastSeconds = 0.3f;
         const float FadeSeconds = 0.25f;
-        const float SignSeconds = 3.5f;
         const float ClearNoticeSeconds = 1.2f;
         const float DeathScreenDelaySeconds = 1.4f;
-        static readonly Vector2 BossSpawn = new Vector2(0f, 1.5f);
+        const float GuideDistance = 1.8f;
+        const float GuideSize = 0.5f;
+        const int SealCount = 3;
+        const float SealSpread = 3f;
+        const float SealRadius = 1.3f;
+        const float SealWarningSeconds = 0.9f;
+        static readonly Vector2 BossSpawn = new Vector2(0f, 3f);
 
         public static readonly Color Gold = new Color(1f, 0.78f, 0.2f);
-        public static readonly Color Curse = new Color(0.85f, 0.2f, 0.25f);
+        public static readonly Color Curse = new Color(0.69f, 0.48f, 0.91f);
+        public static readonly Color Hurt = new Color(0.9f, 0.2f, 0.25f);
+        public static readonly Color Calm = new Color(0.7f, 0.82f, 1f);
+        public static readonly Color Mend = new Color(0.45f, 0.9f, 0.55f);
 
         static readonly Color Backdrop = new Color(0.05f, 0.04f, 0.09f);
         static readonly Color SpawnWarning = new Color(1f, 0.3f, 0.3f, 0.5f);
+        static readonly Color SealWarning = new Color(0.69f, 0.48f, 0.91f, 0.4f);
 
-        // Chasers and shooters in each normal room. Later regions add chasers and HP.
-        static readonly (int chasers, int shooters)[] RoomEnemies = { (3, 0), (3, 1), (4, 2) };
+        const string StoryPage =
+            "You found a die that drinks up good fortune.\n\n" +
+            "It turns luck into power, but it also feeds on whatever people fear, wherever you carry it. " +
+            "Throw it away and it comes back to your hand.\n\n" +
+            "To be free of it you must walk through three places where numbers have power: " +
+            "the Lantern Night Market, the Neon Casino and the Mountain Temple.\n\n" +
+            "At the end of the road hangs an old bell, sealed in misfortune. " +
+            "Deal it 108 points of damage and the last toll will break the curse.\n\n" +
+            "The rules of each region are fiction made for this game. " +
+            "They are inspired by some traditions and do not speak for everyone who lives there.";
 
-        const string StoryOpening = "Some people believe numbers bring good fortune.\nThe die in your hand makes those beliefs real.";
+        const string ControlsPage =
+            "WASD  -  Move\n" +
+            "Mouse  -  Aim\n" +
+            "Left click  -  Throw a die\n" +
+            "Right click  -  Detonate your total\n" +
+            "Left Shift  -  Dash through danger\n" +
+            "Esc  -  Pause\n\n" +
+            "Menus: click, or press the number shown on a button.";
+
         const string StoryEnding = "After the last toll, the die fell quiet.\nThis time, did luck choose you, or did you catch it?";
-        const string ControlsHelp = "WASD move    Mouse aim    Left click throw a die    Right click detonate    Shift dash    Esc pause";
         const string BackdropRegion = "china";
 
-        // A retry skips the title screen. Static because the scene reloads.
-        static bool skipMenu;
+        enum StartMode { Menu, NewGame, LoadGame }
+
+        // How the next scene load begins. Static because the scene reloads.
+        static StartMode startMode = StartMode.Menu;
 
         // Codex's art lives outside Resources, so the scene holds these references.
         [SerializeField] GameObject heroVisual;
@@ -58,13 +81,18 @@ namespace LuckyNumber
         readonly List<EnemyController> enemies = new List<EnemyController>();
         readonly List<Upgrade> taken = new List<Upgrade>();
 
+        Camera gameCamera;
         Hud hud;
         Room room;
         LuckMeter meter;
         LevelRules region;
         EnemyController boss;
+        SpriteRenderer guide;
+        string roomLabel;
         int regionIndex;
+        int roomIndex;
         int pendingSpawns;
+        float runStartedAt;
         bool running;
         bool paused;
         bool choosing;
@@ -93,10 +121,9 @@ namespace LuckyNumber
             Time.timeScale = 1f;
             GameSound.Init(gameObject, audioLibrary);
 
-            Camera gameCamera = Camera.main;
+            gameCamera = Camera.main;
             gameCamera.orthographic = true;
             gameCamera.orthographicSize = CameraSize;
-            gameCamera.transform.position = CameraPosition;
             gameCamera.backgroundColor = Backdrop;
 
             Feel = gameObject.AddComponent<GameFeel>();
@@ -106,6 +133,12 @@ namespace LuckyNumber
             meter = new LuckMeter(region, rng);
             Player = PlayerController.Spawn(this, meter, gameCamera, heroVisual);
             Player.SetRegion(region);
+            Feel.Follow(Player.transform);
+
+            var guideObject = new GameObject("Guide Arrow");
+            guideObject.transform.localScale = Vector3.one * GuideSize;
+            guide = Greybox.AddSprite(guideObject, Greybox.Triangle, Gold, 30);
+            guideObject.SetActive(false);
 
             hud = gameObject.AddComponent<Hud>();
             hud.Init(meter);
@@ -121,10 +154,54 @@ namespace LuckyNumber
         {
             hud.SetHearts(Player.Hp, Player.MaxHp);
             if (boss != null) hud.SetBossHealth(boss.Hp, boss.MaxHp);
+            UpdateGuide();
 
             var keyboard = Keyboard.current;
             if (running && !Ended && !choosing && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
                 SetPaused(!paused);
+        }
+
+        /// <summary>Points to the open door, or to the nearest enemy when none are in view.</summary>
+        void UpdateGuide()
+        {
+            bool toDoor = room != null && room.DoorIsOpen;
+            EnemyController nearest = toDoor || AnEnemyIsInView() ? null : NearestEnemy();
+
+            bool show = PlayerHasControl && (toDoor || nearest != null);
+            guide.gameObject.SetActive(show);
+            if (!show) return;
+
+            Vector2 target = toDoor ? room.ExitPoint : (Vector2)nearest.transform.position;
+            Vector2 direction = (target - Player.Position).normalized;
+            guide.transform.position = Player.Position + direction * GuideDistance;
+            guide.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f);
+            guide.color = toDoor ? Gold : Hurt;
+        }
+
+        bool AnEnemyIsInView()
+        {
+            foreach (var enemy in enemies)
+            {
+                Vector3 view = gameCamera.WorldToViewportPoint(enemy.transform.position);
+                if (view.x >= 0f && view.x <= 1f && view.y >= 0f && view.y <= 1f) return true;
+            }
+            return false;
+        }
+
+        EnemyController NearestEnemy()
+        {
+            EnemyController nearest = null;
+            float best = float.MaxValue;
+            foreach (var enemy in enemies)
+            {
+                float distance = Vector2.SqrMagnitude((Vector2)enemy.transform.position - Player.Position);
+                if (distance < best)
+                {
+                    best = distance;
+                    nearest = enemy;
+                }
+            }
+            return nearest;
         }
 
         void SetPaused(bool value)
@@ -133,46 +210,156 @@ namespace LuckyNumber
             Feel.Frozen = value;
             GameSound.Play(paused ? GameSound.UiClick : GameSound.UiBack);
 
-            if (paused) hud.ShowScreen("PAUSED", ControlsHelp, "RESUME", () => SetPaused(false));
-            else hud.CloseScreen();
+            if (!paused)
+            {
+                hud.CloseScreen();
+                return;
+            }
+
+            hud.ShowMenu("PAUSED", RegionRulesLine(region, meter.BustLimit),
+                new[] { "RESUME", "RESTART RUN", "MAIN MENU" }, index =>
+                {
+                    if (index == 0) SetPaused(false);
+                    else Reload(index == 1 ? StartMode.NewGame : StartMode.Menu);
+                });
         }
 
         IEnumerator RunJourney()
         {
-            if (!skipMenu) yield return ShowTitle();
-            skipMenu = false;
-            running = true;
+            StartMode mode = startMode;
+            startMode = StartMode.Menu;
 
-            for (regionIndex = 0; regionIndex < LevelRules.Journey.Length; regionIndex++)
+            if (mode == StartMode.Menu)
+            {
+                var menu = new MenuResult();
+                yield return ShowMainMenu(menu);
+                mode = menu.Mode;
+            }
+
+            SaveData save = mode == StartMode.LoadGame ? SaveGame.Load() : null;
+            if (save != null) RestoreRun(save);
+
+            running = true;
+            runStartedAt = Time.realtimeSinceStartup;
+
+            int firstRegion = save != null ? save.regionIndex : 0;
+            for (regionIndex = firstRegion; regionIndex < LevelRules.Journey.Length; regionIndex++)
             {
                 EnterRegion(LevelRules.Journey[regionIndex]);
 
-                for (int roomIndex = 0; roomIndex <= NormalRooms; roomIndex++)
+                int firstRoom = save != null && regionIndex == firstRegion ? save.roomIndex : 0;
+                for (roomIndex = firstRoom; roomIndex <= region.rooms.Length; roomIndex++)
                 {
-                    bool isBoss = roomIndex == NormalRooms;
-                    yield return EnterRoom(roomIndex, isBoss);
-                    if (roomIndex == 0) yield return ShowRegionSign();
+                    bool isBoss = roomIndex == region.rooms.Length;
+                    yield return EnterRoom(isBoss);
+                    if (roomIndex == firstRoom) yield return ShowRegionCard();
 
-                    if (isBoss) SpawnBoss();
-                    else yield return SpawnRoomEnemies(roomIndex);
-
-                    while (!Ended && (enemies.Count > 0 || pendingSpawns > 0)) yield return null;
+                    if (isBoss) yield return FightBoss();
+                    else yield return RunWaves(region.rooms[roomIndex]);
                     if (Ended) yield break;
 
-                    yield return FinishRoom(roomIndex, isBoss);
+                    yield return FinishRoom(isBoss);
                 }
             }
 
             Win();
         }
 
-        IEnumerator ShowTitle()
+        class MenuResult
         {
-            bool started = false;
+            public StartMode Mode;
+        }
+
+        IEnumerator ShowMainMenu(MenuResult result)
+        {
             GameSound.Play(GameSound.MusicMenu);
-            ShowRoom(0, false);
-            hud.ShowScreen("LUCKY ROLL", StoryOpening + "\n\n" + ControlsHelp, "START", () => started = true);
-            while (!started) yield return null;
+            ShowRoom(region.rooms[0].layout, false);
+
+            string[] options = { "NEW GAME", "LOAD LAST GAME", "HOW TO PLAY", "CONTROLS", "STORY" };
+            const int NewGameOption = 0;
+            const int LoadOption = 1;
+            const int RulesOption = 2;
+            const int ControlsOption = 3;
+
+            while (true)
+            {
+                int picked = -1;
+                string body = SaveGame.Exists ? "Saved run: " + DescribeSave(SaveGame.Load()) : "Roll the dice. Choose when to stop.";
+                hud.ShowMenu("LUCKY ROLL", body, options, index => picked = index, SaveGame.Exists ? -1 : LoadOption);
+                while (picked < 0) yield return null;
+
+                if (picked == NewGameOption)
+                {
+                    result.Mode = StartMode.NewGame;
+                    yield break;
+                }
+                if (picked == LoadOption)
+                {
+                    result.Mode = StartMode.LoadGame;
+                    yield break;
+                }
+
+                bool closed = false;
+                if (picked == RulesOption) hud.ShowPage("HOW TO PLAY", RulesPage(), () => closed = true);
+                else if (picked == ControlsOption) hud.ShowPage("CONTROLS", ControlsPage, () => closed = true);
+                else hud.ShowPage("STORY", StoryPage, () => closed = true);
+                while (!closed) yield return null;
+            }
+        }
+
+        static string RulesPage()
+        {
+            string page =
+                "Left click throws a die. Only a hit counts: it deals its face as damage and adds its face to your total.\n\n" +
+                "Right click fires your whole total as a blast. It always empties your total, even on a miss.\n\n" +
+                "LUCKY: stop exactly on a lucky number and your blast deals triple damage.\n" +
+                "CURSED: land exactly on a cursed number and you slow down for 2 seconds.\n" +
+                "BUST: go over the limit and you lose your total and stand stunned for 1 second. Neither costs health.\n\n" +
+                "Your total resets after each room. Avoid being hit for 5 seconds and your health slowly returns.\n\n";
+
+            foreach (var place in LevelRules.Journey) page += RegionRulesLine(place, place.bustLimit) + "\n";
+            return page;
+        }
+
+        static string RegionRulesLine(LevelRules place, int bustLimit)
+        {
+            return $"{place.regionName}:  lucky {string.Join(", ", place.luckyNumbers)}   " +
+                $"cursed {string.Join(", ", place.cursedNumbers)}   limit {bustLimit}";
+        }
+
+        static string DescribeSave(SaveData save)
+        {
+            if (save == null) return "";
+
+            LevelRules place = LevelRules.Journey[save.regionIndex];
+            string stage = save.roomIndex >= place.rooms.Length ? "BOSS" : $"ROOM {save.roomIndex + 1}";
+            return $"{place.regionName} - {stage}";
+        }
+
+        void RestoreRun(SaveData save)
+        {
+            foreach (int index in save.upgrades)
+            {
+                Upgrade upgrade = Upgrade.At(index);
+                taken.Add(upgrade);
+                upgrade.Apply(Player);
+            }
+            Player.Restore(save.hp, save.maxHp);
+        }
+
+        void SaveCheckpoint()
+        {
+            var upgrades = new int[taken.Count];
+            for (int i = 0; i < upgrades.Length; i++) upgrades[i] = Upgrade.IndexOf(taken[i]);
+
+            SaveGame.Write(new SaveData
+            {
+                regionIndex = regionIndex,
+                roomIndex = roomIndex,
+                hp = Player.Hp,
+                maxHp = Player.MaxHp,
+                upgrades = upgrades,
+            });
         }
 
         void EnterRegion(LevelRules next)
@@ -183,42 +370,65 @@ namespace LuckyNumber
             hud.RefreshRules();
         }
 
-        IEnumerator EnterRoom(int roomIndex, bool isBoss)
+        IEnumerator EnterRoom(bool isBoss)
         {
             ClearProjectiles();
-            ShowRoom(regionIndex + roomIndex, isBoss);
+            ShowRoom(isBoss ? Room.BossLayout : region.rooms[roomIndex].layout, isBoss);
             RoomsEntered++;
+            SaveCheckpoint();
             GameSound.Play(isBoss ? GameSound.MusicBoss : region.combatMusic);
-            hud.SetRoomLabel(isBoss ? $"{region.regionName} - BOSS" : $"{region.regionName} - ROOM {roomIndex + 1}");
+
+            roomLabel = isBoss ? $"{region.regionName} - BOSS" : $"{region.regionName} - ROOM {roomIndex + 1}";
+            hud.SetRoomLabel(roomLabel);
 
             yield return Fade(1f, 0f);
         }
 
-        void ShowRoom(int layoutIndex, bool isBoss)
+        void ShowRoom(int layout, bool isBoss)
         {
             room?.Destroy();
-            room = new Room(region, layoutIndex, isBoss, region.id == BackdropRegion ? chinaBackdrop : null);
+            room = new Room(region, layout, isBoss, region.id == BackdropRegion ? chinaBackdrop : null);
             Player.EnterRoom(Room.PlayerStart);
+            Feel.ViewArea = room.ViewArea;
+            Feel.Snap();
         }
 
-        IEnumerator ShowRegionSign()
+        /// <summary>Waits for the player, so the rules are never gone before they are read.</summary>
+        IEnumerator ShowRegionCard()
         {
+            bool ready = false;
+            choosing = true;
+            Feel.Frozen = true;
+
             string lucky = string.Join(", ", region.luckyNumbers);
             string cursed = string.Join(", ", region.cursedNumbers);
-            hud.ShowBanner($"{region.regionName}\nHere {lucky} is lucky and {cursed} is cursed.\nGo over {meter.BustLimit} and you bust.");
-            yield return new WaitForSeconds(SignSeconds);
-            hud.ShowBanner("");
+            hud.ShowScreen(region.regionName, $"Lucky number: {lucky}\nCursed: {cursed}\nBust over: {meter.BustLimit}",
+                "BEGIN", () => ready = true);
+
+            while (!ready) yield return null;
+            Feel.Frozen = false;
+            choosing = false;
         }
 
-        IEnumerator SpawnRoomEnemies(int roomIndex)
+        /// <summary>Plays out a room's waves. Each one comes when the last is cleared.</summary>
+        IEnumerator RunWaves(RoomPlan plan)
         {
-            var (chasers, shooters) = RoomEnemies[roomIndex];
-            chasers += regionIndex;
-
-            var waiting = new List<(EnemyKind kind, Vector2 point, GameObject marker)>();
-            for (int i = 0; i < chasers + shooters; i++)
+            for (int i = 0; i < plan.waves.Length; i++)
             {
-                EnemyKind kind = i < chasers ? EnemyKind.Chaser : EnemyKind.Shooter;
+                hud.SetRoomLabel($"{roomLabel}  -  WAVE {i + 1}/{plan.waves.Length}");
+                yield return SpawnWave(plan.waves[i]);
+
+                while (!Ended && enemies.Count > 0) yield return null;
+                if (Ended) yield break;
+            }
+        }
+
+        IEnumerator SpawnWave(Wave wave)
+        {
+            var waiting = new List<(EnemyKind kind, Vector2 point, GameObject marker)>();
+            for (int i = 0; i < wave.chasers + wave.shooters; i++)
+            {
+                EnemyKind kind = i < wave.chasers ? EnemyKind.Chaser : EnemyKind.Shooter;
                 Vector2 point = PickSpawnPoint();
                 waiting.Add((kind, point, AddSpawnMarker(point)));
             }
@@ -235,13 +445,15 @@ namespace LuckyNumber
             pendingSpawns = 0;
         }
 
-        void SpawnBoss()
+        IEnumerator FightBoss()
         {
             boss = EnemyController.Spawn(this, EnemyKind.Boss, region, BossSpawn, region.bossHp);
             enemies.Add(boss);
             hud.ShowBoss(region.bossName);
             hud.SetBossHealth(boss.Hp, boss.MaxHp);
             GameSound.Play(GameSound.BossWarning);
+
+            while (!Ended && enemies.Count > 0) yield return null;
         }
 
         /// <summary>Lets a boss bring in reinforcements, with no warning marker.</summary>
@@ -253,7 +465,7 @@ namespace LuckyNumber
 
         void SpawnEnemy(EnemyKind kind, Vector2 point)
         {
-            int hp = Mathf.RoundToInt(EnemyController.BaseHp(kind) * (1f + RegionHpGrowth * regionIndex));
+            int hp = kind == EnemyKind.Shooter ? region.shooterHp : region.chaserHp;
             enemies.Add(EnemyController.Spawn(this, kind, region, point, hp));
         }
 
@@ -265,31 +477,61 @@ namespace LuckyNumber
             return marker;
         }
 
+        /// <summary>Near the player, so a wave arrives on screen rather than across the room.</summary>
         Vector2 PickSpawnPoint()
         {
-            float maxX = Room.HalfWidth - 1f;
-            float maxY = Room.HalfHeight - 1f;
-            var point = new Vector2(maxX, maxY);
+            float maxX = Room.HalfWidth - SpawnEdgeMargin;
+            float maxY = Room.HalfHeight - SpawnEdgeMargin;
 
             for (int i = 0; i < SpawnAttempts; i++)
             {
-                var candidate = new Vector2(Random.Range(-maxX, maxX), Random.Range(-maxY, maxY));
-                if (room.IsOpen(candidate) && Vector2.Distance(candidate, Player.Position) >= MinSpawnDistance)
+                Vector2 offset = Random.insideUnitCircle.normalized * Random.Range(MinSpawnDistance, MaxSpawnDistance);
+                Vector2 candidate = Player.Position + offset;
+                if (Mathf.Abs(candidate.x) <= maxX && Mathf.Abs(candidate.y) <= maxY && room.IsOpen(candidate))
                     return candidate;
             }
-            return point;
+            return new Vector2(Player.Position.x > 0f ? -maxX : maxX, Player.Position.y > 0f ? -maxY : maxY);
         }
 
-        IEnumerator FinishRoom(int roomIndex, bool isBoss)
+        /// <summary>Marks the ground near the player. Each seal stays put, then bursts.</summary>
+        public void DropSeals()
+        {
+            GameSound.Play(GameSound.SpawnWarning);
+            for (int i = 0; i < SealCount; i++)
+                StartCoroutine(Seal(Player.Position + Random.insideUnitCircle * SealSpread));
+        }
+
+        IEnumerator Seal(Vector2 point)
+        {
+            var marker = new GameObject("Seal Warning");
+            marker.transform.position = point;
+            marker.transform.localScale = Vector3.one * (SealRadius * 2f);
+            Greybox.AddSprite(marker, Greybox.Circle, SealWarning, 4);
+
+            yield return new WaitForSeconds(SealWarningSeconds);
+            Destroy(marker);
+            if (Ended || boss == null) yield break;
+
+            GameSound.Play(GameSound.BlastNormal);
+            StartCoroutine(BlastRing(point, Curse, SealRadius));
+            if (Vector2.Distance(Player.Position, point) <= SealRadius) Player.TakeHit(point, "SEAL");
+        }
+
+        IEnumerator FinishRoom(bool isBoss)
         {
             boss = null;
             hud.HideBoss();
+            hud.SetRoomLabel(roomLabel);
             RemoveAllEnemies();
             ClearProjectiles();
 
             bool finalRoom = isBoss && regionIndex == LevelRules.Journey.Length - 1;
             GameSound.Play(GameSound.RoomClear);
-            if (isBoss && !finalRoom) GameSound.Play(GameSound.MusicMenu);
+            if (isBoss && !finalRoom)
+            {
+                GameSound.Play(GameSound.MusicMenu);
+                Player.Heal(BossHeal);
+            }
 
             bool hadPoints = meter.Total > 0;
             Player.ClearRoomState();
@@ -382,25 +624,35 @@ namespace LuckyNumber
         IEnumerator ShowDefeat()
         {
             yield return new WaitForSecondsRealtime(DeathScreenDelaySeconds);
-            hud.ShowScreen("THE DICE RUN OUT", "Your luck ended in the " + region.regionName + ".", "TRY AGAIN", Retry);
+
+            hud.ShowMenu("THE DICE RUN OUT", $"Your luck ended in the {region.regionName}.\n{RunSummary()}",
+                new[] { "NEW RUN", "LOAD LAST GAME", "MAIN MENU" }, index =>
+                {
+                    StartMode[] modes = { StartMode.NewGame, StartMode.LoadGame, StartMode.Menu };
+                    Reload(modes[index]);
+                });
         }
 
         void Win()
         {
             Ended = true;
             Won = true;
+            SaveGame.Clear();
             GameSound.Play(GameSound.MusicVictory);
-            hud.ShowScreen("THE BELL IS SILENT", StoryEnding, "PLAY AGAIN", Restart);
+
+            hud.ShowMenu("THE BELL IS SILENT", $"{StoryEnding}\n{RunSummary()}", new[] { "PLAY AGAIN", "MAIN MENU" },
+                index => Reload(index == 0 ? StartMode.NewGame : StartMode.Menu));
         }
 
-        static void Retry()
+        string RunSummary()
         {
-            skipMenu = true;
-            Restart();
+            int seconds = Mathf.RoundToInt(Time.realtimeSinceStartup - runStartedAt);
+            return $"Time {seconds / 60}:{seconds % 60:00}   Lucky blasts {Player.LuckyBlasts}   Busts {Player.Busts}";
         }
 
-        static void Restart()
+        static void Reload(StartMode mode)
         {
+            startMode = mode;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 

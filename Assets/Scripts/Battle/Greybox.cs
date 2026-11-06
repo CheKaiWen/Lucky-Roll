@@ -11,10 +11,12 @@ namespace LuckyNumber
 
         static Sprite circle;
         static Sprite square;
+        static Sprite triangle;
         static Font font;
 
         public static Sprite Circle => circle ? circle : circle = MakeCircle();
         public static Sprite Square => square ? square : square = MakeSquare();
+        public static Sprite Triangle => triangle ? triangle : triangle = MakeTriangle();
         public static Font Font => font ? font : font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
         public static SpriteRenderer AddSprite(GameObject target, Sprite sprite, Color color, int sortingOrder)
@@ -51,6 +53,27 @@ namespace LuckyNumber
             Texture2D white = Texture2D.whiteTexture;
             var rect = new Rect(0f, 0f, white.width, white.height);
             return Sprite.Create(white, rect, new Vector2(0.5f, 0.5f), white.width);
+        }
+
+        /// <summary>Points up.</summary>
+        static Sprite MakeTriangle()
+        {
+            var texture = new Texture2D(TextureSize, TextureSize, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+            };
+
+            float center = (TextureSize - 1) / 2f;
+            for (int y = 0; y < TextureSize; y++)
+            {
+                float halfWidth = (TextureSize - y) / 2f;
+                for (int x = 0; x < TextureSize; x++)
+                    texture.SetPixel(x, y, Mathf.Abs(x - center) <= halfWidth ? Color.white : Color.clear);
+            }
+            texture.Apply();
+
+            var rect = new Rect(0f, 0f, TextureSize, TextureSize);
+            return Sprite.Create(texture, rect, new Vector2(0.5f, 0.5f), TextureSize);
         }
 
         static Sprite MakeCircle()

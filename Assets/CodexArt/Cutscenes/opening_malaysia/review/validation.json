@@ -1,0 +1,666 @@
+{
+  "scope": "opening_malaysia only",
+  "generatedAt": "2026-11-06T05:32:13.134Z",
+  "nativeSizeRequirement": [
+    1920,
+    1080
+  ],
+  "images": [
+    {
+      "file": "images/1080p/s01_bg_v02.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "bd589a9ebd7284dc73842969addbe5459e0b653614bf23260ba03372de58b00f",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s02_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "9c2a29e908dc757efec064d2133e72b76d78e429cfa7c756de5245de82ae0103",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s02_char.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1429264,
+      "alphaOpaque": 7,
+      "alphaPartial": 644329,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        397,
+        8,
+        1418,
+        1080
+      ],
+      "sha256": "430b98bd122262436f428ea1940d6fd8cb510c9d068e8fc6a6e283fc3e21b3f7",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s02_char_blink.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1429264,
+      "alphaOpaque": 7,
+      "alphaPartial": 644329,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        397,
+        8,
+        1418,
+        1080
+      ],
+      "sha256": "f76236019174a228a1e76d96df2a4f28482da18ba2c5c846e3510553364bb28c",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s02_char_mouth_open.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1429264,
+      "alphaOpaque": 7,
+      "alphaPartial": 644329,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        397,
+        8,
+        1418,
+        1080
+      ],
+      "sha256": "7ad9ecd774d6fffc4c8f0f3594842504978374ad211a60101536dc7142960709",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s03_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "9efa8d09a0f6df6bce6802fa5735f55ecccb6388ff7d59480172d668b35da9b5",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s03_hand.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1860234,
+      "alphaOpaque": 17,
+      "alphaPartial": 213349,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        988,
+        0,
+        1920,
+        616
+      ],
+      "sha256": "c6ffdd11048c09cbcb8555ef091f868c10bfc17e265ab6bc7e27703cf81711ad",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s04_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "f9859bb0e66282e832e1354c688f4d497d66568bb7b064c4388d239ea17da253",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s04_char.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1308552,
+      "alphaOpaque": 16,
+      "alphaPartial": 765032,
+      "isolatedAlphaPixels": 4,
+      "alphaBounds": [
+        519,
+        10,
+        1887,
+        1080
+      ],
+      "sha256": "edee338487cf6e9a290532381f1ee3f23ae63ffefb60c31ceb415b8248aa3919",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s05_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "15f0d9a97b0d7429dea7b1f270ec8eaaf1274693882de7a4bd5a91afc615a322",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s06_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "173fd96dc5c905f41ccf72a151fe32a72e844ea81f75197211b242d0537b00cd",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s07_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "c186909ade50312ffc040c59c27d04a1ab0c6f402b7d4a8cc534b7e62f54cfd8",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s07_char.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1201314,
+      "alphaOpaque": 10,
+      "alphaPartial": 872276,
+      "isolatedAlphaPixels": 11,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "73c540a5374d1803464d3ca667e631f784fa39b552a013f9100b0c3a4e6654b6",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s07_char_blink.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1201314,
+      "alphaOpaque": 10,
+      "alphaPartial": 872276,
+      "isolatedAlphaPixels": 11,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "a039fba5de2e131da6676db33ee9baad8294a097b10f615922436ea5273fd091",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s07_char_mouth_open.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1201314,
+      "alphaOpaque": 10,
+      "alphaPartial": 872276,
+      "isolatedAlphaPixels": 11,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "ae9d12e38b86184b5665dfa39da5072681506bdf0bd9a2f32a474699f11a9e2b",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s07_hero.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1478011,
+      "alphaOpaque": 32,
+      "alphaPartial": 595557,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        640,
+        95,
+        1920,
+        1080
+      ],
+      "sha256": "21153653d9a905a251d2f64ec2345d3c1f0efe6f026cb25151b7700f2ac0ac92",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s08a_char.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1374636,
+      "alphaOpaque": 10,
+      "alphaPartial": 698954,
+      "isolatedAlphaPixels": 1,
+      "alphaBounds": [
+        10,
+        40,
+        1770,
+        1080
+      ],
+      "sha256": "0bdff859b52b702c97541636e468c10fcaea2d01a5e572324d6b8708c7a44718",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s08b_char.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 884289,
+      "alphaOpaque": 21,
+      "alphaPartial": 1189290,
+      "isolatedAlphaPixels": 4,
+      "alphaBounds": [
+        16,
+        0,
+        1797,
+        1080
+      ],
+      "sha256": "1063a1b26a71727a0dad4fe811f6e46e51cd2dbbb6bcd7cb6b2d32e6d7eff74b",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s09_bg_v02.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "475ef93c7362be1efd980efe7eb1126b83414a477db19a8ab125594864516c9c",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s10_bg_v02.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "6900779e5d009f67011d559019f1cf5de87e4477419cd00dfbe147d9411c98df",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s10_char.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 939836,
+      "alphaOpaque": 8,
+      "alphaPartial": 1133756,
+      "isolatedAlphaPixels": 3,
+      "alphaBounds": [
+        106,
+        11,
+        1920,
+        1080
+      ],
+      "sha256": "45c48627a9e1e0fb4b55a4c0903e9a45c8d3a3d71de9e19c9ef27850e3c46fd4",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s10_char_blink.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 939836,
+      "alphaOpaque": 8,
+      "alphaPartial": 1133756,
+      "isolatedAlphaPixels": 3,
+      "alphaBounds": [
+        106,
+        11,
+        1920,
+        1080
+      ],
+      "sha256": "777e63a7bcd58ffe03a2ff891b6cde0a09532b0a9f1026363fbc8d9740b415db",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s10_char_mouth_open.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 939771,
+      "alphaOpaque": 8,
+      "alphaPartial": 1133821,
+      "isolatedAlphaPixels": 3,
+      "alphaBounds": [
+        106,
+        11,
+        1920,
+        1080
+      ],
+      "sha256": "6a01f986b864a31d0afd5735e08c4d075357be26f872ad085f18b58065255d93",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s11_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": true,
+      "alphaZero": 0,
+      "alphaOpaque": 2073600,
+      "alphaPartial": 0,
+      "isolatedAlphaPixels": 0,
+      "alphaBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "01d5722328470b8f4261aa8e13ca56bc40b63be510ad130399a8162191a445db",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    },
+    {
+      "file": "images/1080p/s11_char.png",
+      "width": 1920,
+      "height": 1080,
+      "channels": 4,
+      "opaque": false,
+      "alphaZero": 1976383,
+      "alphaOpaque": 5,
+      "alphaPartial": 97212,
+      "isolatedAlphaPixels": 1,
+      "alphaBounds": [
+        721,
+        367,
+        1105,
+        1025
+      ],
+      "sha256": "de414ab1dd74f0322d3f4d1d7a5668581b282c6abd2e0cbd38ee13ef8edca1c0",
+      "unityMetaExists": true,
+      "filterMode": 1,
+      "mipmapEnabled": 0
+    }
+  ],
+  "variantComparisons": [
+    {
+      "shot": "s02",
+      "kind": "mouth_open",
+      "sameCanvas": true,
+      "faceRoiNormalizedTopLeft": [
+        0.4609375,
+        0.2814814814814815,
+        0.5052083333333334,
+        0.32685185185185184
+      ],
+      "insideChangedPixels": 3052,
+      "outsideChangedPixels": 0,
+      "maxChannelDelta": 205,
+      "passesStrictInvariant": true
+    },
+    {
+      "shot": "s02",
+      "kind": "blink",
+      "sameCanvas": true,
+      "faceRoiNormalizedTopLeft": [
+        0.425,
+        0.18333333333333332,
+        0.5182291666666666,
+        0.24444444444444444
+      ],
+      "insideChangedPixels": 8709,
+      "outsideChangedPixels": 0,
+      "maxChannelDelta": 239,
+      "passesStrictInvariant": true
+    },
+    {
+      "shot": "s07",
+      "kind": "mouth_open",
+      "sameCanvas": true,
+      "faceRoiNormalizedTopLeft": [
+        0.3875,
+        0.3453703703703704,
+        0.4322916666666667,
+        0.3851851851851852
+      ],
+      "insideChangedPixels": 2601,
+      "outsideChangedPixels": 0,
+      "maxChannelDelta": 178,
+      "passesStrictInvariant": true
+    },
+    {
+      "shot": "s07",
+      "kind": "blink",
+      "sameCanvas": true,
+      "faceRoiNormalizedTopLeft": [
+        0.3489583333333333,
+        0.25462962962962965,
+        0.4510416666666667,
+        0.31574074074074077
+      ],
+      "insideChangedPixels": 9239,
+      "outsideChangedPixels": 0,
+      "maxChannelDelta": 233,
+      "passesStrictInvariant": true
+    },
+    {
+      "shot": "s10",
+      "kind": "mouth_open",
+      "sameCanvas": true,
+      "faceRoiNormalizedTopLeft": [
+        0.3729166666666667,
+        0.30925925925925923,
+        0.3984375,
+        0.3537037037037037
+      ],
+      "insideChangedPixels": 1483,
+      "outsideChangedPixels": 0,
+      "maxChannelDelta": 255,
+      "passesStrictInvariant": true
+    },
+    {
+      "shot": "s10",
+      "kind": "blink",
+      "sameCanvas": true,
+      "faceRoiNormalizedTopLeft": [
+        0.33958333333333335,
+        0.23796296296296296,
+        0.38333333333333336,
+        0.2833333333333333
+      ],
+      "insideChangedPixels": 3028,
+      "outsideChangedPixels": 0,
+      "maxChannelDelta": 228,
+      "passesStrictInvariant": true
+    }
+  ],
+  "audioFiles": [],
+  "warnings": [
+    "Some transparent layers contain isolated edge-alpha samples; a clean-edge visual QA is required.",
+    "No actual dialogue, orchestral score or ambience WAV files. See EXTERNAL_TOOL_PROMPTS.md."
+  ],
+  "timeline": {
+    "parsed": true,
+    "duration": 88,
+    "shotCount": 12,
+    "lineCount": 11,
+    "references": [
+      "images/1080p/s01_bg_v02.png",
+      "images/1080p/s02_bg.png",
+      "images/1080p/s02_char.png",
+      "images/1080p/s03_bg.png",
+      "images/1080p/s03_hand.png",
+      "images/1080p/s04_bg.png",
+      "images/1080p/s04_char.png",
+      "images/1080p/s05_bg.png",
+      "images/1080p/s06_bg.png",
+      "images/1080p/s07_bg.png",
+      "images/1080p/s07_char.png",
+      "images/1080p/s07_hero.png",
+      "images/1080p/s08a_char.png",
+      "images/1080p/s08b_char.png",
+      "images/1080p/s09_bg_v02.png",
+      "images/1080p/s10_bg_v02.png",
+      "images/1080p/s10_char.png",
+      "images/1080p/s11_bg.png",
+      "images/1080p/s11_char.png",
+      "images/1080p/s02_char_mouth_open.png",
+      "images/1080p/s07_char_mouth_open.png",
+      "images/1080p/s10_char_mouth_open.png"
+    ],
+    "issues": [],
+    "allReferencesExist": true,
+    "musicAvailable": false,
+    "recordedVoiceCount": 0
+  }
+}

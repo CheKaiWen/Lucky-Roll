@@ -9,9 +9,9 @@ namespace LuckyNumber
     public class BossBrain
     {
         const float WindUpSeconds = 0.7f;
-        const float ChargeSeconds = 0.7f;
+        const float ChargeSeconds = 1f;
         const float ChargeSpeed = 9f;
-        const float ProwlSpeed = 1.2f;
+        const float ProwlSpeed = 1.8f;
         const float SwaySpeed = 2f;
         const float SwayRate = 0.4f;
         const float AttackIntervalSeconds = 3f;
@@ -31,6 +31,7 @@ namespace LuckyNumber
         float windUpUntil;
         float chargeUntil;
         float ringAngle;
+        bool nextAttackIsAlternate;
         Vector2 chargeDirection;
 
         public bool IsWindingUp => Time.time < windUpUntil;
@@ -92,7 +93,9 @@ namespace LuckyNumber
             if (Time.time >= nextAttackAt)
             {
                 nextAttackAt = Time.time + AttackIntervalSeconds * 0.75f;
-                FireFan();
+                if (nextAttackIsAlternate) FireRing();
+                else FireFan();
+                nextAttackIsAlternate = !nextAttackIsAlternate;
             }
             TrySummon();
         }
@@ -105,7 +108,9 @@ namespace LuckyNumber
             {
                 nextAttackAt = Time.time + AttackIntervalSeconds;
                 GameSound.Play(GameSound.Bell);
-                FireRing();
+                if (nextAttackIsAlternate) game.DropSeals();
+                else FireRing();
+                nextAttackIsAlternate = !nextAttackIsAlternate;
             }
             TrySummon();
         }

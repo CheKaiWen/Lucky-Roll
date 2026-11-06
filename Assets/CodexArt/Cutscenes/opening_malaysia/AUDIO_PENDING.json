@@ -1,0 +1,154 @@
+{
+  "id": "opening_malaysia",
+  "status": "AUDIO_NOT_GENERATED",
+  "previewDuration": 88,
+  "timingIsProvisional": true,
+  "note": "All voice/music fields remain intentionally empty. No WAV placeholders. Actual audio must be measured and listened to before assigning paths. Only images/1080p exports are ready for exact-pixel mouth swaps; raw generated variants are not aligned.",
+  "voice": [
+    {
+      "id": "L01",
+      "file": "voice/op_L01.wav",
+      "text": "Aiyo, hujan lebat lagi. 这种天气还在外面走?",
+      "start": 7.3,
+      "end": 12.5,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L02",
+      "file": "voice/op_L02.wav",
+      "text": "Eh, adik! Jangan pegang! 那种东西不要乱捡 lah!",
+      "start": 13.25,
+      "end": 19.55,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L03",
+      "file": "voice/op_L03.wav",
+      "text": "Alamak... 来不及了。",
+      "start": 20.55,
+      "end": 24.7,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L04",
+      "file": "voice/op_L04.wav",
+      "text": "我们马来西亚 ah,什么人都有。Melayu, Cina, India, semua kawan. 相信的东西也都不一样。",
+      "start": 26.5,
+      "end": 37.7,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L05",
+      "file": "voice/op_L05.wav",
+      "text": "有人看日子,有人看门牌。有些车牌 ah,harga lagi mahal daripada kereta!",
+      "start": 38.2,
+      "end": 45.65,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L06",
+      "file": "voice/op_L06.wav",
+      "text": "说真的,我也不是什么都信。Tapi 这颗骰子,不一样。",
+      "start": 46.2,
+      "end": 50.35,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L07",
+      "file": "voice/op_L07.wav",
+      "text": "它会吸运气。Tapi 你走到哪里,那里的人怕什么,它就放大什么。",
+      "start": 50.4,
+      "end": 56.75,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L08",
+      "file": "voice/op_L08.wav",
+      "text": "丢掉也没用。它自己会 balik。",
+      "start": 57.25,
+      "end": 62.65,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L09",
+      "file": "voice/op_L09.wav",
+      "text": "灯笼夜市、霓虹赌场、山中古寺。Jalan terus,一直走到最后那口 loceng。",
+      "start": 63.25,
+      "end": 71.65,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L10",
+      "file": "voice/op_L10.wav",
+      "text": "Nah,拿着。Makan dulu 才走!",
+      "start": 72.3,
+      "end": 75.7,
+      "generated": false,
+      "listened": false
+    },
+    {
+      "id": "L11",
+      "file": "voice/op_L11.wav",
+      "text": "Hati-hati ah. Semoga bernasib baik!",
+      "start": 76.05,
+      "end": 79.6,
+      "generated": false,
+      "listened": false
+    }
+  ],
+  "music": [
+    {
+      "file": "music/MUS_Cutscene_Opening.wav",
+      "generated": false,
+      "listened": false,
+      "targetSeconds": 88,
+      "loop": false
+    }
+  ],
+  "ambience": [
+    {
+      "file": "sfx/AMB_Rain.wav",
+      "generated": false,
+      "listened": false
+    },
+    {
+      "file": "sfx/AMB_Eaves.wav",
+      "generated": false,
+      "listened": false
+    },
+    {
+      "file": "sfx/SFX_Thunder_Distant.wav",
+      "generated": false,
+      "listened": false
+    },
+    {
+      "file": "sfx/AMB_Kopitiam.wav",
+      "generated": false,
+      "listened": false
+    },
+    {
+      "file": "sfx/AMB_DawnBirds.wav",
+      "generated": false,
+      "listened": false
+    },
+    {
+      "file": "sfx/SFX_Die_Awaken.wav",
+      "generated": false,
+      "listened": false
+    },
+    {
+      "file": "sfx/SFX_Die_Return.wav",
+      "generated": false,
+      "listened": false
+    }
+  ]
+}

@@ -4,26 +4,34 @@ using UnityEngine;
 namespace LuckyNumber
 {
     /// <summary>
-    /// One fixed room: 18 by 9 floor tiles inside a one-tile wall, with a two-tile door at the
+    /// One fixed room: 36 by 18 floor tiles inside a one-tile wall, with a door at the middle of the
     /// top. One world unit is one tile. A region with a painted backdrop draws that instead of
     /// tiles; the walls and layouts stay the same.
     /// </summary>
     public class Room
     {
-        public const float HalfWidth = 9f;
-        public const float HalfHeight = 4.5f;
-        public static readonly Vector2 PlayerStart = new Vector2(0f, -3.5f);
+        public const float HalfWidth = 18f;
+        public const float HalfHeight = 9f;
+        public const int OpenLayout = 0;
+        public const int PillarsLayout = 1;
+        public const int CenterLayout = 2;
+        public const int SplitLayout = 3;
+        public const int BossLayout = 4;
+        public static readonly Vector2 PlayerStart = new Vector2(0f, -7f);
 
-        const int Columns = 18;
-        const int Rows = 9;
-        const float ExitY = 4.65f;
-        const float DoorHalfWidth = 1f;
+        const int Columns = 36;
+        const int Rows = 18;
+        const float ExitY = HalfHeight + 0.15f;
+        const float TileDoorHalfWidth = 1f;
+        const float PaintedDoorHalfWidth = 2.4f;
+        const float TileViewMargin = 2f;
+        const float TileViewTopMargin = 3f;
         const float SpawnClearance = 1.5f;
         const char BlockMark = '#';
 
         // Where the night market painting sits: its floor is 1330 by 665 pixels, which is the
-        // room's 18 by 9 tiles at this scale, and (836, 507) is the middle of that floor.
-        const float BackdropPixelsPerUnit = 73.9f;
+        // room's 36 by 18 tiles at this scale, and (836, 507) is the middle of that floor.
+        const float BackdropPixelsPerUnit = 36.95f;
         static readonly Vector2 FloorCenterPixel = new Vector2(836f, 507f);
 
         // Painted things, in pixels from the image's top left.
@@ -35,56 +43,119 @@ namespace LuckyNumber
         const float GateOpenWidth = 0.22f;
         static readonly Color GateLight = new Color(1f, 0.8f, 0.4f);
 
-        static readonly string[] Empty =
-        {
-            "..................",
-            "..................",
-            "..................",
-            "..................",
-            "..................",
-            "..................",
-            "..................",
-            "..................",
-            "..................",
-        };
-
+        // Four layouts shared by every region. Blocks stay short and convex, and the door and the
+        // player's start stay clear, so nothing needs real pathfinding.
         static readonly string[][] Layouts =
         {
+            // Open
             new[]
             {
-                "..................",
-                "..................",
-                "...##........##...",
-                "..................",
-                "..................",
-                "..................",
-                "...##........##...",
-                "..................",
-                "..................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "......##....................##......",
+                "......##....................##......",
+                "....................................",
+                "....................................",
+                "....................................",
+                ".............##......##.............",
+                ".............##......##.............",
+                "....................................",
+                "....................................",
+                "....................................",
+                "......##....................##......",
+                "......##....................##......",
+                "....................................",
+                "....................................",
+                "....................................",
             },
+            // Pillars
             new[]
             {
-                "..................",
-                "..................",
-                "..................",
-                ".......####.......",
-                ".......#..#.......",
-                ".......####.......",
-                "..................",
-                "..................",
-                "..................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "......###..................###......",
+                "......###..................###......",
+                "......###..................###......",
+                "....................................",
+                ".............##......##.............",
+                ".............##......##.............",
+                ".............##......##.............",
+                ".............##......##.............",
+                "....................................",
+                "......###..................###......",
+                "......###..................###......",
+                "......###..................###......",
+                "....................................",
+                "....................................",
+                "....................................",
             },
+            // Center
             new[]
             {
-                "..................",
-                "....#........#....",
-                "....#........#....",
-                "..................",
-                "........##........",
-                "..................",
-                "....#........#....",
-                "....#........#....",
-                "..................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "............#####..#####............",
+                "............#..........#............",
+                "............#..........#............",
+                "....###......................###....",
+                "....###......................###....",
+                "............#..........#............",
+                "............#..........#............",
+                "............#####..#####............",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+            },
+            // Split
+            new[]
+            {
+                "....................................",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "....................................",
+                "....................................",
+                ".....###........#..#........###.....",
+                ".....###........#..#........###.....",
+                "....................................",
+                "....................................",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "....................................",
+            },
+            // Boss
+            new[]
+            {
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
+                "....................................",
             },
         };
 
@@ -95,14 +166,27 @@ namespace LuckyNumber
         readonly Sprite openDoor;
         readonly Sprite backdrop;
         readonly GameObject openGate;
+        readonly float doorHalfWidth;
         readonly List<Sprite> crops = new List<Sprite>();
+
+        public bool DoorIsOpen { get; private set; }
+        public Vector2 ExitPoint => new Vector2(0f, HalfHeight + 0.5f);
+
+        /// <summary>How far the camera can look.</summary>
+        public Rect ViewArea => backdrop != null
+            ? Rect.MinMaxRect(
+                PixelToWorld(new Vector2(0f, backdrop.rect.height)).x, PixelToWorld(new Vector2(0f, backdrop.rect.height)).y,
+                PixelToWorld(new Vector2(backdrop.rect.width, 0f)).x, PixelToWorld(new Vector2(backdrop.rect.width, 0f)).y)
+            : Rect.MinMaxRect(-HalfWidth - TileViewMargin, -HalfHeight - TileViewMargin,
+                HalfWidth + TileViewMargin, HalfHeight + TileViewTopMargin);
 
         /// <param name="backdrop">The region's painting, or null to build the room from tiles.</param>
         public Room(LevelRules region, int layoutIndex, bool boss, Sprite backdrop)
         {
             root = new GameObject("Room");
-            layout = boss ? Empty : Layouts[layoutIndex % Layouts.Length];
+            layout = Layouts[layoutIndex];
             this.backdrop = backdrop;
+            doorHalfWidth = backdrop != null ? PaintedDoorHalfWidth : TileDoorHalfWidth;
             string art = $"room/{region.id}_";
 
             BuildWallColliders();
@@ -126,20 +210,21 @@ namespace LuckyNumber
                 openDoor = Art.Get(art + "door_open");
             }
 
-            doorBlocker = AddCollider(new Vector2(0f, HalfHeight + 0.5f), new Vector2(DoorHalfWidth * 2f, 1f));
-            AddCollider(new Vector2(0f, HalfHeight + 1.5f), new Vector2(DoorHalfWidth * 2f, 1f));
+            doorBlocker = AddCollider(new Vector2(0f, HalfHeight + 0.5f), new Vector2(doorHalfWidth * 2f, 1f));
+            AddCollider(new Vector2(0f, HalfHeight + 1.5f), new Vector2(doorHalfWidth * 2f, 1f));
         }
 
         public void OpenDoor()
         {
             if (door != null) door.sprite = openDoor;
             if (openGate != null) openGate.SetActive(true);
+            DoorIsOpen = true;
             Object.Destroy(doorBlocker);
         }
 
         public bool IsAtExit(Vector2 position)
         {
-            return position.y >= ExitY && Mathf.Abs(position.x) < DoorHalfWidth;
+            return position.y >= ExitY && Mathf.Abs(position.x) < doorHalfWidth;
         }
 
         /// <summary>True when an enemy can appear here without landing in a block.</summary>
@@ -169,6 +254,9 @@ namespace LuckyNumber
 
         void BuildBackdrop()
         {
+            // Point filtering turns uneven when the painting is enlarged this much.
+            backdrop.texture.filterMode = FilterMode.Bilinear;
+
             var image = new GameObject("Backdrop");
             image.transform.SetParent(root.transform);
             image.transform.position = PixelToWorld(backdrop.rect.size / 2f);
@@ -249,7 +337,7 @@ namespace LuckyNumber
             for (int column = -1; column <= Columns; column++)
             {
                 float x = column - HalfWidth + 0.5f;
-                bool doorway = Mathf.Abs(x) < DoorHalfWidth;
+                bool doorway = Mathf.Abs(x) < doorHalfWidth;
                 if (!doorway)
                 {
                     AddTile(new Vector2(x, HalfHeight + 0.5f), wall, 1);
@@ -268,8 +356,8 @@ namespace LuckyNumber
 
         void BuildWallColliders()
         {
-            float topLength = HalfWidth - DoorHalfWidth + 1f;
-            float topX = DoorHalfWidth + topLength / 2f;
+            float topLength = HalfWidth - doorHalfWidth + 1f;
+            float topX = doorHalfWidth + topLength / 2f;
             AddCollider(new Vector2(-topX, HalfHeight + 0.5f), new Vector2(topLength, 1f));
             AddCollider(new Vector2(topX, HalfHeight + 0.5f), new Vector2(topLength, 1f));
             AddCollider(new Vector2(0f, -HalfHeight - 0.5f), new Vector2(HalfWidth * 2f + 2f, 1f));

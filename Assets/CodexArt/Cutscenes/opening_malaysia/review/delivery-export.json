@@ -1,0 +1,284 @@
+{
+  "purpose": "Technical normalization and localized assembly of AI-generated edits. No new art is drawn procedurally.",
+  "sourceResolution": [
+    1672,
+    941
+  ],
+  "exportResolution": [
+    1920,
+    1080
+  ],
+  "native1080p": false,
+  "native8K": false,
+  "resampling": "alpha-premultiplied bilinear, less than 0.04% aspect change",
+  "alphaCleanup": "remove disconnected alpha>=8 components of <=6 pixels; alpha<=2 cleared; preserve larger intentional bloom and hair",
+  "baseExports": [
+    {
+      "file": "images/1080p/s01_bg_v02.png",
+      "source": "images/s01_bg_v02.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s02_bg.png",
+      "source": "images/s02_bg.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s02_char.png",
+      "source": "images/s02_char.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s03_bg.png",
+      "source": "images/s03_bg.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s03_hand.png",
+      "source": "images/s03_hand.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s04_bg.png",
+      "source": "images/s04_bg.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s04_char.png",
+      "source": "images/s04_char.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 39
+    },
+    {
+      "file": "images/1080p/s05_bg.png",
+      "source": "images/s05_bg.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s06_bg.png",
+      "source": "images/s06_bg.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s07_bg.png",
+      "source": "images/s07_bg.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s07_char.png",
+      "source": "images/s07_char.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 20
+    },
+    {
+      "file": "images/1080p/s07_hero.png",
+      "source": "images/s07_hero.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 9
+    },
+    {
+      "file": "images/1080p/s08a_char.png",
+      "source": "images/s08a_char.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 37
+    },
+    {
+      "file": "images/1080p/s08b_char.png",
+      "source": "images/s08b_char.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 26
+    },
+    {
+      "file": "images/1080p/s09_bg_v02.png",
+      "source": "images/s09_bg_v02.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s10_bg_v02.png",
+      "source": "images/s10_bg_v02.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s10_char.png",
+      "source": "images/s10_char.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 17
+    },
+    {
+      "file": "images/1080p/s11_bg.png",
+      "source": "images/s11_bg.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 0
+    },
+    {
+      "file": "images/1080p/s11_char.png",
+      "source": "images/s11_char.png",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "removedTinyAlphaPixels": 4
+    }
+  ],
+  "variants": [
+    {
+      "file": "images/1080p/s02_char_mouth_open.png",
+      "sourceEdit": "images/s02_char_mouth_open.png",
+      "base": "images/1080p/s02_char.png",
+      "sourceTool": "OpenAI built-in image_gen.imagegen",
+      "method": "Only generated facial patch assembled over frozen exported base; feathered ellipse inside explicit bounds",
+      "maskNormalizedTopLeft": [
+        0.461,
+        0.282,
+        0.505,
+        0.326
+      ],
+      "maskPixelBounds": [
+        885,
+        304,
+        970,
+        353
+      ],
+      "changedInside": 3052,
+      "changedOutside": 0,
+      "passesPixelInvariant": true
+    },
+    {
+      "file": "images/1080p/s02_char_blink.png",
+      "sourceEdit": "images/s02_char_blink.png",
+      "base": "images/1080p/s02_char.png",
+      "sourceTool": "OpenAI built-in image_gen.imagegen",
+      "method": "Only generated facial patch assembled over frozen exported base; feathered ellipse inside explicit bounds",
+      "maskNormalizedTopLeft": [
+        0.425,
+        0.184,
+        0.518,
+        0.244
+      ],
+      "maskPixelBounds": [
+        816,
+        198,
+        995,
+        264
+      ],
+      "changedInside": 8709,
+      "changedOutside": 0,
+      "passesPixelInvariant": true
+    },
+    {
+      "file": "images/1080p/s07_char_mouth_open.png",
+      "sourceEdit": "images/s07_char_mouth_open.png",
+      "base": "images/1080p/s07_char.png",
+      "sourceTool": "OpenAI built-in image_gen.imagegen",
+      "method": "Only generated facial patch assembled over frozen exported base; feathered ellipse inside explicit bounds",
+      "maskNormalizedTopLeft": [
+        0.388,
+        0.346,
+        0.432,
+        0.385
+      ],
+      "maskPixelBounds": [
+        744,
+        373,
+        830,
+        416
+      ],
+      "changedInside": 2601,
+      "changedOutside": 0,
+      "passesPixelInvariant": true
+    },
+    {
+      "file": "images/1080p/s07_char_blink.png",
+      "sourceEdit": "images/s07_char_blink.png",
+      "base": "images/1080p/s07_char.png",
+      "sourceTool": "OpenAI built-in image_gen.imagegen",
+      "method": "Only generated facial patch assembled over frozen exported base; feathered ellipse inside explicit bounds",
+      "maskNormalizedTopLeft": [
+        0.349,
+        0.255,
+        0.451,
+        0.315
+      ],
+      "maskPixelBounds": [
+        670,
+        275,
+        866,
+        341
+      ],
+      "changedInside": 9239,
+      "changedOutside": 0,
+      "passesPixelInvariant": true
+    },
+    {
+      "file": "images/1080p/s10_char_mouth_open.png",
+      "sourceEdit": "images/s10_char_mouth_open.png",
+      "base": "images/1080p/s10_char.png",
+      "sourceTool": "OpenAI built-in image_gen.imagegen",
+      "method": "Only generated facial patch assembled over frozen exported base; feathered ellipse inside explicit bounds",
+      "maskNormalizedTopLeft": [
+        0.373,
+        0.31,
+        0.398,
+        0.353
+      ],
+      "maskPixelBounds": [
+        716,
+        334,
+        765,
+        382
+      ],
+      "changedInside": 1507,
+      "changedOutside": 0,
+      "passesPixelInvariant": true
+    },
+    {
+      "file": "images/1080p/s10_char_blink.png",
+      "sourceEdit": "images/s10_char_blink.png",
+      "base": "images/1080p/s10_char.png",
+      "sourceTool": "OpenAI built-in image_gen.imagegen",
+      "method": "Only generated facial patch assembled over frozen exported base; feathered ellipse inside explicit bounds",
+      "maskNormalizedTopLeft": [
+        0.34,
+        0.238,
+        0.383,
+        0.283
+      ],
+      "maskPixelBounds": [
+        652,
+        257,
+        736,
+        306
+      ],
+      "changedInside": 3028,
+      "changedOutside": 0,
+      "passesPixelInvariant": true
+    }
+  ]
+}

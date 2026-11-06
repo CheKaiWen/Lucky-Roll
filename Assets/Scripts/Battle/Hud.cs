@@ -17,19 +17,38 @@ namespace LuckyNumber
     {
         const float ReferenceWidth = 1280f;
         const float ReferenceHeight = 720f;
-        const float CellSize = 34f;
+        const float CellSize = 36f;
         const float CellSpacing = 3f;
-        const float TrackY = -338f;
+        const float TrackY = -336f;
         const float HeartSize = 33f;
         const int MaxHearts = 12;
         const float FlashFadePerSecond = 2.5f;
-        const float TopStripHeight = 52f;
-        const float BottomStripHeight = 56f;
+        const float TopStripHeight = 56f;
+        const float BottomStripHeight = 100f;
+        const float RulesLineY = -292f;
+        const int CellFontSize = 20;
+        const int StatusFontSize = 26;
+        const int ButtonFontSize = 26;
+        const float MenuBodyY = 150f;
+        const float MenuFirstButtonY = 50f;
+        const float MenuButtonStep = 64f;
+        const float MenuTitleY = 262f;
+        static readonly Vector2 MenuButtonSize = new Vector2(400f, 54f);
+        static readonly Vector2 MenuBodySize = new Vector2(1050f, 110f);
+        const float PageTitleY = 295f;
+        const float PageBodyY = -5f;
+        const float PageButtonY = -300f;
+        static readonly Vector2 PageBodySize = new Vector2(1080f, 480f);
+        const int PageFontSize = 24;
+        const int MenuBodyFontSize = 24;
 
         static readonly Color CellNormal = new Color(0.16f, 0.15f, 0.22f, 0.9f);
         static readonly Color FlashGold = new Color(1f, 0.82f, 0.25f, 0f);
         static readonly Color Shade = new Color(0.05f, 0.04f, 0.09f, 0.82f);
         static readonly Color CardColor = new Color(0.17f, 0.15f, 0.25f);
+        static readonly Color UnavailableText = new Color(1f, 1f, 1f, 0.35f);
+        static readonly Color TextOutline = new Color(0f, 0f, 0f, 0.8f);
+        static readonly Vector2 TextOutlineOffset = new Vector2(1.2f, -1.2f);
         static readonly Color StripColor = new Color(0.05f, 0.04f, 0.09f, 0.65f);
 
         readonly List<GameObject> trackObjects = new List<GameObject>();
@@ -47,8 +66,12 @@ namespace LuckyNumber
         Text roomText;
         Text bannerText;
         GameObject screen;
+        Text screenTitle;
+        Text screenBody;
         Action<int> onChoice;
         int choiceCount;
+        int unavailableChoice = -1;
+        bool enterPicksFirst;
 
         public void Init(LuckMeter meter)
         {
@@ -56,7 +79,9 @@ namespace LuckyNumber
 
             var canvasObject = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObject.transform.SetParent(transform, false);
-            canvasObject.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var canvas = canvasObject.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.pixelPerfect = true;
 
             var scaler = canvasObject.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -80,17 +105,17 @@ namespace LuckyNumber
                 hearts[i] = AddImage(root, position, new Vector2(HeartSize, HeartSize * 10f / 11f), Color.white);
             }
 
-            roomText = AddText(root, new Vector2(0f, 342f), new Vector2(600f, 30f), 20);
-            rulesText = AddText(root, new Vector2(390f, 342f), new Vector2(480f, 30f), 18);
-            rulesText.alignment = TextAnchor.MiddleRight;
+            roomText = AddText(root, new Vector2(320f, 334f), new Vector2(600f, 40f), StatusFontSize);
+            roomText.alignment = TextAnchor.MiddleRight;
+            rulesText = AddText(root, new Vector2(0f, RulesLineY), new Vector2(1100f, 34f), StatusFontSize);
             bannerText = AddText(root, new Vector2(0f, 120f), new Vector2(1100f, 180f), 40);
 
             bossBar = new GameObject("Boss Bar", typeof(RectTransform));
             Place((RectTransform)bossBar.transform, root, new Vector2(0f, 300f), new Vector2(600f, 26f));
-            AddImage(bossBar.transform, Vector2.zero, new Vector2(600f, 18f), CellNormal);
-            bossBarFill = AddImage(bossBar.transform, new Vector2(-300f, 0f), new Vector2(600f, 18f), ArenaGame.Curse);
+            AddImage(bossBar.transform, Vector2.zero, new Vector2(600f, 26f), CellNormal);
+            bossBarFill = AddImage(bossBar.transform, new Vector2(-300f, 0f), new Vector2(600f, 26f), ArenaGame.Curse);
             bossBarFill.rectTransform.pivot = new Vector2(0f, 0.5f);
-            bossName = AddText(bossBar.transform, Vector2.zero, new Vector2(600f, 26f), 16);
+            bossName = AddText(bossBar.transform, Vector2.zero, new Vector2(600f, 26f), 20);
             bossBar.SetActive(false);
 
             fade = AddFullScreen(root, new Color(0f, 0f, 0f, 0f));
@@ -113,7 +138,7 @@ namespace LuckyNumber
             {
                 var position = new Vector2(startX + step * i, TrackY);
                 cells[i] = AddImage(root, position, new Vector2(CellSize, CellSize), CellNormal);
-                AddText(cells[i].transform, Vector2.zero, new Vector2(CellSize, CellSize), 16).text = (i + 1).ToString();
+                AddText(cells[i].transform, Vector2.zero, new Vector2(CellSize, CellSize), CellFontSize).text = (i + 1).ToString();
                 trackObjects.Add(cells[i].gameObject);
             }
 
@@ -178,7 +203,48 @@ namespace LuckyNumber
             OpenScreen(title, body);
             onChoice = _ => onConfirm();
             choiceCount = 1;
+            enterPicksFirst = true;
             AddChoiceButton(new Vector2(0f, -190f), new Vector2(280f, 64f), buttonLabel, 0);
+        }
+
+        /// <summary>A column of numbered buttons. Enter picks the first.</summary>
+        /// <param name="unavailable">A button shown greyed out and refused, or -1.</param>
+        public void ShowMenu(string title, string body, IReadOnlyList<string> labels, Action<int> onPick, int unavailable = -1)
+        {
+            OpenScreen(title, body);
+            screenTitle.rectTransform.anchoredPosition = new Vector2(0f, MenuTitleY);
+            screenBody.rectTransform.anchoredPosition = new Vector2(0f, MenuBodyY);
+            screenBody.rectTransform.sizeDelta = MenuBodySize;
+            screenBody.fontSize = MenuBodyFontSize;
+
+            onChoice = onPick;
+            choiceCount = labels.Count;
+            enterPicksFirst = true;
+            unavailableChoice = unavailable;
+
+            for (int i = 0; i < labels.Count; i++)
+            {
+                var position = new Vector2(0f, MenuFirstButtonY - MenuButtonStep * i);
+                Text text = AddChoiceButton(position, MenuButtonSize, $"{i + 1}. {labels[i]}", i);
+                if (i == unavailable) text.color = UnavailableText;
+            }
+        }
+
+        /// <summary>A page of reading with a way back.</summary>
+        public void ShowPage(string title, string body, Action onClose)
+        {
+            OpenScreen(title, body);
+            screenTitle.rectTransform.anchoredPosition = new Vector2(0f, PageTitleY);
+            screenBody.rectTransform.anchoredPosition = new Vector2(0f, PageBodyY);
+            screenBody.rectTransform.sizeDelta = PageBodySize;
+            screenBody.fontSize = PageFontSize;
+            screenBody.alignment = TextAnchor.UpperLeft;
+            screenBody.fontStyle = FontStyle.Normal;
+
+            onChoice = _ => onClose();
+            choiceCount = 1;
+            enterPicksFirst = true;
+            AddChoiceButton(new Vector2(0f, PageButtonY), MenuButtonSize, "BACK", 0);
         }
 
         /// <summary>Offers cards to pick with a click or the number keys.</summary>
@@ -202,6 +268,8 @@ namespace LuckyNumber
             if (screen != null) Destroy(screen);
             screen = null;
             onChoice = null;
+            unavailableChoice = -1;
+            enterPicksFirst = false;
         }
 
         void OpenScreen(string title, string body)
@@ -209,12 +277,15 @@ namespace LuckyNumber
             CloseScreen();
             screen = AddFullScreen(root, Shade).gameObject;
             screen.GetComponent<Image>().raycastTarget = true;
-            AddText(screen.transform, new Vector2(0f, 215f), new Vector2(1100f, 90f), 54).text = title;
-            AddText(screen.transform, new Vector2(0f, 40f), new Vector2(1000f, 240f), 26).text = body;
+            screenTitle = AddText(screen.transform, new Vector2(0f, 215f), new Vector2(1100f, 90f), 54);
+            screenTitle.text = title;
+            screenBody = AddText(screen.transform, new Vector2(0f, 40f), new Vector2(1000f, 240f), 26);
+            screenBody.horizontalOverflow = HorizontalWrapMode.Wrap;
+            screenBody.text = body;
             screen.transform.SetAsLastSibling();
         }
 
-        void AddChoiceButton(Vector2 position, Vector2 size, string label, int index)
+        Text AddChoiceButton(Vector2 position, Vector2 size, string label, int index)
         {
             var image = AddImage(screen.transform, position, size, CardColor);
             image.raycastTarget = true;
@@ -222,13 +293,20 @@ namespace LuckyNumber
             button.onClick.AddListener(() => Choose(index));
             image.gameObject.AddComponent<ArtAudioButtonFeedback>().audioPlayer = GameSound.Player;
 
-            var text = AddText(image.transform, Vector2.zero, size - new Vector2(24f, 24f), 24);
+            var text = AddText(image.transform, Vector2.zero, size - new Vector2(24f, 12f), ButtonFontSize);
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.text = label;
+            return text;
         }
 
         void Choose(int index)
         {
+            if (index == unavailableChoice)
+            {
+                GameSound.Play(GameSound.UiDeny);
+                return;
+            }
+
             var callback = onChoice;
             CloseScreen();
             callback?.Invoke(index);
@@ -255,10 +333,12 @@ namespace LuckyNumber
             var keyboard = Keyboard.current;
             if (keyboard == null || onChoice == null) return;
 
-            if (choiceCount == 1 && keyboard.enterKey.wasPressedThisFrame) PressKey(0);
+            if (enterPicksFirst && keyboard.enterKey.wasPressedThisFrame) PressKey(0);
             else if (choiceCount >= 1 && keyboard.digit1Key.wasPressedThisFrame) PressKey(0);
             else if (choiceCount >= 2 && keyboard.digit2Key.wasPressedThisFrame) PressKey(1);
             else if (choiceCount >= 3 && keyboard.digit3Key.wasPressedThisFrame) PressKey(2);
+            else if (choiceCount >= 4 && keyboard.digit4Key.wasPressedThisFrame) PressKey(3);
+            else if (choiceCount >= 5 && keyboard.digit5Key.wasPressedThisFrame) PressKey(4);
         }
 
         void PressKey(int index)
@@ -290,11 +370,17 @@ namespace LuckyNumber
             Place(text.rectTransform, parent, position, size);
             text.font = Greybox.Font;
             text.fontSize = fontSize;
+            text.fontStyle = FontStyle.Bold;
             text.color = Color.white;
             text.alignment = TextAnchor.MiddleCenter;
             text.horizontalOverflow = HorizontalWrapMode.Overflow;
             text.verticalOverflow = VerticalWrapMode.Overflow;
             text.raycastTarget = false;
+
+            // Keeps small text readable over bright parts of the painted backdrop.
+            var outline = text.gameObject.AddComponent<Outline>();
+            outline.effectColor = TextOutline;
+            outline.effectDistance = TextOutlineOffset;
             return text;
         }
 

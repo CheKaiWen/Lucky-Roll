@@ -4,16 +4,23 @@ namespace LuckyNumber
 {
     public enum EnemyKind { Chaser, Shooter, Boss }
 
-    /// <summary>The enemy behaviours. Each region reskins these rather than adding new ones.</summary>
+    /// <summary>
+    /// The enemy behaviours. Each region reskins these rather than adding new ones. Normal enemies
+    /// always telegraph: a chaser hurts only with its lunge, and a shooter charges before it fires.
+    /// </summary>
     public class EnemyController : MonoBehaviour
     {
-        const int ChaserHp = 10;
-        const int ShooterHp = 8;
-        const float ChaserSpeed = 2.2f;
+        const float ChaserSpeed = 2.7f;
         const float ShooterSpeed = 1.8f;
+        const float ChaserReach = 1.9f;
+        const float WindUpSeconds = 0.45f;
+        const float LungeSeconds = 0.2f;
+        const float LungeSpeed = 9f;
+        const float RecoverSeconds = 0.5f;
         const float ShooterPreferredDistance = 5f;
         const float ShooterDistanceTolerance = 1f;
-        const float ShootIntervalSeconds = 2.2f;
+        const float ShotChargeSeconds = 0.6f;
+        const float ShotIntervalSeconds = 1.8f;
         const float FirstShotDelaySeconds = 1.5f;
         const float KnockbackSpeed = 6f;
         const float KnockbackSeconds = 0.1f;
@@ -22,9 +29,13 @@ namespace LuckyNumber
         const float ColliderRadius = 0.45f;
         const float BossColliderRadius = 1.3f;
         const float BossMass = 1000f;
+        const float SteerLookAhead = 1.2f;
 
         static readonly Color FlashTint = new Color(3f, 3f, 3f);
         static readonly Color WindUpTint = new Color(1f, 0.55f, 0.55f);
+        static readonly RaycastHit2D[] SteerHits = new RaycastHit2D[6];
+
+        enum Stance { Moving, WindingUp, Lunging, Recovering }
 
         ArenaGame game;
         EnemyKind kind;
@@ -32,17 +43,20 @@ namespace LuckyNumber
         SpriteRenderer sprite;
         Sprite[] frames;
         BossBrain boss;
+        Stance stance;
+        float stanceUntil;
         float nextShotAt;
         float knockbackUntil;
         float flashUntil;
         Vector2 knockbackVelocity;
+        Vector2 lungeDirection;
 
         public Collider2D Collider { get; private set; }
         public int Hp { get; private set; }
         public int MaxHp { get; private set; }
         public bool IsBoss => kind == EnemyKind.Boss;
 
-        public static int BaseHp(EnemyKind kind) => kind == EnemyKind.Shooter ? ShooterHp : ChaserHp;
+        Vector2 ToPlayer => game.Player.Position - (Vector2)transform.position;
 
         public static EnemyController Spawn(ArenaGame game, EnemyKind kind, LevelRules region, Vector2 position, int hp)
         {
@@ -98,18 +112,61 @@ namespace LuckyNumber
         {
             sprite.sprite = frames[(int)(Time.time / AnimationFrameSeconds) % frames.Length];
 
+            bool telegraphing = stance == Stance.WindingUp || (boss != null && boss.IsWindingUp);
             if (Time.time < flashUntil) sprite.color = FlashTint;
-            else sprite.color = boss != null && boss.IsWindingUp ? WindUpTint : Color.white;
+            else sprite.color = telegraphing ? WindUpTint : Color.white;
 
             if (game.Ended) return;
 
             boss?.Tick();
+            if (kind == EnemyKind.Chaser) TickChaser();
+            if (kind == EnemyKind.Shooter) TickShooter();
+        }
 
-            if (kind == EnemyKind.Shooter && Time.time >= nextShotAt)
+        void Enter(Stance next, float seconds)
+        {
+            stance = next;
+            stanceUntil = Time.time + seconds;
+        }
+
+        void TickChaser()
+        {
+            if (Time.time < stanceUntil) return;
+
+            switch (stance)
             {
-                nextShotAt = Time.time + ShootIntervalSeconds;
-                Vector2 toPlayer = game.Player.Position - (Vector2)transform.position;
-                EnemyBullet.Spawn(transform.position, toPlayer.normalized);
+                case Stance.Moving:
+                    if (ToPlayer.magnitude <= ChaserReach)
+                    {
+                        lungeDirection = ToPlayer.normalized;
+                        Enter(Stance.WindingUp, WindUpSeconds);
+                    }
+                    break;
+                case Stance.WindingUp:
+                    Enter(Stance.Lunging, LungeSeconds);
+                    break;
+                case Stance.Lunging:
+                    Enter(Stance.Recovering, RecoverSeconds);
+                    break;
+                case Stance.Recovering:
+                    Enter(Stance.Moving, 0f);
+                    break;
+            }
+        }
+
+        void TickShooter()
+        {
+            if (Time.time < stanceUntil) return;
+
+            if (stance == Stance.WindingUp)
+            {
+                EnemyBullet.Spawn(transform.position, ToPlayer.normalized);
+                nextShotAt = Time.time + ShotIntervalSeconds - ShotChargeSeconds;
+                Enter(Stance.Moving, 0f);
+            }
+            else if (Time.time >= nextShotAt)
+            {
+                Enter(Stance.WindingUp, ShotChargeSeconds);
             }
         }
 
@@ -127,21 +184,40 @@ namespace LuckyNumber
 
         Vector2 DesiredVelocity()
         {
-            Vector2 toPlayer = game.Player.Position - (Vector2)transform.position;
-            Vector2 direction = toPlayer.normalized;
+            if (stance == Stance.Lunging) return lungeDirection * LungeSpeed;
+            if (stance != Stance.Moving) return Vector2.zero;
 
-            if (kind == EnemyKind.Chaser) return direction * ChaserSpeed;
+            Vector2 direction = ToPlayer.normalized;
+            if (kind == EnemyKind.Chaser) return SteerAroundBlocks(direction) * ChaserSpeed;
 
-            float distance = toPlayer.magnitude;
-            if (distance > ShooterPreferredDistance + ShooterDistanceTolerance) return direction * ShooterSpeed;
+            float distance = ToPlayer.magnitude;
+            if (distance > ShooterPreferredDistance + ShooterDistanceTolerance) return SteerAroundBlocks(direction) * ShooterSpeed;
             if (distance < ShooterPreferredDistance - ShooterDistanceTolerance) return -direction * ShooterSpeed;
             return Vector2.zero;
+        }
+
+        /// <summary>No pathfinding: if a block is straight ahead, walk along its face instead.</summary>
+        Vector2 SteerAroundBlocks(Vector2 direction)
+        {
+            int count = Collider.Cast(direction, SteerHits, SteerLookAhead);
+            for (int i = 0; i < count; i++)
+            {
+                if (SteerHits[i].collider.attachedRigidbody != null) continue;
+
+                Vector2 normal = SteerHits[i].normal;
+                var along = new Vector2(-normal.y, normal.x);
+                return Vector2.Dot(along, direction) >= 0f ? along : -along;
+            }
+            return direction;
         }
 
         void OnCollisionStay2D(Collision2D collision)
         {
             var player = collision.collider.GetComponent<PlayerController>();
-            if (player != null) player.TakeHit(transform.position);
+            if (player == null) return;
+
+            if (IsBoss) player.TakeHit(transform.position, "BOSS");
+            else if (stance == Stance.Lunging) player.TakeHit(transform.position, "LUNGE");
         }
     }
 }

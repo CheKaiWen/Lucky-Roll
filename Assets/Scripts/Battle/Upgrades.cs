@@ -10,8 +10,8 @@ namespace LuckyNumber
         public float dashCooldown = 1.2f;
         public float throwInterval = 0.35f;
         public float dieRange = 9f;
-        public float blastRadius = 1.5f;
-        public float curseSeconds = 3f;
+        public float blastRadius = 1.25f;
+        public float curseSeconds = 2f;
         public int dieDamageBonus;
         public int blastDamageBonus;
         public int healOnLuckyBlast;
@@ -45,6 +45,10 @@ namespace LuckyNumber
             new Upgrade("Big Bang", "Blasts deal +4 damage.", p => p.Stats.blastDamageBonus += 4),
             new Upgrade("Second Wind", "Lucky blasts heal 1.", p => p.Stats.healOnLuckyBlast += 1),
         };
+
+        /// <summary>Saves refer to an upgrade by its place in the list.</summary>
+        public static int IndexOf(Upgrade upgrade) => Array.IndexOf(All, upgrade);
+        public static Upgrade At(int index) => All[index];
 
         /// <summary>Draws random upgrades the run has not taken yet.</summary>
         public static List<Upgrade> Draw(List<Upgrade> taken, Random rng, int count)

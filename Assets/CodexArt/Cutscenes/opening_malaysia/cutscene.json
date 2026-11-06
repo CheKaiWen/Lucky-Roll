@@ -1,0 +1,553 @@
+{
+  "id": "opening_malaysia",
+  "duration": 88,
+  "music": "",
+  "ambience": [],
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0,
+      "end": 7,
+      "fadeIn": 0.6,
+      "fadeOut": 0.3,
+      "layers": [
+        {
+          "file": "images/1080p/s01_bg_v02.png",
+          "order": 0,
+          "fromPosition": [
+            0.015,
+            0
+          ],
+          "toPosition": [
+            -0.015,
+            0
+          ],
+          "fromScale": 1.08,
+          "toScale": 1.08
+        }
+      ],
+      "fx": [
+        "rain"
+      ]
+    },
+    {
+      "id": "s02",
+      "start": 7,
+      "end": 13,
+      "fadeIn": 0.3,
+      "fadeOut": 0.25,
+      "layers": [
+        {
+          "file": "images/1080p/s02_bg.png",
+          "order": 0,
+          "fromPosition": [
+            0,
+            0
+          ],
+          "toPosition": [
+            0,
+            0
+          ],
+          "fromScale": 1.05,
+          "toScale": 1.08
+        },
+        {
+          "file": "images/1080p/s02_char.png",
+          "order": 10,
+          "fromPosition": [
+            -0.12,
+            -0.04
+          ],
+          "toPosition": [
+            -0.12,
+            -0.04
+          ],
+          "fromScale": 0.95,
+          "toScale": 0.97
+        }
+      ],
+      "fx": [
+        "rain"
+      ]
+    },
+    {
+      "id": "s03",
+      "start": 13,
+      "end": 20,
+      "fadeIn": 0.3,
+      "fadeOut": 0.25,
+      "layers": [
+        {
+          "file": "images/1080p/s03_bg.png",
+          "order": 0,
+          "fromPosition": [
+            0,
+            0
+          ],
+          "toPosition": [
+            -0.015,
+            0.01
+          ],
+          "fromScale": 1.03,
+          "toScale": 1.1
+        },
+        {
+          "file": "images/1080p/s03_hand.png",
+          "order": 10,
+          "fromPosition": [
+            0.04,
+            0.04
+          ],
+          "toPosition": [
+            0,
+            -0.01
+          ],
+          "fromScale": 1,
+          "toScale": 1.02
+        }
+      ],
+      "fx": [
+        "rain",
+        "gold_glow"
+      ]
+    },
+    {
+      "id": "s04",
+      "start": 20,
+      "end": 26,
+      "fadeIn": 0.15,
+      "fadeOut": 0.35,
+      "layers": [
+        {
+          "file": "images/1080p/s04_bg.png",
+          "order": 0,
+          "fromPosition": [
+            0,
+            0
+          ],
+          "toPosition": [
+            0,
+            0
+          ],
+          "fromScale": 1.06,
+          "toScale": 1.1
+        },
+        {
+          "file": "images/1080p/s04_char.png",
+          "order": 10,
+          "fromPosition": [
+            -0.06,
+            -0.035
+          ],
+          "toPosition": [
+            -0.065,
+            -0.035
+          ],
+          "fromScale": 0.94,
+          "toScale": 0.98
+        }
+      ],
+      "fx": [
+        "gold_glow"
+      ]
+    },
+    {
+      "id": "s05",
+      "start": 26,
+      "end": 38,
+      "fadeIn": 0.65,
+      "fadeOut": 0.5,
+      "layers": [
+        {
+          "file": "images/1080p/s05_bg.png",
+          "order": 0,
+          "fromPosition": [
+            0.012,
+            0
+          ],
+          "toPosition": [
+            -0.012,
+            0
+          ],
+          "fromScale": 1.05,
+          "toScale": 1.05
+        }
+      ],
+      "fx": [
+        "dust"
+      ]
+    },
+    {
+      "id": "s06",
+      "start": 38,
+      "end": 46,
+      "fadeIn": 0.4,
+      "fadeOut": 0.3,
+      "layers": [
+        {
+          "file": "images/1080p/s06_bg.png",
+          "order": 0,
+          "fromPosition": [
+            0,
+            0
+          ],
+          "toPosition": [
+            0,
+            0
+          ],
+          "fromScale": 1.01,
+          "toScale": 1.025
+        }
+      ],
+      "fx": []
+    },
+    {
+      "id": "s07",
+      "start": 46,
+      "end": 57,
+      "fadeIn": 0.4,
+      "fadeOut": 0.25,
+      "layers": [
+        {
+          "file": "images/1080p/s07_bg.png",
+          "order": 0,
+          "fromPosition": [
+            0,
+            0
+          ],
+          "toPosition": [
+            -0.015,
+            0
+          ],
+          "fromScale": 1.04,
+          "toScale": 1.05
+        },
+        {
+          "file": "images/1080p/s07_char.png",
+          "order": 10,
+          "fromPosition": [
+            0,
+            -0.015
+          ],
+          "toPosition": [
+            -0.01,
+            -0.015
+          ],
+          "fromScale": 1.015,
+          "toScale": 1.03
+        },
+        {
+          "file": "images/1080p/s07_hero.png",
+          "order": 20,
+          "fromPosition": [
+            0.25,
+            -0.1
+          ],
+          "toPosition": [
+            0.23,
+            -0.1
+          ],
+          "fromScale": 0.86,
+          "toScale": 0.88
+        }
+      ],
+      "fx": [
+        "gold_glow"
+      ]
+    },
+    {
+      "id": "s08a",
+      "start": 57,
+      "end": 60,
+      "fadeIn": 0.1,
+      "fadeOut": 0.05,
+      "layers": [
+        {
+          "file": "images/1080p/s02_bg.png",
+          "order": 0,
+          "fromPosition": [
+            0,
+            0
+          ],
+          "toPosition": [
+            0,
+            0
+          ],
+          "fromScale": 1.05,
+          "toScale": 1.05
+        },
+        {
+          "file": "images/1080p/s08a_char.png",
+          "order": 10,
+          "fromPosition": [
+            -0.02,
+            -0.055
+          ],
+          "toPosition": [
+            0.015,
+            -0.055
+          ],
+          "fromScale": 0.92,
+          "toScale": 0.92
+        }
+      ],
+      "fx": [
+        "rain"
+      ]
+    },
+    {
+      "id": "s08b",
+      "start": 60,
+      "end": 63,
+      "fadeIn": 0.05,
+      "fadeOut": 0.25,
+      "layers": [
+        {
+          "file": "images/1080p/s07_bg.png",
+          "order": 0,
+          "fromPosition": [
+            0,
+            0
+          ],
+          "toPosition": [
+            0,
+            0
+          ],
+          "fromScale": 1.05,
+          "toScale": 1.05
+        },
+        {
+          "file": "images/1080p/s08b_char.png",
+          "order": 10,
+          "fromPosition": [
+            0,
+            -0.055
+          ],
+          "toPosition": [
+            0,
+            -0.055
+          ],
+          "fromScale": 0.92,
+          "toScale": 0.94
+        }
+      ],
+      "fx": [
+        "gold_glow"
+      ]
+    },
+    {
+      "id": "s09",
+      "start": 63,
+      "end": 72,
+      "fadeIn": 0.45,
+      "fadeOut": 0.3,
+      "layers": [
+        {
+          "file": "images/1080p/s09_bg_v02.png",
+          "order": 0,
+          "fromPosition": [
+            0.015,
+            0
+          ],
+          "toPosition": [
+            -0.015,
+            0
+          ],
+          "fromScale": 1.04,
+          "toScale": 1.07
+        }
+      ],
+      "fx": [
+        "gold_glow"
+      ]
+    },
+    {
+      "id": "s10",
+      "start": 72,
+      "end": 80,
+      "fadeIn": 0.5,
+      "fadeOut": 0.4,
+      "layers": [
+        {
+          "file": "images/1080p/s10_bg_v02.png",
+          "order": 0,
+          "fromPosition": [
+            0,
+            0
+          ],
+          "toPosition": [
+            0,
+            0
+          ],
+          "fromScale": 1.04,
+          "toScale": 1.06
+        },
+        {
+          "file": "images/1080p/s10_char.png",
+          "order": 10,
+          "fromPosition": [
+            0,
+            -0.055
+          ],
+          "toPosition": [
+            0,
+            -0.055
+          ],
+          "fromScale": 0.94,
+          "toScale": 0.96
+        }
+      ],
+      "fx": []
+    },
+    {
+      "id": "s11",
+      "start": 80,
+      "end": 88,
+      "fadeIn": 0.45,
+      "fadeOut": 0.9,
+      "layers": [
+        {
+          "file": "images/1080p/s11_bg.png",
+          "order": 0,
+          "fromPosition": [
+            0,
+            0
+          ],
+          "toPosition": [
+            0,
+            0
+          ],
+          "fromScale": 1.06,
+          "toScale": 1.015
+        },
+        {
+          "file": "images/1080p/s11_char.png",
+          "order": 10,
+          "fromPosition": [
+            0.03,
+            -0.14
+          ],
+          "toPosition": [
+            0.03,
+            -0.1
+          ],
+          "fromScale": 0.5,
+          "toScale": 0.45
+        }
+      ],
+      "fx": []
+    }
+  ],
+  "lines": [
+    {
+      "id": "L01",
+      "start": 7.3,
+      "end": 12.5,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "images/1080p/s02_char_mouth_open.png",
+      "zh": "哎呀,又下大雨了。这种天气还在外面走?",
+      "en": "Aiyo, pouring again. Who walks around in this weather?"
+    },
+    {
+      "id": "L02",
+      "start": 13.25,
+      "end": 19.55,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "",
+      "zh": "喂,年轻人!别碰!那种东西不要乱捡啦!",
+      "en": "Hey, kid! Don't touch it! You can't just pick that up!"
+    },
+    {
+      "id": "L03",
+      "start": 20.55,
+      "end": 24.7,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "",
+      "zh": "糟了……来不及了。",
+      "en": "Alamak... too late."
+    },
+    {
+      "id": "L04",
+      "start": 26.5,
+      "end": 37.7,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "",
+      "zh": "我们马来西亚啊,什么人都有。马来人、华人、印度人,都是朋友,相信的东西也都不一样。",
+      "en": "Here in Malaysia, we have everyone. Malay, Chinese, Indian, all friends. And everyone believes something different."
+    },
+    {
+      "id": "L05",
+      "start": 38.2,
+      "end": 45.65,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "",
+      "zh": "有人看日子,有人看门牌。有些车牌啊,比车子还贵!",
+      "en": "Some go by dates, some by house numbers. Some number plates cost more than the car!"
+    },
+    {
+      "id": "L06",
+      "start": 46.2,
+      "end": 50.35,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "images/1080p/s07_char_mouth_open.png",
+      "zh": "说真的,我也不是什么都信。但这颗骰子不一样。",
+      "en": "Honestly, I don't believe everything. But this die is different."
+    },
+    {
+      "id": "L07",
+      "start": 50.4,
+      "end": 56.75,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "images/1080p/s07_char_mouth_open.png",
+      "zh": "它会吸运气。可是你走到哪里,那里的人怕什么,它就放大什么。",
+      "en": "It drinks up luck. But wherever you go, whatever people fear there, it makes that bigger."
+    },
+    {
+      "id": "L08",
+      "start": 57.25,
+      "end": 62.65,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "",
+      "zh": "丢掉也没用。它自己会回来。",
+      "en": "Throwing it away won't help. It comes back."
+    },
+    {
+      "id": "L09",
+      "start": 63.25,
+      "end": 71.65,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "",
+      "zh": "灯笼夜市、霓虹赌场、山中古寺。一直走,走到最后那口钟。",
+      "en": "The lantern market. The neon casino. The mountain temple. Keep walking, all the way to the last bell."
+    },
+    {
+      "id": "L10",
+      "start": 72.3,
+      "end": 75.7,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "images/1080p/s10_char_mouth_open.png",
+      "zh": "拿着。吃饱了才走!",
+      "en": "Here, take this. Eat first, then go!"
+    },
+    {
+      "id": "L11",
+      "start": 76.05,
+      "end": 79.6,
+      "speaker": "auntie",
+      "voice": "",
+      "mouthLayer": "images/1080p/s10_char_mouth_open.png",
+      "zh": "路上小心啊。祝你好运!",
+      "en": "Take care, ah. Good luck!"
+    }
+  ]
+}

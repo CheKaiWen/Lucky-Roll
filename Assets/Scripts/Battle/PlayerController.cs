@@ -13,14 +13,18 @@ namespace LuckyNumber
         const float HurtInvulnerableSeconds = 0.7f;
         const float HurtKnockbackSpeed = 7f;
         const float HurtKnockbackSeconds = 0.1f;
-        const float CursedSpeedScale = 0.6f;
+        const float CursedSpeedScale = 0.8f;
         const float BustStunSeconds = 1f;
         const float ThrowPoseSeconds = 0.3f;
         const float HurtPoseSeconds = 0.35f;
         const int LowHp = 1;
+        const float RegenDelaySeconds = 5f;
+        const float RegenIntervalSeconds = 5f;
         const float AimMarkerDistance = 1.1f;
         const float BlinkSpeed = 20f;
         const float LuckyPulseSpeed = 12f;
+        const float TotalTextScale = 1.5f;
+        const float TotalTextHeight = 1.35f;
 
         static readonly Color CursedTint = new Color(0.75f, 0.5f, 1f);
         static readonly Vector2 ColliderSize = new Vector2(0.6f, 0.6f);
@@ -65,12 +69,15 @@ namespace LuckyNumber
         float stunUntil;
         float cursedUntil;
         float invulnerableUntil;
+        float nextRegenAt;
         bool passingThroughEnemies;
 
         public PlayerStats Stats { get; } = new PlayerStats();
         public LuckMeter Meter { get; private set; }
         public int MaxHp { get; private set; } = StartingHp;
         public int Hp { get; private set; } = StartingHp;
+        public int LuckyBlasts { get; private set; }
+        public int Busts { get; private set; }
         public Vector2 Position => transform.position;
         public bool IsDashing => Time.time < dashUntil;
         public bool IsStunned => Time.time < stunUntil;
@@ -103,7 +110,7 @@ namespace LuckyNumber
             Greybox.AddSprite(marker, Greybox.Circle, Color.white, 13);
             player.aimMarker = marker.transform;
 
-            player.totalText = Greybox.AddWorldText(playerObject.transform, Vector3.up * 1.15f, 0.7f, 50);
+            player.totalText = Greybox.AddWorldText(playerObject.transform, Vector3.up * TotalTextHeight, TotalTextScale, 50);
             return player;
         }
 
@@ -153,6 +160,14 @@ namespace LuckyNumber
             Hp = Mathf.Min(MaxHp, Hp + amount);
         }
 
+        /// <summary>Sets health from a saved game.</summary>
+        public void Restore(int hp, int maxHp)
+        {
+            MaxHp = maxHp;
+            Hp = hp;
+            nextRegenAt = Time.time + RegenDelaySeconds;
+        }
+
         public void RaiseMaxHp(int amount, int heal)
         {
             MaxHp += amount;
@@ -162,6 +177,8 @@ namespace LuckyNumber
         void Update()
         {
             ShowState();
+
+            if (game.PlayerHasControl) Regenerate();
 
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
@@ -196,6 +213,16 @@ namespace LuckyNumber
             if (Time.time < knockbackUntil) body.linearVelocity = knockback;
             else if (IsDashing) body.linearVelocity = dashDirection * (Stats.moveSpeed * DashSpeedScale);
             else body.linearVelocity = moveInput * (IsCursed ? Stats.moveSpeed * CursedSpeedScale : Stats.moveSpeed);
+        }
+
+        /// <summary>Health slowly returns while the player is not being hit.</summary>
+        void Regenerate()
+        {
+            if (Hp >= MaxHp || Time.time < nextRegenAt) return;
+
+            nextRegenAt = Time.time + RegenIntervalSeconds;
+            Hp++;
+            game.Feel.Popup(Position + Vector2.up * 1.7f, "+1", ArenaGame.Mend);
         }
 
         static Vector2 ReadMove(Keyboard keyboard)
@@ -277,9 +304,10 @@ namespace LuckyNumber
                     break;
                 case RollOutcome.Bust:
                     GameSound.Play(GameSound.Bust);
+                    Busts++;
                     stunUntil = Time.time + BustStunSeconds;
-                    game.Feel.Shake(0.5f);
-                    game.Feel.Popup(headline, "BUST!", ArenaGame.Curse);
+                    game.Feel.Shake(0.3f);
+                    game.Feel.Popup(headline, "BUST! Total lost", ArenaGame.Calm);
                     break;
             }
         }
@@ -299,22 +327,25 @@ namespace LuckyNumber
 
         public void OnLuckyBlast()
         {
+            LuckyBlasts++;
             if (Stats.healOnLuckyBlast > 0) GameSound.Play(GameSound.LootCoin);
             Heal(Stats.healOnLuckyBlast);
         }
 
-        public void TakeHit(Vector2 source)
+        /// <param name="cause">Shown with the damage, so it is always clear what did it.</param>
+        public void TakeHit(Vector2 source, string cause)
         {
             if (IsInvulnerable || game.Ended) return;
 
             Hp--;
             invulnerableUntil = Time.time + HurtInvulnerableSeconds;
             hurtPoseUntil = Time.time + HurtPoseSeconds;
+            nextRegenAt = Time.time + RegenDelaySeconds;
             knockback = (Position - source).normalized * HurtKnockbackSpeed;
             knockbackUntil = Time.time + HurtKnockbackSeconds;
             game.Feel.HitStop(0.07f);
             game.Feel.Shake(0.5f);
-            game.Feel.Popup(Position + Vector2.up * 1.7f, "-1", ArenaGame.Curse);
+            game.Feel.Popup(Position + Vector2.up * 1.7f, "-1 " + cause, ArenaGame.Hurt);
 
             if (Hp <= 0)
             {
@@ -353,7 +384,7 @@ namespace LuckyNumber
             if (Hp <= 0) return DeathMotion;
             if (IsDashing) return DashMotion;
             if (Time.time < throwPoseUntil) return ThrowMotion;
-            if (Time.time < hurtPoseUntil || IsStunned) return HurtMotion;
+            if (Time.time < hurtPoseUntil) return HurtMotion;
             return moveInput != Vector2.zero ? WalkMotion : IdleMotion;
         }
 
@@ -365,7 +396,7 @@ namespace LuckyNumber
             totalText.color = ArenaGame.FortuneColor(fortune, Color.white);
 
             float pulse = fortune == Fortune.Lucky ? 1f + 0.25f * Mathf.Sin(Time.unscaledTime * LuckyPulseSpeed) : 1f;
-            totalText.transform.localScale = Vector3.one * (0.7f * pulse);
+            totalText.transform.localScale = Vector3.one * (TotalTextScale * pulse);
         }
     }
 }

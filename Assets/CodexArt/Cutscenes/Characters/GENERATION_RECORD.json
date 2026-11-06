@@ -1,0 +1,262 @@
+{
+  "phase": "character_design_checkpoint_1",
+  "status": "checkpoint_1_approved_identity_locked",
+  "scope": "Only the five Section 3 character design sheets. No shots, dialogue, music, ambience, lip-sync variants or timelines in this phase.",
+  "imageTool": "OpenAI built-in image_gen.imagegen",
+  "modelVersion": "not exposed by this session tool",
+  "voiceToolAvailable": false,
+  "musicGenerationToolAvailable": false,
+  "referenceImage": "Assets/CodexArt/Textures/Hero_China_Idle_v01.png",
+  "prompts": [
+    {
+      "id": "CHAR_Hero",
+      "prompt": "Character design sheet of an original young adult traveller, age about 20, deliberately androgynous, slender build with normal adult proportions. Tousled voluminous dark plum hair with a single upward ahoge strand, warm amber eyes. Coral-red short jacket in a modern Chinese-inspired cut with gold frog-button closures, long cream scarf that trails in the wind, dark plum loose trousers, dark travel boots, small canvas satchel. A small golden square dice charm hangs at the waist. Carries a white six-sided die with soft gold inner glow in the right hand. Quiet, curious, determined expression. Front view, side view, three facial expressions (calm, startled, determined), plain light grey background.\n\nUse case: stylized-concept. Asset type: original character identity reference sheet, not a story shot. Deliver one wide 16:9 design sheet, ideally 1920x1080, fully opaque uniform light grey background. EXACT layout: two separate complete full-body depictions of the same single identity across the left two thirds, one straight-on front view and one true 90-degree side profile facing right; in the right third exactly three separate expressive head-and-shoulder portraits stacked vertically, matching the same identity and the three requested expressions in order. All body views include complete hair, hands, feet and accessories with generous margins. Normal adult anatomy and proportions, no super-deformed bodies. The repeated reference views are intentional views of ONE identity, not multiple people. Keep hairstyle, garment structure, age, colors and accessories consistent across all five depictions. Detailed but restrained rendering, soft neutral studio light with subtle rim light, no environment, no storytelling scene, no graphic panels or ornamental borders. No labels, titles, captions, arrows, measurements, swatches, signatures, numbers, letters or readable text anywhere. No added objects beyond the specified character props. Hair and fingers must be anatomically coherent. Palette anchors when applicable: ink darks #171526, hero coral #E96854, ivory scarf #FFF1CD, amber warmth #F6BA61. Lucky gold #FFD65C is reserved for the hero's softly glowing die and its magical emphasis, not an overall gold wash.\n\nInput image is an IDENTITY reference only: retain the distinctive dark-plum tousled hair, ahoge, amber eyes, red frog-button jacket, cream scarf, plum trousers and dice charm so the adult traveller is recognizably the same person. Replace pixel/chibi rendering with the requested adult anime illustration. Deliberately androgynous adult around twenty, not a child, no gendered exaggeration. White die is in the character's anatomical RIGHT hand. Render restrained valid six-sided die pips without numerals, with any visible faces chosen coherently from 1, 2 and 3. Three portrait expressions: calm, startled, determined.\n\nSTYLE BLOCK:\nPremium Japanese-style anime key visual, as used in the promotional cinematics of high-end mobile RPGs. Polished digital painting with clean confident line art, soft cel shading layered with painterly rendering, luminous rim light, atmospheric depth, rich cinematic color grading, delicate detail in hair, fabric and jewelry, expressive eyes. Composition reads like a film frame, 16:9. Mood: warm, slightly eerie, wonder rather than horror. High resolution, sharp focus on the subject.\n\nNEGATIVE: no pixel art, no chibi proportions, no 3D render look, no photorealism, no readable text, no letters, no logos, no watermark, no signature, no real brands, no real people, no gore, no sexualized depiction, no extra fingers, no distorted hands, no duplicate characters."
+    },
+    {
+      "id": "CHAR_AuntieMei",
+      "prompt": "Character design sheet of an original Malaysian Chinese woman, age about 50, owner of an old neighbourhood sundry shop. Warm, sharp-eyed and funny, the kind of auntie who scolds you and then feeds you. Short permed black hair with a few grey strands, reading glasses on a beaded chain, modest short-sleeved batik blouse in teal and ochre floral pattern, simple knee-length dark skirt, apron with a small coin pouch, jade bangle, comfortable sandals. Natural, dignified, not a caricature. Front view, side view, three facial expressions (scolding, serious, warm smile), plain light grey background.\n\nUse case: stylized-concept. Asset type: original character identity reference sheet, not a story shot. Deliver one wide 16:9 design sheet, ideally 1920x1080, fully opaque uniform light grey background. EXACT layout: two separate complete full-body depictions of the same single identity across the left two thirds, one straight-on front view and one true 90-degree side profile facing right; in the right third exactly three separate expressive head-and-shoulder portraits stacked vertically, matching the same identity and the three requested expressions in order. All body views include complete hair, hands, feet and accessories with generous margins. Normal adult anatomy and proportions, no super-deformed bodies. The repeated reference views are intentional views of ONE identity, not multiple people. Keep hairstyle, garment structure, age, colors and accessories consistent across all five depictions. Detailed but restrained rendering, soft neutral studio light with subtle rim light, no environment, no storytelling scene, no graphic panels or ornamental borders. No labels, titles, captions, arrows, measurements, swatches, signatures, numbers, letters or readable text anywhere. No added objects beyond the specified character props. Hair and fingers must be anatomically coherent. Palette anchors when applicable: ink darks #171526, hero coral #E96854, ivory scarf #FFF1CD, amber warmth #F6BA61. Lucky gold #FFD65C is reserved for the hero's softly glowing die and its magical emphasis, not an overall gold wash.\n\nClearly middle-aged around fifty with natural smile lines and a few grey hairs, not a young fashion model or comic caricature. Make the teal-and-ochre batik floral pattern coherent in both clothing views. Preserve reading glasses on a beaded chain, apron coin pouch and jade bangle. Three portrait expressions: affectionately scolding, serious, warm smile.\n\nSTYLE BLOCK:\nPremium Japanese-style anime key visual, as used in the promotional cinematics of high-end mobile RPGs. Polished digital painting with clean confident line art, soft cel shading layered with painterly rendering, luminous rim light, atmospheric depth, rich cinematic color grading, delicate detail in hair, fabric and jewelry, expressive eyes. Composition reads like a film frame, 16:9. Mood: warm, slightly eerie, wonder rather than horror. High resolution, sharp focus on the subject.\n\nNEGATIVE: no pixel art, no chibi proportions, no 3D render look, no photorealism, no readable text, no letters, no logos, no watermark, no signature, no real brands, no real people, no gore, no sexualized depiction, no extra fingers, no distorted hands, no duplicate characters."
+    },
+    {
+      "id": "CHAR_ChenBo",
+      "prompt": "Character design sheet of an original elderly Chinese man, age about 75, a street storyteller at a lantern night market. Thin, upright, kindly and mischievous eyes, neat white hair and short white beard, deep wrinkles rendered with care and dignity. Wears a plain dark indigo traditional cotton jacket with cloth buttons, grey cloth shoes, holds a worn folding fan and a small clay teacup. Front view, side view, three facial expressions (storytelling smile, grave, knowing wink), plain light grey background.\n\nUse case: stylized-concept. Asset type: original character identity reference sheet, not a story shot. Deliver one wide 16:9 design sheet, ideally 1920x1080, fully opaque uniform light grey background. EXACT layout: two separate complete full-body depictions of the same single identity across the left two thirds, one straight-on front view and one true 90-degree side profile facing right; in the right third exactly three separate expressive head-and-shoulder portraits stacked vertically, matching the same identity and the three requested expressions in order. All body views include complete hair, hands, feet and accessories with generous margins. Normal adult anatomy and proportions, no super-deformed bodies. The repeated reference views are intentional views of ONE identity, not multiple people. Keep hairstyle, garment structure, age, colors and accessories consistent across all five depictions. Detailed but restrained rendering, soft neutral studio light with subtle rim light, no environment, no storytelling scene, no graphic panels or ornamental borders. No labels, titles, captions, arrows, measurements, swatches, signatures, numbers, letters or readable text anywhere. No added objects beyond the specified character props. Hair and fingers must be anatomically coherent. Palette anchors when applicable: ink darks #171526, hero coral #E96854, ivory scarf #FFF1CD, amber warmth #F6BA61. Lucky gold #FFD65C is reserved for the hero's softly glowing die and its magical emphasis, not an overall gold wash.\n\nClearly seventy-five, dignified elderly adult, fine age lines, neat white hair and SHORT white beard. Full outfit includes plain dark indigo cotton jacket, modest loose trousers and grey cloth shoes. Worn folding fan and small clay teacup must remain plain with no calligraphy. Three portrait expressions: storytelling smile, grave, knowing wink.\n\nSTYLE BLOCK:\nPremium Japanese-style anime key visual, as used in the promotional cinematics of high-end mobile RPGs. Polished digital painting with clean confident line art, soft cel shading layered with painterly rendering, luminous rim light, atmospheric depth, rich cinematic color grading, delicate detail in hair, fabric and jewelry, expressive eyes. Composition reads like a film frame, 16:9. Mood: warm, slightly eerie, wonder rather than horror. High resolution, sharp focus on the subject.\n\nNEGATIVE: no pixel art, no chibi proportions, no 3D render look, no photorealism, no readable text, no letters, no logos, no watermark, no signature, no real brands, no real people, no gore, no sexualized depiction, no extra fingers, no distorted hands, no duplicate characters."
+    },
+    {
+      "id": "CHAR_Danny",
+      "prompt": "Character design sheet of an original young American man, age about 25, a casino card dealer on his break. Lean, relaxed, charming, quick smirk. Short dark wavy hair, light stubble. Black dealer vest over a white shirt with sleeves rolled up, undone bow tie hanging loose, dark trousers, polished shoes. Rolls a single poker chip across his knuckles. Front view, side view, three facial expressions (easy grin, raised eyebrow, sincere), plain light grey background. The chip has no logo or text.\n\nUse case: stylized-concept. Asset type: original character identity reference sheet, not a story shot. Deliver one wide 16:9 design sheet, ideally 1920x1080, fully opaque uniform light grey background. EXACT layout: two separate complete full-body depictions of the same single identity across the left two thirds, one straight-on front view and one true 90-degree side profile facing right; in the right third exactly three separate expressive head-and-shoulder portraits stacked vertically, matching the same identity and the three requested expressions in order. All body views include complete hair, hands, feet and accessories with generous margins. Normal adult anatomy and proportions, no super-deformed bodies. The repeated reference views are intentional views of ONE identity, not multiple people. Keep hairstyle, garment structure, age, colors and accessories consistent across all five depictions. Detailed but restrained rendering, soft neutral studio light with subtle rim light, no environment, no storytelling scene, no graphic panels or ornamental borders. No labels, titles, captions, arrows, measurements, swatches, signatures, numbers, letters or readable text anywhere. No added objects beyond the specified character props. Hair and fingers must be anatomically coherent. Palette anchors when applicable: ink darks #171526, hero coral #E96854, ivory scarf #FFF1CD, amber warmth #F6BA61. Lucky gold #FFD65C is reserved for the hero's softly glowing die and its magical emphasis, not an overall gold wash.\n\nClearly around twenty-five with light stubble, relaxed adult proportions. White shirt rolled sleeves, black dealer vest, untied bow tie with loose ends and polished shoes. Exactly one completely blank poker chip, no text, rank, logo or money. Three portrait expressions: easy grin, one raised eyebrow, sincere.\n\nSTYLE BLOCK:\nPremium Japanese-style anime key visual, as used in the promotional cinematics of high-end mobile RPGs. Polished digital painting with clean confident line art, soft cel shading layered with painterly rendering, luminous rim light, atmospheric depth, rich cinematic color grading, delicate detail in hair, fabric and jewelry, expressive eyes. Composition reads like a film frame, 16:9. Mood: warm, slightly eerie, wonder rather than horror. High resolution, sharp focus on the subject.\n\nNEGATIVE: no pixel art, no chibi proportions, no 3D render look, no photorealism, no readable text, no letters, no logos, no watermark, no signature, no real brands, no real people, no gore, no sexualized depiction, no extra fingers, no distorted hands, no duplicate characters."
+    },
+    {
+      "id": "CHAR_Hana",
+      "prompt": "Character design sheet of an original Japanese young woman, age 18, who helps look after an old Buddhist mountain temple. Calm, gentle, a little melancholy, modest and fully covered. Long straight black hair tied low with a plain white cord. Wears a simple indigo samue work outfit under a plain dark grey haori, white tabi and straw sandals, simple wooden prayer beads around the wrist. Holds a small paper lantern. Not a shrine maiden, no red and white miko outfit. Front view, side view, three facial expressions (gentle, sorrowful, resolute), plain light grey background.\n\nUse case: stylized-concept. Asset type: original character identity reference sheet, not a story shot. Deliver one wide 16:9 design sheet, ideally 1920x1080, fully opaque uniform light grey background. EXACT layout: two separate complete full-body depictions of the same single identity across the left two thirds, one straight-on front view and one true 90-degree side profile facing right; in the right third exactly three separate expressive head-and-shoulder portraits stacked vertically, matching the same identity and the three requested expressions in order. All body views include complete hair, hands, feet and accessories with generous margins. Normal adult anatomy and proportions, no super-deformed bodies. The repeated reference views are intentional views of ONE identity, not multiple people. Keep hairstyle, garment structure, age, colors and accessories consistent across all five depictions. Detailed but restrained rendering, soft neutral studio light with subtle rim light, no environment, no storytelling scene, no graphic panels or ornamental borders. No labels, titles, captions, arrows, measurements, swatches, signatures, numbers, letters or readable text anywhere. No added objects beyond the specified character props. Hair and fingers must be anatomically coherent. Palette anchors when applicable: ink darks #171526, hero coral #E96854, ivory scarf #FFF1CD, amber warmth #F6BA61. Lucky gold #FFD65C is reserved for the hero's softly glowing die and its magical emphasis, not an overall gold wash.\n\nClearly eighteen, an adult young woman, modest full coverage: indigo samue work jacket AND full-length work trousers, dark grey haori, white tabi and straw sandals. Long straight black hair tied low with a plain white cord; wooden wrist beads; small plain paper lantern with warm amber light, never written symbols. A Buddhist temple helper, not a shrine maiden: no red-and-white uniform, no torii, no headdress. Three portrait expressions: gentle, sorrowful, resolute.\n\nSTYLE BLOCK:\nPremium Japanese-style anime key visual, as used in the promotional cinematics of high-end mobile RPGs. Polished digital painting with clean confident line art, soft cel shading layered with painterly rendering, luminous rim light, atmospheric depth, rich cinematic color grading, delicate detail in hair, fabric and jewelry, expressive eyes. Composition reads like a film frame, 16:9. Mood: warm, slightly eerie, wonder rather than horror. High resolution, sharp focus on the subject.\n\nNEGATIVE: no pixel art, no chibi proportions, no 3D render look, no photorealism, no readable text, no letters, no logos, no watermark, no signature, no real brands, no real people, no gore, no sexualized depiction, no extra fingers, no distorted hands, no duplicate characters."
+    }
+  ],
+  "corrections": [
+    {
+      "id": "CHAR_Hero",
+      "prompt": "Edit the provided character reference sheet. Keep this exact androgynous adult identity, face, hair, clothing, scarf, satchel, palette, grey background, layout and three expression portraits. Make one localized anatomy correction to the full-body FRONT view: the white glowing die must be held in the character's anatomical RIGHT hand, which is ON THE LEFT SIDE OF THE IMAGE for a front-facing person. Raise that viewer-left hand holding the die at chest height. The viewer-right hand must instead hang relaxed and empty. Do not mirror the entire figure or sheet. Preserve garment fasteners, satchel strap, boots, silhouette and facial identity. Keep the side view an anatomically consistent reference of the same right-handed character, with the die held by the right hand. Use a clearly cubical white six-sided die with simple correct pips, preferably only a single front-facing die face bearing three dark pips so there is no ambiguous impossible arrangement; do not use numeral text. Keep all three portraits and their expressions unchanged. All non-hand regions should remain unchanged. Still exactly two full-body views and three expression portraits, no additional images or text.\n\nSTYLE BLOCK:\nPremium Japanese-style anime key visual, as used in the promotional cinematics of high-end mobile RPGs. Polished digital painting with clean confident line art, soft cel shading layered with painterly rendering, luminous rim light, atmospheric depth, rich cinematic color grading, delicate detail in hair, fabric and jewelry, expressive eyes. Composition reads like a film frame, 16:9. Mood: warm, slightly eerie, wonder rather than horror. High resolution, sharp focus on the subject.\n\nNEGATIVE: no pixel art, no chibi proportions, no 3D render look, no photorealism, no readable text, no letters, no logos, no watermark, no signature, no real brands, no real people, no gore, no sexualized depiction, no extra fingers, no distorted hands, no duplicate characters."
+    },
+    {
+      "id": "CHAR_ChenBo",
+      "prompt": "Edit this exact elderly man's character reference sheet. Preserve the identical 75-year-old character, short white beard, dignified age lines, hair, indigo clothes, shoes, clay cup, pose, plain grey background, full-body front and side layout, and all three expression portraits. Only clean the paper surface of the folding fan in BOTH full-body views: make the fan plain lightly weathered ivory paper with structural wooden ribs only, absolutely no writing, calligraphy, letters, glyphs, stamps, printed motifs or marks that resemble text. Keep the fan open at the same angle and size and keep the hands anatomically natural. Do not change anything else. No added views or scene.\n\nSTYLE BLOCK:\nPremium Japanese-style anime key visual, as used in the promotional cinematics of high-end mobile RPGs. Polished digital painting with clean confident line art, soft cel shading layered with painterly rendering, luminous rim light, atmospheric depth, rich cinematic color grading, delicate detail in hair, fabric and jewelry, expressive eyes. Composition reads like a film frame, 16:9. Mood: warm, slightly eerie, wonder rather than horror. High resolution, sharp focus on the subject.\n\nNEGATIVE: no pixel art, no chibi proportions, no 3D render look, no photorealism, no readable text, no letters, no logos, no watermark, no signature, no real brands, no real people, no gore, no sexualized depiction, no extra fingers, no distorted hands, no duplicate characters."
+    },
+    {
+      "id": "CHAR_Hero",
+      "pass": "side_profile_right_hand",
+      "prompt": "Edit this character sheet with ONE localized change ONLY in the SIDE-PROFILE full-body drawing in the middle. The front full-body drawing on the left is now correct and must stay unchanged, as must all three expression portraits on the right, the clothing, identity, satchel, scarf, boots, grey background and layout. In the middle side-profile, the arm CLOSEST TO THE VIEWER currently hangs straight down beside the satchel. Bend THIS NEAR ARM at the elbow and raise its near hand forward at chest height, holding the glowing white die. Lower the OTHER FAR ARM, currently holding the die behind the near arm, so that it is relaxed and empty, mostly hidden by the body. The side profile must thus visibly carry the die with the near-side anatomical right hand, matching the anatomical right-handed FRONT view on the left. Do not change the facing direction. Do not mirror the sheet or any figure. Do not change the front figure or the three portraits. White die should show a simple single visible face with THREE clearly separated dark pips and a very soft gold glow, no numerals. Keep all hands anatomically natural and all depictions of the same identity. Exactly two full-body views and three portraits on light grey.\n\nSTYLE BLOCK:\nPremium Japanese-style anime key visual, as used in the promotional cinematics of high-end mobile RPGs. Polished digital painting with clean confident line art, soft cel shading layered with painterly rendering, luminous rim light, atmospheric depth, rich cinematic color grading, delicate detail in hair, fabric and jewelry, expressive eyes. Composition reads like a film frame, 16:9. Mood: warm, slightly eerie, wonder rather than horror. High resolution, sharp focus on the subject.\n\nNEGATIVE: no pixel art, no chibi proportions, no 3D render look, no photorealism, no readable text, no letters, no logos, no watermark, no signature, no real brands, no real people, no gore, no sexualized depiction, no extra fingers, no distorted hands, no duplicate characters."
+    }
+  ],
+  "expectedFiles": [
+    "CHAR_Hero.png",
+    "CHAR_AuntieMei.png",
+    "CHAR_ChenBo.png",
+    "CHAR_Danny.png",
+    "CHAR_Hana.png"
+  ],
+  "licenseSources": [
+    "https://openai.com/policies/row-terms-of-use/",
+    "https://openai.com/policies/services-agreement/"
+  ],
+  "selectedFiles": [
+    {
+      "id": "CHAR_AuntieMei",
+      "file": "CHAR_AuntieMei.png",
+      "width": 1672,
+      "height": 941,
+      "format": "Format24bppRgb",
+      "sha256": "D10B064B7EE84B30EF685AD91C3350E9D1CBE076E9EA04E7C6BB8F889D0F9CBF",
+      "bytes": 1813196
+    },
+    {
+      "id": "CHAR_ChenBo",
+      "file": "CHAR_ChenBo.png",
+      "width": 1672,
+      "height": 941,
+      "format": "Format24bppRgb",
+      "sha256": "271FAAC6E85A03DA2C75A7193079AB5E845CC5C4D7FCE4F47D60FDF266CEA306",
+      "bytes": 1879668
+    },
+    {
+      "id": "CHAR_Danny",
+      "file": "CHAR_Danny.png",
+      "width": 1672,
+      "height": 941,
+      "format": "Format24bppRgb",
+      "sha256": "BDE565803F6ABBB938567F7F6AB89E8D45D2E6AAEA6FCE8044163F5A3AB0F392",
+      "bytes": 1626205
+    },
+    {
+      "id": "CHAR_Hana",
+      "file": "CHAR_Hana.png",
+      "width": 1672,
+      "height": 941,
+      "format": "Format24bppRgb",
+      "sha256": "8FAD53C70F67DCCBE04C1C2760F7E35F7A9127B9D727AEA203196CA899CFB616",
+      "bytes": 1710770
+    },
+    {
+      "id": "CHAR_Hero",
+      "file": "CHAR_Hero.png",
+      "width": 1672,
+      "height": 941,
+      "format": "Format24bppRgb",
+      "sha256": "3630FB0D2AB66618BC9AE5D34A56CAD26CD369FBB9164A5AECBAD752B5B3A80C",
+      "bytes": 1921401
+    }
+  ],
+  "selectedGenerationFiles": [
+    {
+      "id": "CHAR_Hero",
+      "source": "C:\\Users\\Asus\\.codex\\generated_images\\01a1acfb-8721-7ac0-b490-a54e24330587\\exec-4d522e4a-e2ab-4b1e-a796-cc3c49299953.png",
+      "projectPath": "Assets/CodexArt/Cutscenes/Characters/CHAR_Hero.png"
+    },
+    {
+      "id": "CHAR_AuntieMei",
+      "source": "C:\\Users\\Asus\\.codex\\generated_images\\01a1acfb-8721-7ac0-b490-a54e24330587\\exec-38bd93ee-c790-4e21-a88a-3c496fb57c00.png",
+      "projectPath": "Assets/CodexArt/Cutscenes/Characters/CHAR_AuntieMei.png"
+    },
+    {
+      "id": "CHAR_ChenBo",
+      "source": "C:\\Users\\Asus\\.codex\\generated_images\\01a1acfb-8721-7ac0-b490-a54e24330587\\exec-03152a36-4933-45ee-bdab-f18c52bf39d3.png",
+      "projectPath": "Assets/CodexArt/Cutscenes/Characters/CHAR_ChenBo.png"
+    },
+    {
+      "id": "CHAR_Danny",
+      "source": "C:\\Users\\Asus\\.codex\\generated_images\\01a1acfb-8721-7ac0-b490-a54e24330587\\exec-31641edd-cfe8-424f-bed4-8fae3ac5549e.png",
+      "projectPath": "Assets/CodexArt/Cutscenes/Characters/CHAR_Danny.png"
+    },
+    {
+      "id": "CHAR_Hana",
+      "source": "C:\\Users\\Asus\\.codex\\generated_images\\01a1acfb-8721-7ac0-b490-a54e24330587\\exec-fad1e222-ff2b-4314-8e62-74cf3f03d26a.png",
+      "projectPath": "Assets/CodexArt/Cutscenes/Characters/CHAR_Hana.png"
+    }
+  ],
+  "review": {
+    "completeTaskFileRead": true,
+    "taskFileLines": 602,
+    "selectedPngCount": 5,
+    "viewsPerSheet": {
+      "frontFullBody": 1,
+      "sideFullBody": 1,
+      "expressionPortraits": 3
+    },
+    "style": "non-pixel anime illustration; normal adult proportions; plain light grey background",
+    "inspectedCharacters": [
+      "CHAR_Hero",
+      "CHAR_AuntieMei",
+      "CHAR_ChenBo",
+      "CHAR_Danny",
+      "CHAR_Hana"
+    ],
+    "heroHandedness": "front and side views corrected to anatomical right hand; main die shows three pips",
+    "chenBoFan": "plain weathered paper with structural ribs, no calligraphy",
+    "hana": "modest Buddhist temple helper work clothing, no shrine-maiden uniform",
+    "readableTextOrBrandsObserved": false,
+    "shotsGenerated": 0,
+    "voiceFilesGenerated": 0,
+    "musicFilesGenerated": 0,
+    "timelinesCreated": 0,
+    "lipSyncVariantsGenerated": 0,
+    "userApproved": false,
+    "externalAudioPromptsDeferredUntilNextAuthorizedPhase": true,
+    "importProfilesObserved": [
+      {
+        "id": "CHAR_Hero",
+        "exists": true,
+        "filterMode": "1",
+        "mipmap": "0"
+      },
+      {
+        "id": "CHAR_AuntieMei",
+        "exists": true,
+        "filterMode": "1",
+        "mipmap": "0"
+      },
+      {
+        "id": "CHAR_ChenBo",
+        "exists": true,
+        "filterMode": "1",
+        "mipmap": "0"
+      },
+      {
+        "id": "CHAR_Danny",
+        "exists": true,
+        "filterMode": "1",
+        "mipmap": "0"
+      },
+      {
+        "id": "CHAR_Hana",
+        "exists": true,
+        "filterMode": "1",
+        "mipmap": "0"
+      }
+    ],
+    "protectedDirectoriesWrittenByThisPhase": false,
+    "concurrentProtectedDirectoryChangesObserved": {
+      "beforeCount": 233,
+      "afterCount": 235,
+      "differences": [
+        {
+          "path": "Assets/Scripts/Battle/ArenaGame.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/BossBrain.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/EnemyBullet.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/EnemyController.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/GameFeel.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/Greybox.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/Hud.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/LevelRules.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/PlayerController.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/Room.cs",
+          "type": "changed"
+        },
+        {
+          "path": "Assets/Scripts/Battle/SaveGame.cs",
+          "type": "added"
+        },
+        {
+          "path": "Assets/Scripts/Battle/SaveGame.cs.meta",
+          "type": "added"
+        },
+        {
+          "path": "Assets/Scripts/Battle/Upgrades.cs",
+          "type": "changed"
+        }
+      ]
+    }
+  },
+  "licenseReview": {
+    "checkedDate": "2026-11-06",
+    "conclusion": "OpenAI's individual terms Content clause and Services Agreement section 4.1 assign output rights to the user/customer as between that party and OpenAI, to the extent permitted by law. Accordingly these original image outputs may be used as game art subject to the applicable agreement, policies, input rights and third-party rights. This is not a guarantee of exclusive output or copyright protection in every jurisdiction.",
+    "sources": [
+      "https://openai.com/policies/row-terms-of-use/",
+      "https://openai.com/policies/services-agreement/"
+    ],
+    "realPersonOrBrandedCharacterReferencesUsed": false
+  },
+  "userApproval": "2026-11-06: 人物形象我很喜欢，继续吧。 Approved five existing sheets; opening_malaysia only is now authorized."
+}

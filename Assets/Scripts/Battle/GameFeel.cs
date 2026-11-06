@@ -9,20 +9,52 @@ namespace LuckyNumber
         const float MaxShakeOffset = 0.35f;
         const float PopupSeconds = 0.7f;
         const float PopupRiseSpeed = 1.4f;
-        const float WorldTextScale = 0.6f;
+        const float WorldTextScale = 1.1f;
+        const float CameraCatchUp = 6f;
 
         Camera shakenCamera;
         Vector3 cameraRestPosition;
+        Transform followed;
         float trauma;
         float hitStopUntil;
 
         /// <summary>Stops game time while a pause or upgrade screen is up.</summary>
         public bool Frozen { get; set; }
 
+        /// <summary>The camera never shows past this.</summary>
+        public Rect ViewArea { get; set; }
+
         public void Init(Camera targetCamera)
         {
             shakenCamera = targetCamera;
             cameraRestPosition = targetCamera.transform.position;
+        }
+
+        public void Follow(Transform target)
+        {
+            followed = target;
+        }
+
+        /// <summary>Jumps straight to the target, for entering a room.</summary>
+        public void Snap()
+        {
+            cameraRestPosition = ClampToView(followed.position);
+        }
+
+        Vector3 ClampToView(Vector2 target)
+        {
+            float halfHeight = shakenCamera.orthographicSize;
+            float halfWidth = halfHeight * shakenCamera.aspect;
+            return new Vector3(
+                ClampAxis(target.x, ViewArea.xMin + halfWidth, ViewArea.xMax - halfWidth),
+                ClampAxis(target.y, ViewArea.yMin + halfHeight, ViewArea.yMax - halfHeight),
+                cameraRestPosition.z);
+        }
+
+        /// <summary>When the view is wider than the area, stays centred on it.</summary>
+        static float ClampAxis(float value, float min, float max)
+        {
+            return min > max ? (min + max) / 2f : Mathf.Clamp(value, min, max);
         }
 
         /// <summary>Freezes the game for a moment. Real time, because timeScale is what stops.</summary>
@@ -58,6 +90,12 @@ namespace LuckyNumber
         void Update()
         {
             Time.timeScale = Frozen || Time.unscaledTime < hitStopUntil ? 0f : 1f;
+        }
+
+        void LateUpdate()
+        {
+            float catchUp = 1f - Mathf.Exp(-CameraCatchUp * Time.unscaledDeltaTime);
+            cameraRestPosition = Vector3.Lerp(cameraRestPosition, ClampToView(followed.position), catchUp);
 
             trauma = Mathf.Max(0f, trauma - ShakeDecayPerSecond * Time.unscaledDeltaTime);
             float offset = trauma * trauma * MaxShakeOffset;
