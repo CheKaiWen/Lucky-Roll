@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using LuckyRoll.ArtAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,21 +9,29 @@ using UnityEngine.SceneManagement;
 namespace LuckyNumber
 {
     /// <summary>
-    /// Runs one journey: three regions of three rooms and a boss. Builds everything at startup,
-    /// so the scene only needs this component.
+    /// Runs the menus and one run: the intro, ten floors with a shop before each fight, then the
+    /// boss. In endless mode, shorter levels follow one another until the player dies.
+    /// Builds everything at startup, so the scene only needs this component.
     /// </summary>
     public class ArenaGame : MonoBehaviour
     {
         const float CameraSize = 6.367f;
-        const int UpgradeRooms = 2;
-        const int UpgradeChoices = 3;
-        const int BossHeal = 2;
+        const int BlessingChoices = 3;
+        const int ShopBlessings = 2;
+        const int BigShopBlessings = 3;
+        const int CurioChoices = 2;
+        const int MaxEnhanceRows = 9;
+        const int RestHeal = 3;
+        const float FloorHpGrowth = 0.12f;
+        const float EliteHpScale = 4f;
         const float SpawnWarningSeconds = 0.6f;
         const float MinSpawnDistance = 5f;
         const float MaxSpawnDistance = 12f;
         const float SpawnEdgeMargin = 1f;
         const int SpawnAttempts = 30;
+        const float PropPlayerClearance = 3f;
         const float BlastSeconds = 0.3f;
+        const float EchoSeconds = 0.5f;
         const float FadeSeconds = 0.25f;
         const float ClearNoticeSeconds = 1.2f;
         const float DeathScreenDelaySeconds = 1.4f;
@@ -32,6 +41,57 @@ namespace LuckyNumber
         const float SealSpread = 3f;
         const float SealRadius = 1.3f;
         const float SealWarningSeconds = 0.9f;
+        const float SlowedEnemySpeed = 0.5f;
+
+        const int LevelColumns = 4;
+        const float LevelRowStep = 250f;
+        const float StyleRowStep = 262f;
+        const float TalentRowStep = 112f;
+        static readonly Vector2 LevelCardSize = new Vector2(296f, 238f);
+        static readonly Vector2 StyleCardSize = new Vector2(296f, 252f);
+        static readonly Vector2 TalentCardSize = new Vector2(286f, 102f);
+
+        const int CoinsPerKill = 1;
+        const int CoinsPerElite = 12;
+        const int CoinsPerRoom = 5;
+        const int CoinsPerEliteRoom = 15;
+        const int RerollCost = 6;
+        const int SkipCoins = 8;
+        const int HealPrice = 12;
+        const int HealAmount = 3;
+        const int CommonPrice = 22;
+        const int RarePrice = 38;
+        const int LegendaryPrice = 70;
+        const int PactPrice = 18;
+        const int CurioPrice = 45;
+        const int EnhanceCommonPrice = 20;
+        const int EnhanceRarePrice = 35;
+        const float HagglePerLevel = 0.1f;
+        const float RareBonusPerLevel = 0.06f;
+        const float ThrowSpeedPerLevel = 0.05f;
+        const float RegenPerLevel = 0.5f;
+        const float ChargePerLevel = 0.2f;
+        const float RadiusPerLevel = 0.1f;
+        const float InterestPerLevel = 0.1f;
+        const int MaxInterest = 10;
+        const float HoardPerLevel = 0.25f;
+        const int CoinsPerTalentLevel = 10;
+        const int BoxCost = 15;
+        const int IdolHpCost = 2;
+        const int DiceEventHp = 2;
+        const int SpringCoins = 25;
+        const int ShardsPerFloor = 3;
+        const int ShardsPerElite = 4;
+        const int ShardsForClear = 25;
+        const int ShardsPerEndlessStage = 10;
+        const float BossHpPerEndlessStage = 0.3f;
+        const int ScorePerKill = 10;
+        const int ScorePerElite = 50;
+        const int ScorePerLuckyBlast = 25;
+        const int ScorePerRoom = 100;
+        const int ScorePerBoss = 1000;
+        const float ScoreGrowthPerStage = 0.25f;
+
         static readonly Vector2 BossSpawn = new Vector2(0f, 3f);
 
         public static readonly Color Gold = new Color(1f, 0.78f, 0.2f);
@@ -44,34 +104,16 @@ namespace LuckyNumber
         static readonly Color SpawnWarning = new Color(1f, 0.3f, 0.3f, 0.5f);
         static readonly Color SealWarning = new Color(0.69f, 0.48f, 0.91f, 0.4f);
 
-        const string StoryPage =
-            "You found a die that drinks up good fortune.\n\n" +
-            "It turns luck into power, but it also feeds on whatever people fear, wherever you carry it. " +
-            "Throw it away and it comes back to your hand.\n\n" +
-            "To be free of it you must walk through three places where numbers have power: " +
-            "the Lantern Night Market, the Neon Casino and the Mountain Temple.\n\n" +
-            "At the end of the road hangs an old bell, sealed in misfortune. " +
-            "Deal it 108 points of damage and the last toll will break the curse.\n\n" +
-            "The rules of each region are fiction made for this game. " +
-            "They are inspired by some traditions and do not speak for everyone who lives there.";
-
-        const string ControlsPage =
-            "WASD  -  Move\n" +
-            "Mouse  -  Aim\n" +
-            "Left click  -  Throw a die\n" +
-            "Right click  -  Detonate your total\n" +
-            "Left Shift  -  Dash through danger\n" +
-            "Esc  -  Pause\n\n" +
-            "Menus: click, or press the number shown on a button.";
-
-        const string StoryEnding = "After the last toll, the die fell quiet.\nThis time, did luck choose you, or did you catch it?";
         const string BackdropRegion = "china";
-        const string OpeningCutscene = "opening_malaysia";
+        const string VoiceFolder = "Voice/intro_";
 
-        enum StartMode { Menu, NewGame, LoadGame }
+        enum StartMode { Menu, LevelSelect, Intro, Retry, Load }
 
         // How the next scene load begins. Static because the scene reloads.
         static StartMode startMode = StartMode.Menu;
+        static int startLevel;
+        static int startStyle;
+        static bool startEndless;
 
         // Codex's art lives outside Resources, so the scene holds these references.
         [SerializeField] GameObject heroVisual;
@@ -80,34 +122,53 @@ namespace LuckyNumber
 
         readonly System.Random rng = new System.Random();
         readonly List<EnemyController> enemies = new List<EnemyController>();
-        readonly List<Upgrade> taken = new List<Upgrade>();
 
         Camera gameCamera;
         Hud hud;
-        CutscenePlayer cutscenes;
         Room room;
         LuckMeter meter;
-        LevelRules region;
+        LevelRules level;
+        BlessingDeck deck;
+        AttackStyle style;
+        EndlessRun endlessRun;
         EnemyController boss;
         SpriteRenderer guide;
         string roomLabel;
-        int regionIndex;
-        int roomIndex;
+        string killedBy = "";
+        int levelIndex;
+        int styleIndex;
+        int floor;
+        int coins;
+        int freeRerolls;
+        int stagesCleared;
+        int score;
+        int lastLayout = -1;
+        int elitesBeaten;
+        int floorsCleared;
         int pendingSpawns;
         float runStartedAt;
+        float enemiesSlowUntil;
         bool running;
         bool paused;
         bool choosing;
+        bool endless;
 
         public GameFeel Feel { get; private set; }
         public PlayerController Player { get; private set; }
+        public LevelMechanic Mechanic { get; private set; }
         public IReadOnlyList<EnemyController> Enemies => enemies;
         public Room CurrentRoom => room;
+        public EnemyController Boss => boss;
+
+        /// <summary>How far into the difficulty curve the run is: floors, plus earlier endless levels.</summary>
+        public int Depth => floor + stagesCleared * RunMap.DepthPerEndlessStage;
+
         public bool Ended { get; private set; }
         public bool Won { get; private set; }
         public int RoomsEntered { get; private set; }
-        public CutscenePlayer Cutscenes => cutscenes;
+        public int Coins => coins;
         public bool PlayerHasControl => running && !Ended && !paused && !choosing;
+        public float EnemySpeedScale => Time.time < enemiesSlowUntil ? SlowedEnemySpeed : 1f;
 
         public static Color FortuneColor(Fortune fortune, Color normal)
         {
@@ -132,10 +193,11 @@ namespace LuckyNumber
             Feel = gameObject.AddComponent<GameFeel>();
             Feel.Init(gameCamera);
 
-            region = LevelRules.Journey[0];
-            meter = new LuckMeter(region, rng);
+            level = LevelRules.Levels[0];
+            meter = new LuckMeter(level, rng);
+            deck = new BlessingDeck(rng);
             Player = PlayerController.Spawn(this, meter, gameCamera, heroVisual);
-            Player.SetRegion(region);
+            Player.SetRegion(level);
             Feel.Follow(Player.transform);
 
             var guideObject = new GameObject("Guide Arrow");
@@ -146,31 +208,53 @@ namespace LuckyNumber
             hud = gameObject.AddComponent<Hud>();
             hud.Init(meter);
             hud.RefreshRules();
-
-            cutscenes = gameObject.AddComponent<CutscenePlayer>();
         }
 
         void Start()
         {
-            StartCoroutine(RunJourney());
+            StartCoroutine(RunGame());
         }
 
         void Update()
         {
             hud.SetHearts(Player.Hp, Player.MaxHp);
+            hud.SetCoins(running ? coins : -1);
             if (boss != null) hud.SetBossHealth(boss.Hp, boss.MaxHp);
             UpdateGuide();
+            Mechanic?.Tick();
+            ShowRunState();
 
             var keyboard = Keyboard.current;
             if (running && !Ended && !choosing && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
                 SetPaused(!paused);
         }
 
+        void ShowRunState()
+        {
+            hud.SetBattleHud(running);
+
+            bool fighting = PlayerHasControl && Mechanic != null;
+            hud.SetStatus(fighting ? Mechanic.Status : "");
+            hud.SetTarget(fighting ? Mechanic.Target : 0);
+            hud.SetScore(running && endless ? Loc.F("hud.score", score) : "");
+
+            if (!running || style == null)
+            {
+                hud.SetSignature("", false);
+                return;
+            }
+
+            bool ready = Player.Charge >= AttackStyle.FullCharge;
+            hud.SetSignature(ready
+                ? Loc.F("hud.signature_ready", style.SignatureName)
+                : Loc.F("hud.signature", style.SignatureName, Mathf.FloorToInt(Player.Charge)), ready);
+        }
+
         /// <summary>Points to the open door, or to the nearest enemy when none are in view.</summary>
         void UpdateGuide()
         {
             bool toDoor = room != null && room.DoorIsOpen;
-            EnemyController nearest = toDoor || AnEnemyIsInView() ? null : NearestEnemy();
+            EnemyController nearest = toDoor || AnEnemyIsInView() ? null : NearestEnemy(Player.Position, null);
 
             bool show = PlayerHasControl && (toDoor || nearest != null);
             guide.gameObject.SetActive(show);
@@ -193,13 +277,16 @@ namespace LuckyNumber
             return false;
         }
 
-        EnemyController NearestEnemy()
+        /// <param name="except">An enemy to leave out, or null.</param>
+        public EnemyController NearestEnemy(Vector2 point, EnemyController except)
         {
             EnemyController nearest = null;
             float best = float.MaxValue;
             foreach (var enemy in enemies)
             {
-                float distance = Vector2.SqrMagnitude((Vector2)enemy.transform.position - Player.Position);
+                if (enemy == except) continue;
+
+                float distance = Vector2.SqrMagnitude((Vector2)enemy.transform.position - point);
                 if (distance < best)
                 {
                     best = distance;
@@ -221,172 +308,467 @@ namespace LuckyNumber
                 return;
             }
 
-            hud.ShowMenu("PAUSED", RegionRulesLine(region, meter.BustLimit),
-                new[] { "RESUME", "RESTART RUN", "MAIN MENU" }, index =>
+            string body = style == null ? RulesLine(level, meter.BustLimit)
+                : $"{RulesLine(level, meter.BustLimit)}\n{Loc.F("style.pause", style.Name, style.SignatureName, style.SignatureDescription)}";
+            hud.ShowMenu(Loc.T("menu.paused"), body,
+                new[] { Loc.T("menu.resume"), Loc.T("menu.restart"), Loc.T("menu.levels"), Loc.T("menu.main") }, index =>
                 {
-                    if (index == 0) SetPaused(false);
-                    else Reload(index == 1 ? StartMode.NewGame : StartMode.Menu);
+                    switch (index)
+                    {
+                        case 0: SetPaused(false); break;
+                        case 1: Reload(StartMode.Retry); break;
+                        case 2: Reload(StartMode.LevelSelect); break;
+                        default: Reload(StartMode.Menu); break;
+                    }
                 });
         }
 
-        IEnumerator RunJourney()
+        IEnumerator RunGame()
         {
             StartMode mode = startMode;
+            levelIndex = startLevel;
+            styleIndex = startStyle;
+            endless = startEndless;
             startMode = StartMode.Menu;
 
-            if (mode == StartMode.Menu)
+            if (mode == StartMode.Menu || mode == StartMode.LevelSelect)
             {
                 var menu = new MenuResult();
-                yield return ShowMainMenu(menu);
+                yield return ShowMenus(menu, mode == StartMode.LevelSelect);
                 mode = menu.Mode;
-
-                // Only from the menu: a retry after dying goes straight back to the action.
-                if (mode == StartMode.NewGame) yield return cutscenes.Play(OpeningCutscene);
+                levelIndex = menu.Level;
+                styleIndex = menu.Style;
+                endless = menu.Endless;
             }
 
-            SaveData save = mode == StartMode.LoadGame ? SaveGame.Load() : null;
+            SaveData save = mode == StartMode.Load ? SaveGame.Load() : null;
+            if (save != null)
+            {
+                levelIndex = save.levelIndex;
+                styleIndex = save.style;
+                endless = save.endless;
+            }
+
+            if (endless)
+            {
+                endlessRun = save != null
+                    ? new EndlessRun(rng, save.endlessOrder, save.endlessPosition)
+                    : new EndlessRun(rng);
+                levelIndex = endlessRun.Current;
+            }
+
+            StartRun(LevelRules.Levels[levelIndex]);
             if (save != null) RestoreRun(save);
+
+            if (mode == StartMode.Intro && !endless) yield return ShowIntro();
 
             running = true;
             runStartedAt = Time.realtimeSinceStartup;
 
-            int firstRegion = save != null ? save.regionIndex : 0;
-            for (regionIndex = firstRegion; regionIndex < LevelRules.Journey.Length; regionIndex++)
+            if (save == null && MetaProgress.HeadStart.Level > 0)
             {
-                EnterRegion(LevelRules.Journey[regionIndex]);
-
-                int firstRoom = save != null && regionIndex == firstRegion ? save.roomIndex : 0;
-                for (roomIndex = firstRoom; roomIndex <= region.rooms.Length; roomIndex++)
-                {
-                    bool isBoss = roomIndex == region.rooms.Length;
-                    yield return EnterRoom(isBoss);
-                    if (roomIndex == firstRoom) yield return ShowRegionCard();
-
-                    if (isBoss) yield return FightBoss();
-                    else yield return RunWaves(region.rooms[roomIndex]);
-                    if (Ended) yield break;
-
-                    yield return FinishRoom(isBoss);
-                }
+                hud.SetFade(1f);
+                yield return ChooseBlessing(Rarity.Common);
             }
 
-            Win();
+            int firstFloor = save != null ? save.floor : 0;
+            bool showRules = mode != StartMode.Intro || endless;
+
+            while (true)
+            {
+                yield return PlayStage(firstFloor, showRules);
+                if (Ended) yield break;
+
+                if (!endless)
+                {
+                    ClearRoom();
+                    GameSound.Play(GameSound.RoomClear);
+                    hud.ShowBanner(Loc.T("room.clear"));
+                    yield return new WaitForSeconds(ClearNoticeSeconds);
+                    hud.ShowBanner("");
+                    Win();
+                    yield break;
+                }
+
+                AddScore(ScorePerBoss);
+                yield return FinishRoom(NodeKind.Elite);
+
+                stagesCleared++;
+                levelIndex = endlessRun.Next();
+                ChangeLevel(LevelRules.Levels[levelIndex]);
+                firstFloor = 0;
+                showRules = true;
+            }
+        }
+
+        /// <summary>One level from a given floor up to the end of its boss fight.</summary>
+        IEnumerator PlayStage(int firstFloor, bool showRules)
+        {
+            int floors = RunMap.FloorsIn(endless);
+
+            for (floor = firstFloor; floor < floors; floor++)
+            {
+                SaveCheckpoint();
+                NodeKind node = RunMap.NodeAt(floor, endless);
+
+                if (node == NodeKind.Shop) yield return VisitShop(true);
+                else if (node == NodeKind.Shrine) yield return VisitShrine();
+                else
+                {
+                    bool elite = node == NodeKind.Elite;
+                    yield return VisitShop(false);
+                    yield return EnterRoom(false, elite);
+                    if (showRules) yield return ShowRulesCard();
+                    showRules = false;
+
+                    yield return RunWaves(elite);
+                    if (Ended) yield break;
+
+                    if (elite) elitesBeaten++;
+                    yield return FinishRoom(node);
+                }
+                floorsCleared++;
+            }
+
+            floor = floors;
+            SaveCheckpoint();
+            yield return VisitBossDoor(showRules);
+        }
+
+        IEnumerator VisitBossDoor(bool showRules)
+        {
+            yield return EnterRoom(true, false);
+            if (showRules) yield return ShowRulesCard();
+            yield return FightBoss();
         }
 
         class MenuResult
         {
             public StartMode Mode;
+            public int Level;
+            public int Style;
+            public bool Endless;
         }
 
-        IEnumerator ShowMainMenu(MenuResult result)
+        /// <summary>Sets a fresh run up with its level and any permanent talents.</summary>
+        void StartRun(LevelRules next)
+        {
+            ChangeLevel(next);
+
+            style = AttackStyle.Make(styleIndex);
+            Player.Style = style;
+            style.Bind(this, Player);
+            deck.FavouredTag = style.FavouredTag;
+
+            PlayerStats stats = Player.Stats;
+            Player.RaiseMaxHp(MetaProgress.Sturdy.Level, MetaProgress.Sturdy.Level);
+            stats.regenSeconds -= RegenPerLevel * MetaProgress.Recovery.Level;
+            stats.shieldsPerRoom += MetaProgress.Guard.Level;
+            stats.revives += MetaProgress.LastStand.Level;
+            stats.interest = InterestPerLevel * MetaProgress.Interest.Level;
+            stats.throwInterval *= 1f - ThrowSpeedPerLevel * MetaProgress.FastHands.Level;
+            stats.dieDamageBonus += MetaProgress.HeavyDice.Level;
+            stats.chargeScale += ChargePerLevel * MetaProgress.Focus.Level;
+            stats.blastRadius *= 1f + RadiusPerLevel * MetaProgress.BigBang.Level;
+            deck.RareBonus = RareBonusPerLevel * MetaProgress.LuckyStar.Level;
+            coins = CoinsPerTalentLevel * MetaProgress.PocketMoney.Level;
+            freeRerolls = MetaProgress.SecondLook.Level;
+        }
+
+        void ChangeLevel(LevelRules next)
+        {
+            level = next;
+            meter.Rules = next;
+            meter.Clear();
+            Player.SetRegion(next);
+            Mechanic = LevelMechanic.For(next, this);
+            hud.RefreshRules();
+        }
+
+        public void RefreshRules()
+        {
+            hud.RefreshRules();
+        }
+
+        IEnumerator ShowMenus(MenuResult result, bool openOnLevels)
         {
             GameSound.Play(GameSound.MusicMenu);
-            ShowRoom(region.rooms[0].layout, false);
+            ShowRoom(0, false);
 
-            string[] options = { "NEW GAME", "LOAD LAST GAME", "HOW TO PLAY", "CONTROLS", "STORY" };
             const int NewGameOption = 0;
-            const int LoadOption = 1;
-            const int RulesOption = 2;
-            const int ControlsOption = 3;
+            const int ContinueOption = 1;
+            const int EndlessOption = 2;
+            const int TalentsOption = 3;
+            const int RulesOption = 4;
+            const int ControlsOption = 5;
+            const int StoryOption = 6;
+
+            bool toLevels = openOnLevels;
+            while (true)
+            {
+                if (toLevels)
+                {
+                    toLevels = false;
+                    yield return ShowLevelSelect(result);
+                    if (result.Mode == StartMode.Intro) yield break;
+                }
+
+                // Rebuilt each time round, so a language change shows at once.
+                string[] options =
+                {
+                    Loc.T("menu.new"), Loc.T("menu.continue"), Loc.T("menu.endless"), Loc.T("menu.talents"), Loc.T("menu.how"),
+                    Loc.T("menu.controls"), Loc.T("menu.story"), Loc.T("menu.settings"),
+                };
+
+                int picked = -1;
+                string body = SaveGame.Exists ? Loc.F("menu.saved", DescribeSave(SaveGame.Load())) : Loc.T("game.tagline");
+                var unavailable = SaveGame.Exists ? new HashSet<int>() : new HashSet<int> { ContinueOption };
+                hud.ShowMenu(Loc.T("game.title"), body, options, index => picked = index, unavailable);
+                while (picked < 0) yield return null;
+
+                if (picked == NewGameOption) toLevels = true;
+                else if (picked == ContinueOption)
+                {
+                    result.Mode = StartMode.Load;
+                    yield break;
+                }
+                else if (picked == EndlessOption)
+                {
+                    yield return ShowEndless(result);
+                    if (result.Mode == StartMode.Intro) yield break;
+                }
+                else if (picked == TalentsOption) yield return ShowTalents();
+                else if (picked == RulesOption) yield return ShowPage(Loc.T("menu.how"), RulesPage());
+                else if (picked == ControlsOption) yield return ShowPage(Loc.T("menu.controls"), Loc.T("page.controls"));
+                else if (picked == StoryOption) yield return ShowPage(Loc.T("menu.story"), Loc.T("page.story"));
+                else yield return ShowSettings();
+            }
+        }
+
+        IEnumerator ShowPage(string title, string body)
+        {
+            bool closed = false;
+            hud.ShowPage(title, body, () => closed = true);
+            while (!closed) yield return null;
+        }
+
+        IEnumerator ShowLevelSelect(MenuResult result)
+        {
+            while (true)
+            {
+                int picked = -1;
+                hud.ShowGrid(Loc.T("menu.choose_level"), LevelRules.Levels.Select(DescribeLevel).ToList(), LevelColumns,
+                    LevelCardSize, LevelRowStep, index => picked = index);
+                while (picked < 0) yield return null;
+
+                if (picked >= LevelRules.Levels.Length) yield break;
+
+                result.Level = picked;
+                result.Endless = false;
+                yield return ShowStyleSelect(result);
+                if (result.Mode == StartMode.Intro) yield break;
+            }
+        }
+
+        /// <summary>Picks how to fight, unless only one style has been learned so far.</summary>
+        IEnumerator ShowStyleSelect(MenuResult result)
+        {
+            var styles = Enumerable.Range(0, AttackStyle.Count).Select(AttackStyle.Make).ToList();
+            if (styles.Count(known => known.IsUnlocked) == 1)
+            {
+                result.Style = 0;
+                result.Mode = StartMode.Intro;
+                yield break;
+            }
+
+            var locked = new HashSet<int>(Enumerable.Range(0, styles.Count).Where(index => !styles[index].IsUnlocked));
+            int focus = locked.Contains(startStyle) ? 0 : startStyle;
+
+            int picked = -1;
+            hud.ShowGrid(Loc.T("style.title"), styles.Select(DescribeStyle).ToList(), LevelColumns, StyleCardSize, StyleRowStep,
+                index => picked = index, locked, focus);
+            while (picked < 0) yield return null;
+
+            if (picked >= styles.Count) yield break;
+
+            result.Style = picked;
+            result.Mode = StartMode.Intro;
+        }
+
+        IEnumerator ShowEndless(MenuResult result)
+        {
+            int picked = -1;
+            string body = Loc.F("endless.body", SaveGame.BestScore, SaveGame.BestStages);
+            hud.ShowMenu(Loc.T("menu.endless"), body, new[] { Loc.T("menu.begin"), Loc.T("menu.back") }, index => picked = index);
+            while (picked < 0) yield return null;
+
+            if (picked != 0) yield break;
+
+            result.Endless = true;
+            yield return ShowStyleSelect(result);
+        }
+
+        static string DescribeLevel(LevelRules place, int index)
+        {
+            string cleared = SaveGame.IsCleared(place) ? $"\n<size=20><color=#e08a00>{Loc.T("level.cleared")}</color></size>" : "";
+            return $"<size=20>{Loc.F("level.number", index + 1)}\n{place.Name}</size>\n<size=19>{Loc.F("level.lucky", place.LuckyText)}\n" +
+                $"{Loc.F("level.cursed", place.CursedText)}\n{Loc.F("level.bust", place.bustLimit)}</size>{cleared}";
+        }
+
+        static string DescribeStyle(AttackStyle known)
+        {
+            if (!known.IsUnlocked)
+                return $"<size=22>{known.Name}</size>\n\n<size=17>{Loc.F("style.locked", Loc.T($"level.{known.TaughtBy}.name"))}</size>";
+
+            return $"<size=22>{known.Name}</size>\n<size=15>{known.Description}\n\n" +
+                $"<color=#e08a00>Q  {known.SignatureName}</color>\n{known.SignatureDescription}</size>";
+        }
+
+        IEnumerator ShowSettings()
+        {
+            var languages = GameSettings.AllLanguages.Where(GameSettings.CanShow).ToArray();
+            int focus = System.Array.IndexOf(languages, GameSettings.Language);
 
             while (true)
             {
                 int picked = -1;
-                string body = SaveGame.Exists ? "Saved run: " + DescribeSave(SaveGame.Load()) : "Roll the dice. Choose when to stop.";
-                hud.ShowMenu("LUCKY ROLL", body, options, index => picked = index, SaveGame.Exists ? -1 : LoadOption);
+                var labels = languages.Select(language =>
+                    (language == GameSettings.Language ? "> " : "") + GameSettings.NameOf(language)).ToList();
+                labels.Add(Loc.T("menu.back"));
+
+                hud.ShowMenu(Loc.T("menu.settings"), Loc.T("menu.settings_body"), labels, index => picked = index, null, focus);
                 while (picked < 0) yield return null;
 
-                if (picked == NewGameOption)
-                {
-                    result.Mode = StartMode.NewGame;
-                    yield break;
-                }
-                if (picked == LoadOption)
-                {
-                    result.Mode = StartMode.LoadGame;
-                    yield break;
-                }
+                if (picked >= languages.Length) yield break;
 
-                bool closed = false;
-                if (picked == RulesOption) hud.ShowPage("HOW TO PLAY", RulesPage(), () => closed = true);
-                else if (picked == ControlsOption) hud.ShowPage("CONTROLS", ControlsPage, () => closed = true);
-                else hud.ShowPage("STORY", StoryPage, () => closed = true);
-                while (!closed) yield return null;
+                // The screen rebuilds on the next pass, so every word changes straight away.
+                GameSettings.Language = languages[picked];
+                focus = picked;
+                hud.RefreshRules();
             }
+        }
+
+        IEnumerator ShowTalents()
+        {
+            Talent[] tree = MetaProgress.All;
+            int focus = 0;
+
+            while (true)
+            {
+                int picked = -1;
+                var closed = new HashSet<int>(Enumerable.Range(0, tree.Length).Where(index => !tree[index].IsOpen));
+                var heads = Enumerable.Range(0, MetaProgress.Branches).Select(branch => Loc.T($"talent.branch{branch}")).ToList();
+
+                hud.ShowTree(Loc.T("talent.title"), Loc.F("talent.body", MetaProgress.Shards, MetaProgress.LevelsLearned),
+                    heads, tree.Select(DescribeTalent).ToList(), tree.Select(talent => talent.Level > 0).ToList(), MetaProgress.Branches,
+                    TalentCardSize, TalentRowStep, index => picked = index, closed, focus);
+                while (picked < 0) yield return null;
+
+                if (picked >= tree.Length) yield break;
+
+                focus = picked;
+                bool bought = MetaProgress.TryBuy(tree[picked]);
+                GameSound.Play(bought ? GameSound.LootUpgrade : GameSound.UiDeny);
+            }
+        }
+
+        static string DescribeTalent(Talent talent)
+        {
+            string state;
+            if (talent.IsMaxed) state = Loc.T("talent.max");
+            else if (talent.Parent != null && talent.Parent.Level == 0) state = Loc.F("talent.needs", talent.Parent.Name);
+            else if (!talent.IsOpen) state = Loc.F("talent.needs_levels", talent.LevelsNeeded);
+            else state = Loc.F("talent.cost", talent.NextCost);
+
+            return $"<size=19>{talent.Name}  {talent.Level}/{talent.MaxLevel}</size>\n<size=15>{talent.Description}\n<color=#e08a00>{state}</color></size>";
         }
 
         static string RulesPage()
         {
-            string page =
-                "Left click throws a die. Only a hit counts: it deals its face as damage and adds its face to your total.\n\n" +
-                "Right click fires your whole total as a blast. It always empties your total, even on a miss.\n\n" +
-                "LUCKY: stop exactly on a lucky number and your blast deals triple damage.\n" +
-                "CURSED: land exactly on a cursed number and you slow down for 2 seconds.\n" +
-                "BUST: go over the limit and you lose your total and stand stunned for 1 second. Neither costs health.\n\n" +
-                "Your total resets after each room. Avoid being hit for 5 seconds and your health slowly returns.\n\n";
-
-            foreach (var place in LevelRules.Journey) page += RegionRulesLine(place, place.bustLimit) + "\n";
-            return page;
+            string page = Loc.T("page.rules") + "<size=17>";
+            for (int i = 0; i < LevelRules.Levels.Length; i++)
+                page += $"{i + 1}. {RulesLine(LevelRules.Levels[i], LevelRules.Levels[i].bustLimit)}\n";
+            return page + "</size>";
         }
 
-        static string RegionRulesLine(LevelRules place, int bustLimit)
+        static string RulesLine(LevelRules place, int bustLimit)
         {
-            return $"{place.regionName}:  lucky {string.Join(", ", place.luckyNumbers)}   " +
-                $"cursed {string.Join(", ", place.cursedNumbers)}   limit {bustLimit}";
+            return Loc.F("page.rule_line", place.Name, place.LuckyText, place.CursedText, bustLimit);
         }
 
         static string DescribeSave(SaveData save)
         {
             if (save == null) return "";
-
-            LevelRules place = LevelRules.Journey[save.regionIndex];
-            string stage = save.roomIndex >= place.rooms.Length ? "BOSS" : $"ROOM {save.roomIndex + 1}";
-            return $"{place.regionName} - {stage}";
+            return save.endless ? Loc.T("menu.endless") : LevelRules.Levels[save.levelIndex].Name;
         }
 
         void RestoreRun(SaveData save)
         {
-            foreach (int index in save.upgrades)
-            {
-                Upgrade upgrade = Upgrade.At(index);
-                taken.Add(upgrade);
-                upgrade.Apply(Player);
-            }
+            foreach (int index in save.upgrades) TakeBlessing(Upgrade.At(index), false);
+            foreach (int index in save.enhanced) deck.Enhance(Upgrade.At(index), Player);
             Player.Restore(save.hp, save.maxHp);
+            Player.Charge = save.charge;
+            coins = save.coins;
+            freeRerolls = save.freeRerolls;
+            stagesCleared = save.stagesCleared;
+            score = save.score;
         }
 
         void SaveCheckpoint()
         {
-            var upgrades = new int[taken.Count];
-            for (int i = 0; i < upgrades.Length; i++) upgrades[i] = Upgrade.IndexOf(taken[i]);
-
             SaveGame.Write(new SaveData
             {
-                regionIndex = regionIndex,
-                roomIndex = roomIndex,
+                levelIndex = levelIndex,
+                floor = floor,
+                style = styleIndex,
                 hp = Player.Hp,
                 maxHp = Player.MaxHp,
-                upgrades = upgrades,
+                coins = coins,
+                freeRerolls = freeRerolls,
+                charge = Player.Charge,
+                upgrades = deck.Taken.Select(Upgrade.IndexOf).ToArray(),
+                enhanced = deck.Enhanced.Select(Upgrade.IndexOf).ToArray(),
+                endless = endless,
+                stagesCleared = stagesCleared,
+                score = score,
+                endlessOrder = endless ? endlessRun.Order : new int[0],
+                endlessPosition = endless ? endlessRun.Position : 0,
             });
         }
 
-        void EnterRegion(LevelRules next)
+        /// <summary>White text on black in the level's language, plus the player's if it differs.</summary>
+        IEnumerator ShowIntro()
         {
-            region = next;
-            meter.Rules = next;
-            Player.SetRegion(next);
-            hud.RefreshRules();
+            GameSound.StopMusic();
+            hud.SetFade(1f);
+
+            Language preferred = GameSettings.Language;
+            Language own = GameSettings.CanShow(level.language) ? level.language : preferred;
+            string first = $"{LevelIntros.Text(level.id, own)}\n\n{LevelIntros.Rules(level, own)}";
+            string second = preferred == own ? null : $"{LevelIntros.Text(level.id, preferred)}\n\n{LevelIntros.Rules(level, preferred)}";
+
+            var voice = Resources.Load<AudioClip>(VoiceFolder + level.id);
+            if (voice != null) GameSound.PlayVoice(voice);
+
+            bool done = false;
+            hud.ShowIntro(first, second, () => done = true);
+            while (!done) yield return null;
+
+            GameSound.StopVoice();
         }
 
-        IEnumerator EnterRoom(bool isBoss)
+        IEnumerator EnterRoom(bool isBoss, bool isElite)
         {
             ClearProjectiles();
-            ShowRoom(isBoss ? Room.BossLayout : region.rooms[roomIndex].layout, isBoss);
-            RoomsEntered++;
-            SaveCheckpoint();
-            GameSound.Play(isBoss ? GameSound.MusicBoss : region.combatMusic);
 
-            roomLabel = isBoss ? $"{region.regionName} - BOSS" : $"{region.regionName} - ROOM {roomIndex + 1}";
+            lastLayout = isBoss ? Room.BossLayout : RunMap.PickLayout(rng, lastLayout);
+            ShowRoom(lastLayout, isBoss);
+            Mechanic.OnRoomStarted(isBoss);
+
+            RoomsEntered++;
+            GameSound.Play(isBoss ? GameSound.MusicBoss : level.combatMusic);
+
+            roomLabel = isBoss ? Loc.F("hud.boss", level.Name) : Loc.F("hud.floor", level.Name, floor + 1, RunMap.FloorsIn(endless));
             hud.SetRoomLabel(roomLabel);
 
             yield return Fade(1f, 0f);
@@ -395,23 +777,21 @@ namespace LuckyNumber
         void ShowRoom(int layout, bool isBoss)
         {
             room?.Destroy();
-            room = new Room(region, layout, isBoss, region.id == BackdropRegion ? chinaBackdrop : null);
+            room = new Room(level, layout, isBoss, level.id == BackdropRegion ? chinaBackdrop : null);
             Player.EnterRoom(Room.PlayerStart);
             Feel.ViewArea = room.ViewArea;
             Feel.Snap();
         }
 
         /// <summary>Waits for the player, so the rules are never gone before they are read.</summary>
-        IEnumerator ShowRegionCard()
+        IEnumerator ShowRulesCard()
         {
             bool ready = false;
             choosing = true;
             Feel.Frozen = true;
 
-            string lucky = string.Join(", ", region.luckyNumbers);
-            string cursed = string.Join(", ", region.cursedNumbers);
-            hud.ShowScreen(region.regionName, $"Lucky number: {lucky}\nCursed: {cursed}\nBust over: {meter.BustLimit}",
-                "BEGIN", () => ready = true);
+            hud.ShowScreen(level.Name, Loc.F("card.rules", level.LuckyText, level.CursedText, meter.BustLimit, level.Twist),
+                Loc.T("menu.begin"), () => ready = true);
 
             while (!ready) yield return null;
             Feel.Frozen = false;
@@ -419,45 +799,48 @@ namespace LuckyNumber
         }
 
         /// <summary>Plays out a room's waves. Each one comes when the last is cleared.</summary>
-        IEnumerator RunWaves(RoomPlan plan)
+        IEnumerator RunWaves(bool elite)
         {
-            for (int i = 0; i < plan.waves.Length; i++)
+            Wave[] waves = RunMap.MakeWaves(rng, level, Depth);
+            for (int i = 0; i < waves.Length; i++)
             {
-                hud.SetRoomLabel($"{roomLabel}  -  WAVE {i + 1}/{plan.waves.Length}");
-                yield return SpawnWave(plan.waves[i]);
+                hud.SetRoomLabel(Loc.F("hud.wave", roomLabel, i + 1, waves.Length));
+                yield return SpawnWave(waves[i], elite && i == waves.Length - 1);
 
-                while (!Ended && enemies.Count > 0) yield return null;
+                while (!Ended && (enemies.Count > 0 || pendingSpawns > 0)) yield return null;
                 if (Ended) yield break;
             }
         }
 
-        IEnumerator SpawnWave(Wave wave)
+        IEnumerator SpawnWave(Wave wave, bool withElite)
         {
-            var waiting = new List<(EnemyKind kind, Vector2 point, GameObject marker)>();
+            var waiting = new List<(EnemyKind kind, Vector2 point, GameObject marker, bool elite)>();
             for (int i = 0; i < wave.chasers + wave.shooters; i++)
             {
                 EnemyKind kind = i < wave.chasers ? EnemyKind.Chaser : EnemyKind.Shooter;
                 Vector2 point = PickSpawnPoint();
-                waiting.Add((kind, point, AddSpawnMarker(point)));
+                waiting.Add((kind, point, AddSpawnMarker(point), withElite && i == 0));
             }
 
             pendingSpawns = waiting.Count;
             GameSound.Play(GameSound.SpawnWarning);
             yield return new WaitForSeconds(SpawnWarningSeconds);
 
-            foreach (var (kind, point, marker) in waiting)
+            foreach (var (kind, point, marker, elite) in waiting)
             {
                 Destroy(marker);
-                SpawnEnemy(kind, point);
+                SpawnEnemy(kind, point, elite);
             }
             pendingSpawns = 0;
         }
 
         IEnumerator FightBoss()
         {
-            boss = EnemyController.Spawn(this, EnemyKind.Boss, region, BossSpawn, region.bossHp);
+            int hp = Mathf.RoundToInt(level.bossHp * (1f + BossHpPerEndlessStage * stagesCleared));
+            boss = EnemyController.Spawn(this, EnemyKind.Boss, level, BossSpawn, hp, false);
             enemies.Add(boss);
-            hud.ShowBoss(region.bossName);
+            Mechanic.OnBossSpawned(boss);
+            hud.ShowBoss(level.BossName);
             hud.SetBossHealth(boss.Hp, boss.MaxHp);
             GameSound.Play(GameSound.BossWarning);
 
@@ -468,13 +851,17 @@ namespace LuckyNumber
         public void SummonChaser()
         {
             GameSound.Play(GameSound.SpawnWarning);
-            SpawnEnemy(EnemyKind.Chaser, PickSpawnPoint());
+            SpawnEnemy(EnemyKind.Chaser, PickSpawnPoint(), false);
         }
 
-        void SpawnEnemy(EnemyKind kind, Vector2 point)
+        void SpawnEnemy(EnemyKind kind, Vector2 point, bool elite)
         {
-            int hp = kind == EnemyKind.Shooter ? region.shooterHp : region.chaserHp;
-            enemies.Add(EnemyController.Spawn(this, kind, region, point, hp));
+            int baseHp = kind == EnemyKind.Shooter ? level.shooterHp : level.chaserHp;
+            float scale = (1f + FloorHpGrowth * Depth) * Player.Stats.enemyHpScale * (elite ? EliteHpScale : 1f);
+
+            var enemy = EnemyController.Spawn(this, kind, level, point, Mathf.RoundToInt(baseHp * scale), elite);
+            enemies.Add(enemy);
+            Mechanic.OnEnemySpawned(enemy);
         }
 
         GameObject AddSpawnMarker(Vector2 point)
@@ -501,6 +888,21 @@ namespace LuckyNumber
             return new Vector2(Player.Position.x > 0f ? -maxX : maxX, Player.Position.y > 0f ? -maxY : maxY);
         }
 
+        /// <summary>Somewhere free in the room for a prop, away from where the player starts.</summary>
+        public Vector2 PickOpenPoint()
+        {
+            float maxX = Room.HalfWidth - 2f;
+            float maxY = Room.HalfHeight - 2f;
+
+            for (int i = 0; i < SpawnAttempts; i++)
+            {
+                var candidate = new Vector2(Random.Range(-maxX, maxX), Random.Range(-maxY, maxY));
+                if (room.IsOpen(candidate) && Vector2.Distance(candidate, Room.PlayerStart) >= PropPlayerClearance)
+                    return candidate;
+            }
+            return Vector2.zero;
+        }
+
         /// <summary>Marks the ground near the player. Each seal stays put, then bursts.</summary>
         public void DropSeals()
         {
@@ -522,63 +924,416 @@ namespace LuckyNumber
 
             GameSound.Play(GameSound.BlastNormal);
             StartCoroutine(BlastRing(point, Curse, SealRadius));
-            if (Vector2.Distance(Player.Position, point) <= SealRadius) Player.TakeHit(point, "SEAL");
+            if (Vector2.Distance(Player.Position, point) <= SealRadius) Player.TakeHit(point, "cause.seal");
         }
 
-        IEnumerator FinishRoom(bool isBoss)
+        public void SlowEnemies(float seconds)
+        {
+            enemiesSlowUntil = Time.time + seconds;
+        }
+
+        /// <summary>A second, weaker explosion in the same spot.</summary>
+        public void EchoBlast(Vector2 center, int damage, float radius)
+        {
+            StartCoroutine(Echo(center, damage, radius));
+        }
+
+        IEnumerator Echo(Vector2 center, int damage, float radius)
+        {
+            yield return new WaitForSeconds(EchoSeconds);
+            if (Ended) yield break;
+
+            GameSound.Play(GameSound.BlastNormal);
+            ShowBlast(center, false, radius);
+            foreach (var enemy in EnemiesWithin(center, radius))
+                enemy.TakeDamage(damage, ((Vector2)enemy.transform.position - center).normalized);
+        }
+
+        /// <summary>Shows a line of text for a moment, unless something else takes the banner.</summary>
+        public void ShowNotice(string message, float seconds)
+        {
+            StartCoroutine(Notice(message, seconds));
+        }
+
+        IEnumerator Notice(string message, float seconds)
+        {
+            hud.ShowBanner(message);
+            yield return new WaitForSecondsRealtime(seconds);
+            hud.ShowBanner("");
+        }
+
+        void ClearRoom()
         {
             boss = null;
             hud.HideBoss();
             hud.SetRoomLabel(roomLabel);
             RemoveAllEnemies();
             ClearProjectiles();
-
-            bool finalRoom = isBoss && regionIndex == LevelRules.Journey.Length - 1;
-            GameSound.Play(GameSound.RoomClear);
-            if (isBoss && !finalRoom)
-            {
-                GameSound.Play(GameSound.MusicMenu);
-                Player.Heal(BossHeal);
-            }
-
-            bool hadPoints = meter.Total > 0;
             Player.ClearRoomState();
-            hud.ShowBanner(hadPoints ? "ROOM CLEAR\nYour total resets" : "ROOM CLEAR");
+        }
+
+        IEnumerator FinishRoom(NodeKind node)
+        {
+            ClearRoom();
+            GameSound.Play(GameSound.RoomClear);
+            AddScore(ScorePerRoom);
+            PayForRoom(node);
+
+            hud.ShowBanner(Loc.T("room.clear"));
             yield return new WaitForSeconds(ClearNoticeSeconds);
             hud.ShowBanner("");
 
-            if (!isBoss && roomIndex < UpgradeRooms) yield return ChooseUpgrade();
-
-            if (finalRoom) yield break;
+            yield return ChooseBlessing(node == NodeKind.Elite ? Rarity.Rare : Rarity.Common);
+            if (node == NodeKind.Elite) yield return ChooseCurio();
 
             room.OpenDoor();
             GameSound.Play(GameSound.DoorOpen);
-            hud.ShowBanner("The door is open");
+            hud.ShowBanner(Loc.T("room.door"));
             while (!room.IsAtExit(Player.Position)) yield return null;
             hud.ShowBanner("");
             yield return Fade(0f, 1f);
         }
 
-        IEnumerator ChooseUpgrade()
+        void PayForRoom(NodeKind node)
         {
-            var offered = Upgrade.Draw(taken, rng, UpgradeChoices);
-            bool picked = false;
+            int interest = Mathf.Min(MaxInterest, Mathf.RoundToInt(coins * Player.Stats.interest));
+            AddCoins((node == NodeKind.Elite ? CoinsPerEliteRoom : CoinsPerRoom) + Player.Stats.bonusRoomCoins + interest);
+        }
+
+        int BlessingCardCount => BlessingChoices + MetaProgress.FourthCard.Level;
+
+        /// <summary>Elites leave a curio behind, chosen from a small offer.</summary>
+        IEnumerator ChooseCurio()
+        {
+            var offered = new List<Upgrade>();
+            for (int i = 0; i < CurioChoices; i++)
+            {
+                Upgrade curio = deck.DrawCurio(offered);
+                if (curio != null) offered.Add(curio);
+            }
+            if (offered.Count == 0) yield break;
 
             choosing = true;
             Feel.Frozen = true;
-            GameSound.Play(GameSound.LootCoin);
-            hud.ShowChoices("CHOOSE A BLESSING", offered, index =>
-            {
-                GameSound.Play(GameSound.LootUpgrade);
-                taken.Add(offered[index]);
-                offered[index].Apply(Player);
-                hud.RefreshRules();
-                picked = true;
-            });
+            int picked = -1;
+            hud.ShowCards(Loc.T("curio.title"), Loc.T("curio.body"), offered.Select(DescribeBlessing).ToList(), null, index => picked = index);
+            while (picked < 0) yield return null;
 
-            while (!picked) yield return null;
+            GameSound.Play(GameSound.LootUpgrade);
+            TakeBlessing(offered[picked], true);
             Feel.Frozen = false;
             choosing = false;
+        }
+
+        IEnumerator ChooseBlessing(Rarity minimum)
+        {
+            choosing = true;
+            Feel.Frozen = true;
+            GameSound.Play(GameSound.LootCoin);
+
+            var offered = deck.Draw(BlessingCardCount, minimum);
+            while (offered.Count > 0)
+            {
+                string reroll = freeRerolls > 0 ? Loc.F("reward.reroll_free", freeRerolls) : Loc.F("reward.reroll", RerollCost);
+                int skipCoins = Mathf.RoundToInt(SkipCoins * Player.Stats.coinScale);
+                var extras = new[] { reroll, Loc.F("reward.skip", skipCoins) };
+
+                int picked = -1;
+                hud.ShowCards(Loc.T("reward.title"), Loc.F("hud.coins", coins), offered.Select(DescribeBlessing).ToList(), extras,
+                    index => picked = index);
+                while (picked < 0) yield return null;
+
+                if (picked < offered.Count)
+                {
+                    GameSound.Play(GameSound.LootUpgrade);
+                    TakeBlessing(offered[picked], true);
+                    break;
+                }
+
+                if (picked == offered.Count + 1)
+                {
+                    coins += skipCoins;
+                    break;
+                }
+
+                if (freeRerolls > 0) freeRerolls--;
+                else if (!SpendCoins(RerollCost))
+                {
+                    GameSound.Play(GameSound.UiDeny);
+                    continue;
+                }
+                offered = deck.Draw(BlessingCardCount, minimum);
+            }
+
+            Feel.Frozen = false;
+            choosing = false;
+        }
+
+        string DescribeBlessing(Upgrade upgrade)
+        {
+            return $"<size=24>{upgrade.Name}</size>\n<size=15><color={RarityColor(upgrade.Rarity)}>{Loc.T("rarity." + upgrade.Rarity.ToString().ToLowerInvariant())}</color>   " +
+                $"{SetLabel(upgrade)}</size>\n\n<size=20>{upgrade.Description}</size>";
+        }
+
+        string SetLabel(Upgrade upgrade)
+        {
+            if (upgrade.IsCurio) return "";
+            if (upgrade.Tag == "dice") return upgrade.TagName;
+
+            int count = deck.CountOf(upgrade.Tag);
+            return Loc.F("set.count", upgrade.TagName, count, BlessingDeck.NextSetSize(count));
+        }
+
+        static string RarityColor(Rarity rarity)
+        {
+            switch (rarity)
+            {
+                case Rarity.Rare: return "#6fb7ff";
+                case Rarity.Legendary: return "#ffc733";
+                case Rarity.Pact: return "#e0507a";
+                case Rarity.Curio: return "#7fe0c8";
+                default: return "#b9b4c6";
+            }
+        }
+
+        void TakeBlessing(Upgrade upgrade, bool announce)
+        {
+            upgrade.Apply(Player);
+            int tier = deck.Take(upgrade);
+            if (tier > 0)
+            {
+                Synergy.Apply(upgrade.Tag, tier, Player);
+                if (announce) ShowNotice(Loc.F("set.active", Loc.T((tier == 1 ? "set." : "set2.") + upgrade.Tag)), 2.5f);
+            }
+            hud.RefreshRules();
+        }
+
+        int Price(int amount)
+        {
+            float discount = 1f - HagglePerLevel * MetaProgress.Haggler.Level - Player.Stats.shopDiscount;
+            return Mathf.Max(1, Mathf.RoundToInt(amount * discount));
+        }
+
+        int PriceOf(Upgrade upgrade)
+        {
+            switch (upgrade.Rarity)
+            {
+                case Rarity.Rare: return Price(RarePrice);
+                case Rarity.Legendary: return Price(LegendaryPrice);
+                case Rarity.Pact: return Price(PactPrice);
+                case Rarity.Curio: return Price(CurioPrice);
+                default: return Price(CommonPrice);
+            }
+        }
+
+        int EnhancePriceOf(Upgrade upgrade)
+        {
+            return Price(upgrade.Rarity == Rarity.Common ? EnhanceCommonPrice : EnhanceRarePrice);
+        }
+
+        /// <summary>
+        /// A small stall before each fight, skipped when nothing could be afforded. The big one
+        /// before the boss always opens, stocks more, sells a curio and lets the player rest.
+        /// </summary>
+        IEnumerator VisitShop(bool big)
+        {
+            if (!big && coins < Price(HealPrice)) yield break;
+
+            choosing = true;
+            Feel.Frozen = true;
+            hud.SetFade(1f);
+
+            Player.Heal(Player.Stats.shopHeal + (big ? RestHeal : 0));
+
+            var stock = deck.Draw(big ? BigShopBlessings : ShopBlessings, Rarity.Common);
+            Upgrade curio = big ? deck.DrawCurio(stock) : null;
+            if (curio != null) stock.Add(curio);
+            bool healed = false;
+
+            while (true)
+            {
+                var cards = stock.Select(upgrade => $"{DescribeBlessing(upgrade)}\n\n<size=20><color=#e08a00>{Loc.F("shop.price", PriceOf(upgrade))}</color></size>").ToList();
+
+                int healChoice = healed ? -1 : stock.Count;
+                int enhanceChoice = deck.CanStillEnhance().Count > 0 ? stock.Count + (healed ? 0 : 1) : -1;
+                var extras = new List<string>();
+                if (!healed) extras.Add(Loc.F("shop.buy", Loc.T("shop.heal"), Price(HealPrice)));
+                if (enhanceChoice >= 0) extras.Add(Loc.T("shop.enhance"));
+                extras.Add(Loc.T("shop.leave"));
+
+                int picked = -1;
+                string title = Loc.T(big ? "shop.big_title" : "shop.title");
+                string body = big ? Loc.F("shop.big_body", coins, RestHeal) : Loc.F("shop.coins", coins);
+                hud.ShowCards(title, body, cards, extras, index => picked = index);
+                while (picked < 0) yield return null;
+
+                if (picked < stock.Count)
+                {
+                    Upgrade upgrade = stock[picked];
+                    if (SpendCoins(PriceOf(upgrade)))
+                    {
+                        GameSound.Play(GameSound.LootUpgrade);
+                        stock.RemoveAt(picked);
+                        TakeBlessing(upgrade, true);
+                    }
+                    else GameSound.Play(GameSound.UiDeny);
+                }
+                else if (picked == healChoice)
+                {
+                    if (SpendCoins(Price(HealPrice)))
+                    {
+                        healed = true;
+                        GameSound.Play(GameSound.LootCoin);
+                        Player.Heal(HealAmount);
+                    }
+                    else GameSound.Play(GameSound.UiDeny);
+                }
+                else if (picked == enhanceChoice) yield return EnhanceBlessing();
+                else break;
+            }
+
+            Feel.Frozen = false;
+            choosing = false;
+        }
+
+        /// <summary>Pays to apply a held blessing's effect a second time.</summary>
+        IEnumerator EnhanceBlessing()
+        {
+            List<Upgrade> held = deck.CanStillEnhance().Take(MaxEnhanceRows).ToList();
+            var labels = held.Select(upgrade => $"{upgrade.Name}  -  {upgrade.Description}  ({Loc.F("shop.price", EnhancePriceOf(upgrade))})").ToList();
+            labels.Add(Loc.T("menu.back"));
+
+            int picked = -1;
+            hud.ShowMenu(Loc.T("enhance.title"), Loc.F("enhance.body", coins), labels, index => picked = index, null, 0, true);
+            while (picked < 0) yield return null;
+
+            if (picked >= held.Count) yield break;
+
+            if (SpendCoins(EnhancePriceOf(held[picked])))
+            {
+                GameSound.Play(GameSound.LootUpgrade);
+                deck.Enhance(held[picked], Player);
+                hud.RefreshRules();
+            }
+            else GameSound.Play(GameSound.UiDeny);
+        }
+
+        /// <summary>The halfway rest: a free heal, then one strange offer.</summary>
+        IEnumerator VisitShrine()
+        {
+            choosing = true;
+            Feel.Frozen = true;
+            hud.SetFade(1f);
+            Player.Heal(RestHeal);
+
+            switch (rng.Next(5))
+            {
+                case 0: yield return DiceShrine(); break;
+                case 1: yield return OfferingShrine(); break;
+                case 2: yield return IdolShrine(); break;
+                case 3: yield return CurioShrine(); break;
+                default: yield return SpringShrine(); break;
+            }
+
+            Feel.Frozen = false;
+            choosing = false;
+        }
+
+        IEnumerator AskShrine(string body, string[] options, System.Action<int> onPick)
+        {
+            int picked = -1;
+            var cards = options.Select(option => $"<size=22>{option}</size>").ToList();
+            hud.ShowCards(Loc.T("event.title"), $"{Loc.F("event.rest", RestHeal)}\n{body}", cards, new[] { Loc.T("event.leave") }, index => picked = index);
+            while (picked < 0) yield return null;
+            if (picked < options.Length) onPick(picked);
+        }
+
+        IEnumerator DiceShrine()
+        {
+            return AskShrine(Loc.T("event.dice.body"), new[] { Loc.T("event.dice.yes") }, _ =>
+            {
+                if (rng.Next(2) == 0)
+                {
+                    GameSound.Play(GameSound.LootUpgrade);
+                    Player.RaiseMaxHp(DiceEventHp, DiceEventHp);
+                    ShowNotice(Loc.T("event.good"), 1.5f);
+                }
+                else
+                {
+                    GameSound.Play(GameSound.Curse);
+                    Player.LoseHealth(DiceEventHp);
+                    ShowNotice(Loc.T("event.bad"), 1.5f);
+                }
+            });
+        }
+
+        IEnumerator OfferingShrine()
+        {
+            Upgrade reward = null;
+            yield return AskShrine(Loc.T("event.box.body"), new[] { Loc.T("event.box.yes") }, _ =>
+            {
+                if (!SpendCoins(BoxCost))
+                {
+                    GameSound.Play(GameSound.UiDeny);
+                    return;
+                }
+                reward = deck.Draw(1, Rarity.Rare).FirstOrDefault();
+            });
+            if (reward != null) yield return ShowGift(reward);
+        }
+
+        IEnumerator IdolShrine()
+        {
+            Upgrade reward = null;
+            yield return AskShrine(Loc.T("event.idol.body"), new[] { Loc.T("event.idol.yes") }, _ =>
+            {
+                Player.RaiseMaxHp(-IdolHpCost, 0);
+                reward = deck.Draw(1, Rarity.Legendary).FirstOrDefault();
+            });
+            if (reward != null) yield return ShowGift(reward);
+        }
+
+        IEnumerator CurioShrine()
+        {
+            Upgrade reward = null;
+            yield return AskShrine(Loc.T("event.curio.body"), new[] { Loc.T("event.curio.yes") }, _ =>
+            {
+                Player.RaiseMaxHp(-1, 0);
+                reward = deck.DrawCurio(new List<Upgrade>());
+            });
+            if (reward != null) yield return ShowGift(reward);
+        }
+
+        IEnumerator SpringShrine()
+        {
+            return AskShrine(Loc.T("event.spring.body"), new[] { Loc.T("event.spring.heal"), Loc.T("event.spring.coins") }, index =>
+            {
+                GameSound.Play(GameSound.LootCoin);
+                if (index == 0) Player.Heal(Player.MaxHp);
+                else AddCoins(SpringCoins);
+            });
+        }
+
+        IEnumerator ShowGift(Upgrade reward)
+        {
+            int picked = -1;
+            hud.ShowCards(Loc.T("reward.title"), "", new List<string> { DescribeBlessing(reward) }, null, index => picked = index);
+            while (picked < 0) yield return null;
+
+            GameSound.Play(GameSound.LootUpgrade);
+            TakeBlessing(reward, true);
+        }
+
+        public void AddCoins(int amount)
+        {
+            coins += Mathf.RoundToInt(amount * Player.Stats.coinScale);
+        }
+
+        public bool SpendCoins(int amount)
+        {
+            if (coins < amount) return false;
+            coins -= amount;
+            return true;
         }
 
         void RemoveAllEnemies()
@@ -587,11 +1342,16 @@ namespace LuckyNumber
             enemies.Clear();
         }
 
+        public static void ClearEnemyShots()
+        {
+            foreach (var bullet in FindObjectsByType<EnemyBullet>()) Destroy(bullet.gameObject);
+        }
+
         static void ClearProjectiles()
         {
-            foreach (var bullet in FindObjectsByType<EnemyBullet>(FindObjectsSortMode.None)) Destroy(bullet.gameObject);
-            foreach (var die in FindObjectsByType<DieProjectile>(FindObjectsSortMode.None)) Destroy(die.gameObject);
-            foreach (var blast in FindObjectsByType<BlastProjectile>(FindObjectsSortMode.None)) Destroy(blast.gameObject);
+            ClearEnemyShots();
+            foreach (var die in FindObjectsByType<DieProjectile>()) Destroy(die.gameObject);
+            foreach (var blast in FindObjectsByType<BlastProjectile>()) Destroy(blast.gameObject);
         }
 
         IEnumerator Fade(float from, float to)
@@ -618,11 +1378,33 @@ namespace LuckyNumber
         public void OnEnemyDied(EnemyController enemy)
         {
             enemies.Remove(enemy);
+            AddCoins((enemy.IsElite ? CoinsPerElite : CoinsPerKill) + Player.Stats.killCoins);
+            AddScore(enemy.IsElite ? ScorePerElite : ScorePerKill);
+            Player.OnEnemyKilled();
         }
 
-        public void OnPlayerDied()
+        public void OnLuckyBlast()
+        {
+            AddScore(ScorePerLuckyBlast);
+        }
+
+        /// <summary>Only endless mode keeps score, and later levels are worth more.</summary>
+        void AddScore(int points)
+        {
+            if (endless) score += Mathf.RoundToInt(points * (1f + ScoreGrowthPerStage * stagesCleared));
+        }
+
+        /// <summary>A thief got away. It leaves, but pays nothing.</summary>
+        public void OnEnemyEscaped(EnemyController enemy)
+        {
+            enemies.Remove(enemy);
+        }
+
+        public void OnPlayerDied(string causeKey)
         {
             Ended = true;
+            killedBy = Loc.T(causeKey);
+            SaveGame.Clear();
             GameSound.Play(GameSound.PlayerDeath);
             GameSound.Play(GameSound.MusicDeath);
             StartCoroutine(ShowDefeat());
@@ -633,10 +1415,19 @@ namespace LuckyNumber
         {
             yield return new WaitForSecondsRealtime(DeathScreenDelaySeconds);
 
-            hud.ShowMenu("THE DICE RUN OUT", $"Your luck ended in the {region.regionName}.\n{RunSummary()}",
-                new[] { "NEW RUN", "LOAD LAST GAME", "MAIN MENU" }, index =>
+            int shards = EarnShards(stagesCleared * ShardsPerEndlessStage);
+            string summary = Loc.F("summary.killer", killedBy) + "\n" + RunSummary(shards);
+
+            if (endless)
+            {
+                bool record = SaveGame.RecordEndless(score, stagesCleared);
+                summary = $"{Loc.F("endless.result", score, stagesCleared)}\n{(record ? Loc.T("endless.record") : Loc.F("endless.best", SaveGame.BestScore))}\n{summary}";
+            }
+
+            hud.ShowSummary(Loc.T("defeat.title"), level.DefeatLine, summary,
+                new[] { Loc.T("menu.again"), Loc.T("menu.levels"), Loc.T("menu.main") }, index =>
                 {
-                    StartMode[] modes = { StartMode.NewGame, StartMode.LoadGame, StartMode.Menu };
+                    StartMode[] modes = { StartMode.Retry, StartMode.LevelSelect, StartMode.Menu };
                     Reload(modes[index]);
                 });
         }
@@ -646,22 +1437,72 @@ namespace LuckyNumber
             Ended = true;
             Won = true;
             SaveGame.Clear();
+            bool firstClear = !SaveGame.IsCleared(level);
+            SaveGame.MarkCleared(level);
             GameSound.Play(GameSound.MusicVictory);
 
-            hud.ShowMenu("THE BELL IS SILENT", $"{StoryEnding}\n{RunSummary()}", new[] { "PLAY AGAIN", "MAIN MENU" },
-                index => Reload(index == 0 ? StartMode.NewGame : StartMode.Menu));
+            int shards = EarnShards(ShardsForClear);
+
+            bool allCleared = LevelRules.Levels.All(SaveGame.IsCleared);
+            string title = Loc.T(allCleared ? "win.all_title" : "win.title");
+            string body = allCleared ? Loc.T("win.all_body") : level.Name;
+
+            AttackStyle learned = Enumerable.Range(0, AttackStyle.Count).Select(AttackStyle.Make)
+                .FirstOrDefault(known => known.TaughtBy == level.id);
+            if (firstClear && learned != null) body += "\n" + Loc.F("win.learned", learned.Name);
+
+            hud.ShowSummary(title, body, RunSummary(shards),
+                new[] { Loc.T("menu.levels"), Loc.T("menu.again"), Loc.T("menu.main") }, index =>
+                {
+                    StartMode[] modes = { StartMode.LevelSelect, StartMode.Retry, StartMode.Menu };
+                    Reload(modes[index]);
+                });
         }
 
-        string RunSummary()
+        int EarnShards(int bonus)
+        {
+            float earned = bonus + floorsCleared * ShardsPerFloor + elitesBeaten * ShardsPerElite;
+            int shards = Mathf.RoundToInt(earned * (1f + HoardPerLevel * MetaProgress.ShardHoard.Level));
+            MetaProgress.AddShards(shards);
+            return shards;
+        }
+
+        /// <summary>The end-of-run panel: how far, how it went, and what the build was.</summary>
+        string RunSummary(int shards)
         {
             int seconds = Mathf.RoundToInt(Time.realtimeSinceStartup - runStartedAt);
-            return $"Time {seconds / 60}:{seconds % 60:00}   Lucky blasts {Player.LuckyBlasts}   Busts {Player.Busts}";
+            string time = $"{seconds / 60}:{seconds % 60:00}";
+            string build = deck.Taken.Count == 0
+                ? Loc.T("summary.empty")
+                : string.Join(", ", deck.Taken.Select(upgrade => deck.IsEnhanced(upgrade) ? upgrade.Name + " +" : upgrade.Name));
+
+            return string.Join("\n", new[]
+            {
+                Loc.F("summary.level", level.Name, Mathf.Min(floor + 1, RunMap.FloorsIn(endless)), RunMap.FloorsIn(endless)),
+                Loc.F("summary.style", style.Name),
+                Loc.F("summary.damage", Player.DiceDamage, Player.BlastDamage),
+                Loc.F("summary.luck", Player.LuckyBlasts, Player.Busts, time),
+                "",
+                Loc.T("summary.build"),
+                build,
+                "",
+                $"<color=#ffc733>{Loc.F("summary.shards", shards)}</color>",
+            });
         }
 
-        static void Reload(StartMode mode)
+        void Reload(StartMode mode)
         {
             startMode = mode;
+            startLevel = levelIndex;
+            startStyle = styleIndex;
+            startEndless = endless;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        /// <summary>The ring of an explosion, with none of the screen effects of a blast.</summary>
+        public void ShowRing(Vector2 position, Color color, float radius)
+        {
+            StartCoroutine(BlastRing(position, color, radius));
         }
 
         public void ShowBlast(Vector2 position, bool lucky, float radius)

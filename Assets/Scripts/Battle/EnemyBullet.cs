@@ -27,7 +27,7 @@ namespace LuckyNumber
             var player = other.GetComponent<PlayerController>();
             if (player != null)
             {
-                player.TakeHit(transform.position, "BULLET");
+                player.TakeHit(transform.position, "cause.bullet");
                 Destroy(gameObject);
             }
             else if (other.attachedRigidbody == null)

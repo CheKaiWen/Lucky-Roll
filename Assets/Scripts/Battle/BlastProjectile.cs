@@ -60,13 +60,7 @@ namespace LuckyNumber
             game.Feel.HitStop(blast.IsLucky ? 0.12f : 0.05f);
             game.Feel.Shake(blast.IsLucky ? 1f : 0.45f);
             game.ShowBlast(center, blast.IsLucky, radius);
-            if (blast.IsLucky) thrower.OnLuckyBlast();
-
-            foreach (var enemy in game.EnemiesWithin(center, radius))
-            {
-                Vector2 offset = (Vector2)enemy.transform.position - center;
-                enemy.TakeDamage(blast.Damage + bonusDamage, offset.normalized);
-            }
+            thrower.LandBlast(game.EnemiesWithin(center, radius), center, blast, bonusDamage, radius);
             Destroy(gameObject);
         }
     }

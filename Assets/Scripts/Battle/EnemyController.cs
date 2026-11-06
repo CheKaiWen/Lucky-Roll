@@ -30,9 +30,25 @@ namespace LuckyNumber
         const float BossColliderRadius = 1.3f;
         const float BossMass = 1000f;
         const float SteerLookAhead = 1.2f;
+        const float EliteSize = 1.5f;
+        const float EliteSpeed = 1.25f;
+        const float FleeSpeed = 4.2f;
+        const float FleeSeconds = 6f;
+        const float DistractedReach = 0.5f;
+        const int StunnedDamageScale = 2;
+        const float CardTextHeight = 0.95f;
+        const float CardTextSize = 1.6f;
+        const float WedgeCheckSeconds = 0.8f;
+        const float WedgeDistance = 0.5f;
+        const float ApproachGapSeconds = 0.2f;
+        const float SidestepSeconds = 1.3f;
+        const float SidestepDegrees = 120f;
 
         static readonly Color FlashTint = new Color(3f, 3f, 3f);
         static readonly Color WindUpTint = new Color(1f, 0.55f, 0.55f);
+        static readonly Color EliteTint = new Color(1f, 0.85f, 0.45f);
+        static readonly Color StunTint = new Color(0.6f, 0.75f, 1f);
+        static readonly Color ThiefTint = new Color(0.75f, 0.5f, 1f);
         static readonly RaycastHit2D[] SteerHits = new RaycastHit2D[6];
 
         enum Stance { Moving, WindingUp, Lunging, Recovering }
@@ -48,17 +64,36 @@ namespace LuckyNumber
         float nextShotAt;
         float knockbackUntil;
         float flashUntil;
+        float stunUntil;
+        float distractedUntil;
+        float fleeUntil;
+        float nextWedgeCheckAt;
+        float lastApproachAt;
+        float sidestepUntil;
+        Vector2 lastCheckedAt;
+        Vector2 sidestep;
         Vector2 knockbackVelocity;
+        Vector2 distraction;
         Vector2 lungeDirection;
 
         public Collider2D Collider { get; private set; }
         public int Hp { get; private set; }
         public int MaxHp { get; private set; }
+        public int CardValue { get; private set; }
+        public int StolenTotal { get; private set; }
+        public bool IsElite { get; private set; }
+
+        /// <summary>While true, nothing can hurt this enemy.</summary>
+        public bool IsDeathless { get; set; }
+
         public bool IsBoss => kind == EnemyKind.Boss;
+        public bool IsChaser => kind == EnemyKind.Chaser;
+        public bool IsThief => StolenTotal > 0;
+        public bool IsStunned => Time.time < stunUntil;
 
         Vector2 ToPlayer => game.Player.Position - (Vector2)transform.position;
 
-        public static EnemyController Spawn(ArenaGame game, EnemyKind kind, LevelRules region, Vector2 position, int hp)
+        public static EnemyController Spawn(ArenaGame game, EnemyKind kind, LevelRules region, Vector2 position, int hp, bool elite)
         {
             string prefix = $"enemy/{region.id}_{kind.ToString().ToLowerInvariant()}";
             var enemyObject = new GameObject($"{region.id} {kind}");
@@ -68,6 +103,8 @@ namespace LuckyNumber
             enemy.game = game;
             enemy.kind = kind;
             enemy.Hp = enemy.MaxHp = hp;
+            enemy.IsElite = elite;
+            if (elite) enemyObject.transform.localScale = Vector3.one * EliteSize;
             enemy.frames = new[] { Art.Get(prefix + "_0"), Art.Get(prefix + "_1") };
             enemy.sprite = Greybox.AddSprite(enemyObject, enemy.frames[0], Color.white, 10);
             enemy.nextShotAt = Time.time + FirstShotDelaySeconds;
@@ -90,6 +127,17 @@ namespace LuckyNumber
 
         public void TakeDamage(int damage, Vector2 direction)
         {
+            // Several effects can land in one frame, before a killed enemy has gone.
+            if (Hp <= 0) return;
+
+            if (IsDeathless)
+            {
+                game.Feel.Popup((Vector2)transform.position + Vector2.up * 1.8f, Loc.T("koschei.deathless"), ArenaGame.Curse);
+                return;
+            }
+
+            if (IsStunned) damage *= StunnedDamageScale;
+
             Hp -= damage;
             GameSound.Play(Hp <= 0 ? GameSound.EnemyDeath : GameSound.EnemyHit);
             flashUntil = Time.time + FlashSeconds;
@@ -103,9 +151,40 @@ namespace LuckyNumber
 
             if (Hp <= 0)
             {
+                if (IsThief) game.Player.RecoverTotal(StolenTotal);
                 game.OnEnemyDied(this);
                 Destroy(gameObject);
             }
+        }
+
+        /// <summary>Holds a card, whose number is what hitting this enemy scores.</summary>
+        public void ShowCard(int value)
+        {
+            CardValue = value;
+            TextMesh text = Greybox.AddWorldText(transform, Vector3.up * CardTextHeight, CardTextSize, 40);
+            text.text = value.ToString();
+            text.color = ArenaGame.Gold;
+            Greybox.AddWorldOutline(text);
+        }
+
+        public void Stun(float seconds)
+        {
+            stunUntil = Time.time + seconds;
+        }
+
+        /// <summary>Runs off with the player's total until caught or out of sight.</summary>
+        public void StealAndFlee(int total)
+        {
+            StolenTotal = total;
+            fleeUntil = Time.time + FleeSeconds;
+            Enter(Stance.Moving, 0f);
+        }
+
+        public void Distract(Vector2 point, float seconds)
+        {
+            distraction = point;
+            distractedUntil = Time.time + seconds;
+            Enter(Stance.Moving, 0f);
         }
 
         void Update()
@@ -114,11 +193,23 @@ namespace LuckyNumber
 
             bool telegraphing = stance == Stance.WindingUp || (boss != null && boss.IsWindingUp);
             if (Time.time < flashUntil) sprite.color = FlashTint;
-            else sprite.color = telegraphing ? WindUpTint : Color.white;
+            else if (IsStunned) sprite.color = StunTint;
+            else if (IsThief) sprite.color = ThiefTint;
+            else if (telegraphing) sprite.color = WindUpTint;
+            else sprite.color = IsElite ? EliteTint : Color.white;
 
             if (game.Ended) return;
 
+            if (IsThief && Time.time >= fleeUntil)
+            {
+                game.OnEnemyEscaped(this);
+                Destroy(gameObject);
+                return;
+            }
+
             boss?.Tick();
+            if (IsStunned || IsThief || Time.time < distractedUntil) return;
+
             if (kind == EnemyKind.Chaser) TickChaser();
             if (kind == EnemyKind.Shooter) TickShooter();
         }
@@ -178,22 +269,67 @@ namespace LuckyNumber
                 return;
             }
 
-            if (game.Ended) body.linearVelocity = Vector2.zero;
+            if (game.Ended || IsStunned) body.linearVelocity = Vector2.zero;
             else body.linearVelocity = boss != null ? boss.Velocity : DesiredVelocity();
         }
 
         Vector2 DesiredVelocity()
         {
+            if (IsThief) return -ToPlayer.normalized * FleeSpeed;
+
+            if (Time.time < distractedUntil)
+            {
+                Vector2 toMarble = distraction - (Vector2)transform.position;
+                return toMarble.magnitude > DistractedReach ? toMarble.normalized * ChaserSpeed : Vector2.zero;
+            }
+
             if (stance == Stance.Lunging) return lungeDirection * LungeSpeed;
             if (stance != Stance.Moving) return Vector2.zero;
 
             Vector2 direction = ToPlayer.normalized;
-            if (kind == EnemyKind.Chaser) return SteerAroundBlocks(direction) * ChaserSpeed;
+            float pace = game.EnemySpeedScale * (IsElite ? EliteSpeed : 1f);
+            if (kind == EnemyKind.Chaser) return Approach(direction) * (ChaserSpeed * pace);
 
             float distance = ToPlayer.magnitude;
-            if (distance > ShooterPreferredDistance + ShooterDistanceTolerance) return SteerAroundBlocks(direction) * ShooterSpeed;
-            if (distance < ShooterPreferredDistance - ShooterDistanceTolerance) return -direction * ShooterSpeed;
+            if (distance > ShooterPreferredDistance + ShooterDistanceTolerance) return Approach(direction) * (ShooterSpeed * pace);
+            if (distance < ShooterPreferredDistance - ShooterDistanceTolerance) return -direction * (ShooterSpeed * pace);
             return Vector2.zero;
+        }
+
+        Vector2 Approach(Vector2 direction)
+        {
+            CheckIfWedged(direction);
+            return Time.time < sidestepUntil ? sidestep : SteerAroundBlocks(direction);
+        }
+
+        /// <summary>
+        /// Steering can pin an enemy in the corner between two obstacles, shuffling to and fro. If
+        /// it has got almost nowhere while trying to walk, it strikes off at an angle for a moment.
+        /// </summary>
+        void CheckIfWedged(Vector2 direction)
+        {
+            Vector2 here = transform.position;
+
+            // Standing still for a lunge or a stun says nothing about being stuck.
+            bool justStarted = Time.time - lastApproachAt > ApproachGapSeconds;
+            lastApproachAt = Time.time;
+            if (justStarted)
+            {
+                lastCheckedAt = here;
+                nextWedgeCheckAt = Time.time + WedgeCheckSeconds;
+                return;
+            }
+
+            if (Time.time < nextWedgeCheckAt) return;
+            nextWedgeCheckAt = Time.time + WedgeCheckSeconds;
+
+            bool wedged = Vector2.Distance(here, lastCheckedAt) < WedgeDistance;
+            lastCheckedAt = here;
+            if (!wedged) return;
+
+            float turn = Random.value < 0.5f ? SidestepDegrees : -SidestepDegrees;
+            sidestep = Quaternion.Euler(0f, 0f, turn) * direction;
+            sidestepUntil = Time.time + SidestepSeconds;
         }
 
         /// <summary>No pathfinding: if a block is straight ahead, walk along its face instead.</summary>
@@ -216,8 +352,16 @@ namespace LuckyNumber
             var player = collision.collider.GetComponent<PlayerController>();
             if (player == null) return;
 
-            if (IsBoss) player.TakeHit(transform.position, "BOSS");
-            else if (stance == Stance.Lunging) player.TakeHit(transform.position, "LUNGE");
+            if (IsBoss)
+            {
+                player.TakeHit(transform.position, "cause.boss");
+                return;
+            }
+            if (stance != Stance.Lunging) return;
+
+            Enter(Stance.Recovering, RecoverSeconds);
+            if (kind != EnemyKind.Chaser || !game.Mechanic.OnChaserHit(this))
+                player.TakeHit(transform.position, "cause.lunge");
         }
     }
 }

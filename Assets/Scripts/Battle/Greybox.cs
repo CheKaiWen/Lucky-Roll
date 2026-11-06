@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LuckyNumber
@@ -9,8 +10,14 @@ namespace LuckyNumber
 
         // Bundled because a WebGL build has no system font to fall back on for Chinese.
         const string FontResource = "Fonts/NotoSansSC-Regular";
+        const string ArabicFontResource = "Fonts/LuckyArabic";
+        const string TamilFontResource = "Fonts/LuckyTamil";
         const int WorldFontSize = 64;
         const float WorldCharacterSize = 0.06f;
+        const float WorldOutlineWidth = 0.05f;
+
+        static readonly Color WorldOutlineColor = new Color(0.05f, 0.04f, 0.09f);
+        static readonly Vector2[] WorldOutlineSides = { Vector2.left, Vector2.right, Vector2.up, Vector2.down };
 
         static Sprite circle;
         static Sprite square;
@@ -21,6 +28,13 @@ namespace LuckyNumber
         public static Sprite Square => square ? square : square = MakeSquare();
         public static Sprite Triangle => triangle ? triangle : triangle = MakeTriangle();
         public static Font Font => font ? font : font = Resources.Load<Font>(FontResource);
+
+        public static bool NeedsFont(Language language) => language == Language.Arabic || language == Language.Tamil;
+
+        public static bool HasFont(Language language)
+        {
+            return Resources.Load<Font>(language == Language.Arabic ? ArabicFontResource : TamilFontResource) != null;
+        }
 
         public static SpriteRenderer AddSprite(GameObject target, Sprite sprite, Color color, int sortingOrder)
         {
@@ -49,6 +63,24 @@ namespace LuckyNumber
             renderer.sharedMaterial = Font.material;
             renderer.sortingOrder = sortingOrder;
             return text;
+        }
+
+        /// <summary>
+        /// World text has no outline of its own, so this surrounds it with dark copies. It keeps
+        /// gold and white readable on the bright floors. Returns the copies, for text that changes.
+        /// </summary>
+        public static List<TextMesh> AddWorldOutline(TextMesh text)
+        {
+            var copies = new List<TextMesh>();
+            int order = text.GetComponent<MeshRenderer>().sortingOrder - 1;
+            foreach (Vector2 side in WorldOutlineSides)
+            {
+                TextMesh copy = AddWorldText(text.transform, side * WorldOutlineWidth, 1f, order);
+                copy.text = text.text;
+                copy.color = WorldOutlineColor;
+                copies.Add(copy);
+            }
+            return copies;
         }
 
         static Sprite MakeSquare()

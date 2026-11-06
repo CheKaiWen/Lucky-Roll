@@ -17,25 +17,14 @@ namespace LuckyNumber
         }
     }
 
-    public class RoomPlan
-    {
-        public readonly int layout;
-        public readonly Wave[] waves;
-
-        public RoomPlan(int layout, params Wave[] waves)
-        {
-            this.layout = layout;
-            this.waves = waves;
-        }
-    }
-
-    /// <summary>What the numbers mean in one region. Each region also picks its art by id.</summary>
+    /// <summary>
+    /// One standalone level: what the numbers mean there and how hard it is. Each level also picks
+    /// its art and its rule by id. The numbers are fiction inspired by some traditions.
+    /// </summary>
     [Serializable]
     public class LevelRules
     {
         public string id;
-        public string regionName;
-        public string bossName;
         public int bossHp;
         public int[] luckyNumbers;
         public int[] cursedNumbers;
@@ -43,76 +32,153 @@ namespace LuckyNumber
         public int luckyMultiplier = 3;
         /// <summary>Going over this total busts.</summary>
         public int bustLimit = 14;
+        /// <summary>The narrator's language, and the first language on the intro screen.</summary>
+        public Language language;
         public string combatMusic;
         public string footstepCue;
         public int chaserHp;
         public int shooterHp;
-        /// <summary>The normal rooms, in order. Each region teaches, then combines, then tests.</summary>
-        public RoomPlan[] rooms;
+        /// <summary>Extra enemies in every wave.</summary>
+        public int toughness;
+        /// <summary>The share of each wave that shoots.</summary>
+        public float shooterShare;
+        /// <summary>A blast on an even total deals half damage.</summary>
+        public bool evenBlastsAreWeak;
+        /// <summary>The cursed number changes during play instead of being fixed.</summary>
+        public bool cursedNumberMoves;
 
-        public static readonly LevelRules[] Journey = { Lantern(), Neon(), Temple() };
+        public string Name => Loc.T($"level.{id}.name");
+        public string BossName => Loc.T($"level.{id}.boss");
+        public string Twist => Loc.T($"level.{id}.twist");
+        public string DefeatLine => Loc.T("defeat." + id);
+        public string LuckyText => string.Join(", ", luckyNumbers);
+        public string CursedText => cursedNumberMoves ? MovingNumber : string.Join(", ", cursedNumbers);
+
+        const string MovingNumber = "?";
+
+        // In the order the player sees them: the list position plus one is the level number.
+        public static readonly LevelRules[] Levels = { Lantern(), Neon(), Temple(), Kampung(), Kolam(), Bazaar(), Winter() };
 
         static LevelRules Lantern() => new LevelRules
         {
             id = "china",
-            regionName = "LANTERN NIGHT MARKET",
-            bossName = "THE NIAN",
-            bossHp = 60,
+            bossHp = 225,
             luckyNumbers = new[] { 8, 18 },
             cursedNumbers = new[] { 4, 14 },
             bustLimit = 20,
+            language = Language.Chinese,
             combatMusic = GameSound.MusicChina,
             footstepCue = GameSound.FootstepStone,
             chaserHp = 8,
             shooterHp = 6,
-            rooms = new[]
-            {
-                new RoomPlan(Room.OpenLayout, new Wave(3, 0), new Wave(3, 1)),
-                new RoomPlan(Room.PillarsLayout, new Wave(3, 1), new Wave(4, 2)),
-                new RoomPlan(Room.CenterLayout, new Wave(4, 1), new Wave(4, 2), new Wave(5, 2)),
-            },
+            toughness = 0,
+            shooterShare = 0.2f,
         };
 
         static LevelRules Neon() => new LevelRules
         {
             id = "vegas",
-            regionName = "NEON CASINO",
-            bossName = "THE ONE-ARMED KING",
-            bossHp = 84,
+            bossHp = 300,
             luckyNumbers = new[] { 7, 21 },
             cursedNumbers = new[] { 13 },
             bustLimit = 21,
+            language = Language.English,
             combatMusic = GameSound.MusicVegas,
             footstepCue = GameSound.FootstepWood,
             chaserHp = 10,
             shooterHp = 8,
-            rooms = new[]
-            {
-                new RoomPlan(Room.SplitLayout, new Wave(4, 1), new Wave(4, 2)),
-                new RoomPlan(Room.CenterLayout, new Wave(4, 2), new Wave(3, 3), new Wave(5, 2)),
-                new RoomPlan(Room.PillarsLayout, new Wave(5, 2), new Wave(4, 3), new Wave(6, 3)),
-            },
+            toughness = 1,
+            shooterShare = 0.3f,
         };
 
-        // The bell needs 108 points of damage, one for each worldly desire the final toll clears.
+        // Four rounds of 108, one for each worldly desire the toll clears.
         static LevelRules Temple() => new LevelRules
         {
             id = "japan",
-            regionName = "MOUNTAIN TEMPLE",
-            bossName = "THE CURSED BELL",
-            bossHp = 108,
+            bossHp = 432,
             luckyNumbers = new[] { 7 },
             cursedNumbers = new[] { 4, 9 },
+            language = Language.Japanese,
             combatMusic = GameSound.MusicJapan,
             footstepCue = GameSound.FootstepWood,
             chaserHp = 12,
             shooterHp = 10,
-            rooms = new[]
-            {
-                new RoomPlan(Room.PillarsLayout, new Wave(4, 2), new Wave(5, 2)),
-                new RoomPlan(Room.SplitLayout, new Wave(4, 3), new Wave(5, 3), new Wave(3, 4)),
-                new RoomPlan(Room.CenterLayout, new Wave(5, 3), new Wave(6, 3), new Wave(6, 4)),
-            },
+            toughness = 2,
+            shooterShare = 0.35f,
+        };
+
+        // Four is lucky here, the reverse of level 1: empat sounds like dapat, to receive.
+        // Malay custom has no agreed unlucky number, so 13 stands in as the one many avoid.
+        static LevelRules Kampung() => new LevelRules
+        {
+            id = "malaysia",
+            bossHp = 390,
+            luckyNumbers = new[] { 4, 7 },
+            cursedNumbers = new[] { 13 },
+            bustLimit = 16,
+            language = Language.Malay,
+            combatMusic = GameSound.MusicChina,
+            footstepCue = GameSound.FootstepWood,
+            chaserHp = 12,
+            shooterHp = 10,
+            toughness = 3,
+            shooterShare = 0.3f,
+        };
+
+        // A gift of money ends in one, 101 and not 100, because a round sum feels finished. So the
+        // round totals are the bad ones and one more is lucky. The limit is the Vetala's 25 tales.
+        static LevelRules Kolam() => new LevelRules
+        {
+            id = "india",
+            bossHp = 501,
+            luckyNumbers = new[] { 11, 21 },
+            cursedNumbers = new[] { 10, 20 },
+            bustLimit = 25,
+            language = Language.Tamil,
+            combatMusic = GameSound.MusicChina,
+            footstepCue = GameSound.FootstepStone,
+            chaserHp = 14,
+            shooterHp = 12,
+            toughness = 3,
+            shooterShare = 0.3f,
+        };
+
+        // Five is the khamsa, the hand against the evil eye. No number is agreed to be unlucky in
+        // Arab custom, so the game makes the eye itself the danger: it stares at a new number.
+        static LevelRules Bazaar() => new LevelRules
+        {
+            id = "arabia",
+            bossHp = 555,
+            luckyNumbers = new[] { 5, 15 },
+            cursedNumbers = new int[0],
+            cursedNumberMoves = true,
+            bustLimit = 20,
+            language = Language.Arabic,
+            combatMusic = GameSound.MusicJapan,
+            footstepCue = GameSound.FootstepStone,
+            chaserHp = 14,
+            shooterHp = 12,
+            toughness = 4,
+            shooterShare = 0.35f,
+        };
+
+        // Odd numbers are for the living and even ones for funerals, 13 is the devil's dozen, and
+        // the fairy-tale land lies thrice nine kingdoms away, which is where the limit comes from.
+        static LevelRules Winter() => new LevelRules
+        {
+            id = "russia",
+            bossHp = 333,
+            luckyNumbers = new[] { 3, 9, 27 },
+            cursedNumbers = new[] { 13 },
+            evenBlastsAreWeak = true,
+            bustLimit = 27,
+            language = Language.Russian,
+            combatMusic = GameSound.MusicVegas,
+            footstepCue = GameSound.FootstepStone,
+            chaserHp = 16,
+            shooterHp = 14,
+            toughness = 4,
+            shooterShare = 0.3f,
         };
 
         public Fortune Judge(int total)

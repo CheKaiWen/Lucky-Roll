@@ -26,6 +26,7 @@ namespace LuckyNumber
         const float PaintedDoorHalfWidth = 2.4f;
         const float TileViewMargin = 2f;
         const float TileViewTopMargin = 3f;
+        const float PropSize = 0.9f;
         const float SpawnClearance = 1.5f;
         const char BlockMark = '#';
 
@@ -200,7 +201,7 @@ namespace LuckyNumber
             else
             {
                 BuildFloor(art, region);
-                BuildWallTiles(art);
+                BuildWallTiles(art, region);
                 BuildBlocks(Art.Get(art + "block"));
 
                 var doorObject = new GameObject("Door");
@@ -212,6 +213,27 @@ namespace LuckyNumber
 
             doorBlocker = AddCollider(new Vector2(0f, HalfHeight + 0.5f), new Vector2(doorHalfWidth * 2f, 1f));
             AddCollider(new Vector2(0f, HalfHeight + 1.5f), new Vector2(doorHalfWidth * 2f, 1f));
+        }
+
+        /// <summary>Adds something solid that reacts to dice. It goes when the room does.</summary>
+        public RoomProp AddProp(Sprite sprite, Vector2 position)
+        {
+            var prop = new GameObject("Prop");
+            prop.transform.SetParent(root.transform);
+            prop.transform.position = position;
+            Greybox.AddSprite(prop, sprite, Color.white, 6);
+            prop.AddComponent<BoxCollider2D>().size = Vector2.one * PropSize;
+            return prop.AddComponent<RoomProp>();
+        }
+
+        /// <summary>Adds something flat that the player walks over. It goes when the room does.</summary>
+        public GameObject AddDecal(Sprite sprite, Vector2 position)
+        {
+            var decal = new GameObject("Decal");
+            decal.transform.SetParent(root.transform);
+            decal.transform.position = position;
+            Greybox.AddSprite(decal, sprite, Color.white, 2);
+            return decal;
         }
 
         public void OpenDoor()
@@ -316,7 +338,7 @@ namespace LuckyNumber
         {
             Sprite[] floors = { Art.Get(art + "floor_0"), Art.Get(art + "floor_1") };
             Sprite decor = Art.Get(art + "decor");
-            bool decorOnFloor = region.id == "japan";
+            bool decorOnFloor = region.id == "japan" || IsGroundDecor(region);
 
             for (int row = 0; row < Rows; row++)
             {
@@ -329,7 +351,10 @@ namespace LuckyNumber
             }
         }
 
-        void BuildWallTiles(string art)
+        /// <summary>Some regions' decoration lies on the ground and would look wrong on a wall.</summary>
+        static bool IsGroundDecor(LevelRules region) => region.id == "india" || region.id == "arabia" || region.id == "russia";
+
+        void BuildWallTiles(string art, LevelRules region)
         {
             Sprite wall = Art.Get(art + "wall");
             Sprite decor = Art.Get(art + "decor");
@@ -341,7 +366,7 @@ namespace LuckyNumber
                 if (!doorway)
                 {
                     AddTile(new Vector2(x, HalfHeight + 0.5f), wall, 1);
-                    if (column % 4 == 1) AddTile(new Vector2(x, HalfHeight + 0.5f), decor, 2);
+                    if (column % 4 == 1 && !IsGroundDecor(region)) AddTile(new Vector2(x, HalfHeight + 0.5f), decor, 2);
                 }
                 AddTile(new Vector2(x, -HalfHeight - 0.5f), wall, 1);
             }

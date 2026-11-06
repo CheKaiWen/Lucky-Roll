@@ -20,6 +20,7 @@ namespace LuckyNumber
         public const string LootCoin = "loot_coin";
         public const string LootUpgrade = "loot_upgrade";
         public const string UiClick = "ui_click";
+        public const string UiHover = "ui_hover";
         public const string UiBack = "ui_back";
         public const string UiDeny = "ui_deny";
         public const string EnemyHit = "enemy_hit";
@@ -46,9 +47,7 @@ namespace LuckyNumber
 
         static LuckyAudioPlayer player;
         static AudioSource accentSource;
-
-        /// <summary>The player, for Codex's button feedback component.</summary>
-        public static LuckyAudioPlayer Player => player;
+        static AudioSource voiceSource;
 
         public static void Init(GameObject host, GameAudioLibrary library)
         {
@@ -56,11 +55,29 @@ namespace LuckyNumber
             player.library = library;
             accentSource = host.AddComponent<AudioSource>();
             accentSource.playOnAwake = false;
+            voiceSource = host.AddComponent<AudioSource>();
+            voiceSource.playOnAwake = false;
         }
 
         public static void Play(string cue)
         {
             player.PlayCue(cue);
+        }
+
+        public static void StopMusic()
+        {
+            player.StopMusic();
+        }
+
+        public static void PlayVoice(AudioClip clip)
+        {
+            voiceSource.clip = clip;
+            voiceSource.Play();
+        }
+
+        public static void StopVoice()
+        {
+            voiceSource.Stop();
         }
 
         /// <summary>

@@ -10,7 +10,11 @@ TrueTypeFontImporter:
   includeFontData: 1
   fontNames:
   - Noto Sans SC
-  fallbackFontReferences: []
+  - Lucky Arabic
+  - Lucky Tamil
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: cad1dd607a8b4745b5c4edbfc6e6c335, type: 3}
+  - {fileID: 12800000, guid: 75226daddf91487bb28fdf0073522329, type: 3}
   customCharacters: 
   fontRenderingMode: 0
   ascentCalculationMode: 1

@@ -72,8 +72,9 @@ namespace LuckyNumber
         public void Popup(Vector2 position, string message, Color color)
         {
             var text = Greybox.AddWorldText(null, position, WorldTextScale, 100);
-            text.text = message;
+            text.text = ScriptText.ForOneLine(message);
             text.color = color;
+            Greybox.AddWorldOutline(text);
             text.gameObject.AddComponent<PopupMotion>();
             Destroy(text.gameObject, PopupSeconds);
         }
