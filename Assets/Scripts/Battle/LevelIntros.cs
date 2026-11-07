@@ -447,16 +447,7 @@ namespace LuckyNumber
             string lucky = level.LuckyText;
             string cursed = level.CursedText;
             string twist = $"level.{level.id}.twist";
-            switch (language)
-            {
-                case Language.Chinese: return $"幸运数字 {lucky}    诅咒数字 {cursed}    超过 {level.bustLimit} 就爆\n{Loc.In(language, twist)}";
-                case Language.Malay: return $"Nombor bertuah {lucky}    Nombor sial {cursed}    Lebih {level.bustLimit} meletup\n{Loc.In(language, twist)}";
-                case Language.Japanese: return $"幸運の数字 {lucky}    呪いの数字 {cursed}    {level.bustLimit} を超えると破裂\n{Loc.In(language, twist)}";
-                case Language.Russian: return $"Счастливые числа {lucky}    Проклятые {cursed}    Перебор после {level.bustLimit}\n{Loc.In(language, twist)}";
-                case Language.Arabic: return $"أرقام الحظ {lucky}    أرقام اللعنة {cursed}    التجاوز بعد {level.bustLimit}\n{Loc.In(language, twist)}";
-                case Language.Tamil: return $"அதிர்ஷ்ட எண்கள் {lucky}    சாப எண்கள் {cursed}    {level.bustLimit} தாண்டினால் சிதறல்\n{Loc.In(language, twist)}";
-                default: return $"Lucky {lucky}    Cursed {cursed}    Bust over {level.bustLimit}\n{Loc.In(language, twist)}";
-            }
+            return $":lucky: {lucky}    :cursed: {cursed}    :bust: > {level.bustLimit}\n{Loc.In(language, twist)}";
         }
     }
 }

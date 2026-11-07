@@ -22,6 +22,8 @@ namespace LuckyNumber
         const int ThreeWaveDepth = 3;
         const int LayoutCount = 4;
         const int MaxWaveSize = 14;
+        const int FirstSpecialDepth = 1;
+        const int SecondSpecialDepth = 6;
 
         public static int FloorsIn(bool endless) => endless ? EndlessFloors : Floors;
 
@@ -54,7 +56,8 @@ namespace LuckyNumber
             {
                 int size = Math.Min(MaxWaveSize, 3 + level.toughness + depth / 2 + i + rng.Next(2));
                 int shooters = (int)Math.Round(size * level.shooterShare);
-                waves[i] = new Wave(size - shooters, shooters);
+                int specials = depth >= SecondSpecialDepth ? 2 : depth >= FirstSpecialDepth ? 1 : 0;
+                waves[i] = new Wave(size - shooters, shooters, specials);
             }
             return waves;
         }

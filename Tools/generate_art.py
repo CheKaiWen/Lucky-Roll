@@ -24,7 +24,7 @@ class Pixels:
 
     def set(self, x, y, color):
         if 0 <= x < self.w and 0 <= y < self.h:
-            self.grid[y][x] = rgba(color)
+            self.grid[y][x] = color if isinstance(color, tuple) else rgba(color)
 
     def rect(self, x0, y0, x1, y1, color):
         for y in range(y0, y1 + 1):
@@ -763,7 +763,663 @@ def prop_doll():
     return p.outlined()
 
 
+# --- Special enemies ------------------------------------------------------------------------
+
+
+def gold_ingot(frame):
+    """A yuanbao, the old boat-shaped gold ingot."""
+    p = Pixels(16, 16)
+    y = frame
+    p.rect(1, y + 7, 14, y + 9, "#f2c14e")
+    p.rect(2, y + 10, 13, y + 11, "#d9a02e")
+    p.rect(4, y + 12, 11, y + 12, "#b8831f")
+    p.ellipse(7.5, y + 6, 3, 3, "#ffe066")
+    p.rect(1, y + 6, 2, y + 7, "#ffe066")
+    p.rect(13, y + 6, 14, y + 7, "#ffe066")
+    eyes(p, 5, 9, y + 8)
+    return p.outlined()
+
+
+def joker(frame):
+    p = Pixels(16, 16)
+    p.rect(3, 2, 12, 15, "#f7f3ea")
+    y = frame
+    p.rect(4, 5 + y, 11, 6 + y, "#7f3fb0")
+    p.rect(3, 3 + y, 5, 5 + y, "#d62f4b")
+    p.rect(10, 3 + y, 12, 5 + y, "#2f8a4c")
+    p.set(3, 2 + y, "#ffd24e")
+    p.set(12, 2 + y, "#ffd24e")
+    p.ellipse(7.5, 9 + y, 3, 2, "#f0c39a")
+    p.set(6, 9 + y, "#1a1423")
+    p.set(9, 9 + y, "#1a1423")
+    p.rect(6, 11 + y, 9, 11 + y, "#d62f4b")
+    return p.outlined()
+
+
+def stone_guardian(frame):
+    """A stone komainu, a temple's guardian lion-dog."""
+    p = Pixels(16, 16)
+    y = frame
+    p.rect(3, y + 6, 12, 13, "#8e8e96")
+    p.rect(3, y + 6, 12, y + 7, "#a8a8b0")
+    p.ellipse(7.5, y + 4, 4, 3, "#a8a8b0")
+    p.rect(2, y + 2, 4, y + 4, "#8e8e96")
+    p.rect(11, y + 2, 13, y + 4, "#8e8e96")
+    p.rect(5, y + 4, 6, y + 4, "#1a1423")
+    p.rect(9, y + 4, 10, y + 4, "#1a1423")
+    p.rect(6, y + 6, 9, y + 6, "#5e5e66")
+    p.rect(3, 14, 5, 15, "#6e6e76")
+    p.rect(10, 14, 12, 15, "#6e6e76")
+    p.set(5, y + 10, "#5e5e66")
+    p.set(10, y + 9, "#5e5e66")
+    return p.outlined()
+
+
+def kancil(frame):
+    """Sang Kancil, the little mouse-deer of Malay tales."""
+    p = Pixels(16, 16)
+    y = frame
+    p.rect(3, y + 7, 10, y + 10, "#b8824e")
+    p.rect(3, y + 10, 10, y + 10, "#e8d0a8")
+    p.rect(10, y + 4, 13, y + 7, "#b8824e")
+    p.rect(13, y + 6, 14, y + 6, "#3a2a22")
+    p.set(12, y + 5, "#1a1423")
+    p.rect(10, y + 2, 11, y + 3, "#8e6036")
+    p.set(2, y + 7, "#f2eee6")
+    legs = (4, 9) if frame == 0 else (5, 8)
+    for x in legs:
+        p.rect(x, y + 11, x, 15, "#8e6036")
+        p.rect(x + 1, y + 11, x + 1, 15, "#8e6036")
+    return p.outlined()
+
+
+def temple_monkey(frame):
+    p = Pixels(16, 16)
+    y = frame
+    p.ellipse(7.5, y + 5, 4, 4, "#8e6a4a")
+    p.ellipse(7.5, y + 6, 3, 2, "#e0bd9a")
+    p.rect(2, y + 4, 3, y + 6, "#8e6a4a")
+    p.rect(12, y + 4, 13, y + 6, "#8e6a4a")
+    p.set(6, y + 5, "#1a1423")
+    p.set(9, y + 5, "#1a1423")
+    p.rect(5, y + 9, 10, 13, "#8e6a4a")
+    p.rect(3, y + 9, 4, y + 12, "#7a5a3e")
+    p.rect(11, y + 9, 12, y + 12, "#7a5a3e")
+    p.rect(5, 14, 6, 15, "#7a5a3e")
+    p.rect(9, 14, 10, 15, "#7a5a3e")
+    p.rect(12, 12, 14, 12, "#7a5a3e")
+    p.rect(14, 10 + frame, 14, 12, "#7a5a3e")
+    return p.outlined()
+
+
+def mirage(frame):
+    """A shimmering figure in the heat, more shape than body."""
+    p = Pixels(16, 16)
+    shift = frame
+    colors = ("#f2c14e", "#e89a4a", "#c8704a", "#8e5aa8")
+    p.ellipse(7.5, 4, 3, 3, colors[0])
+    for row in range(7, 15):
+        half = 2 + row // 3
+        offset = shift if row % 2 else -shift
+        p.rect(8 - half + offset, row, 7 + half + offset, row, colors[(row - 7) // 3 + 1 if row < 13 else 3])
+    p.rect(6, 4, 6, 4, "#1a1423")
+    p.rect(9, 4, 9, 4, "#1a1423")
+    return p.outlined()
+
+
+def nesting_doll(frame):
+    p = Pixels(16, 16)
+    y = frame
+    p.ellipse(7.5, y + 5, 4, 4, "#c8323a")
+    p.ellipse(7.5, y + 5, 2, 2, "#f0c39a")
+    p.set(6, y + 5, "#1a1423")
+    p.set(9, y + 5, "#1a1423")
+    p.rect(3, y + 8, 12, 15, "#c8323a")
+    p.rect(3, y + 10, 12, y + 10, "#f2c14e")
+    p.ellipse(7.5, 13, 2, 1, "#f2eee6")
+    p.set(7, 13, "#2f6b3a")
+    return p.outlined()
+
+
+def prop_jar():
+    p = Pixels(16, 16)
+    p.ellipse(7.5, 9, 5, 5, "#b8784a")
+    p.rect(5, 1, 10, 3, "#a0643c")
+    p.rect(4, 1, 11, 1, "#d09868")
+    p.rect(3, 8, 12, 8, "#d09868")
+    p.rect(4, 11, 11, 11, "#2f6f9a")
+    p.rect(5, 14, 10, 15, "#8e5230")
+    return p.outlined()
+
+
+# --- Icons: order matches Icons.Names in Icons.cs ---------------------------------------------
+
+
+def icon_coin(p):
+    """An old round coin with a square hole."""
+    p.ellipse(7.5, 7.5, 7, 7, "#c9963e")
+    p.ellipse(7.5, 7.5, 6, 6, "#f2c14e")
+    p.rect(3, 3, 5, 4, "#ffe066")
+    p.rect(5, 5, 10, 10, "#c9963e")
+    p.rect(6, 6, 9, 9, "#6e4a1e")
+
+
+def icon_shard(p):
+    for row, half in enumerate((1, 3, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 1)):
+        p.rect(8 - half, 1 + row, 7 + half, 1 + row, "#6fd8e8")
+    p.rect(5, 3, 7, 6, "#d8f7fa")
+    p.rect(8, 5, 11, 8, "#3fa8c8")
+
+
+def icon_heart(p):
+    p.rect(2, 3, 6, 8, "#e8434f")
+    p.rect(9, 3, 13, 8, "#e8434f")
+    p.rect(1, 4, 14, 7, "#e8434f")
+    for row in range(6):
+        p.rect(2 + row, 8 + row, 13 - row, 8 + row, "#e8434f")
+    p.rect(3, 4, 5, 5, "#ffb0b0")
+
+
+def icon_lucky(p):
+    """A four-leaf clover."""
+    for x, y in ((4, 4), (11, 4), (4, 10), (11, 10)):
+        p.ellipse(x, y, 3, 3, "#4cc46a")
+        p.ellipse(x, y, 1, 1, "#a8f0b8")
+    p.rect(7, 6, 8, 9, "#2f8a4c")
+    p.rect(8, 10, 9, 15, "#2f8a4c")
+
+
+def icon_cursed(p):
+    """A purple skull."""
+    p.ellipse(7.5, 6, 6, 5, "#b07be8")
+    p.rect(4, 10, 11, 13, "#b07be8")
+    p.rect(4, 5, 6, 8, "#2b1a3e")
+    p.rect(9, 5, 11, 8, "#2b1a3e")
+    p.rect(7, 9, 8, 10, "#2b1a3e")
+    for x in (5, 7, 9):
+        p.rect(x, 12, x, 13, "#2b1a3e")
+
+
+def icon_bust(p):
+    """A burst that says too much."""
+    for x, y in ((7, 0), (8, 15), (0, 7), (15, 8), (2, 2), (13, 13), (13, 2), (2, 13)):
+        p.rect(min(x, 15 - x), min(y, 15 - y), max(x, 15 - x), max(y, 15 - y), "#e8434f") if False else None
+    p.ellipse(7.5, 7.5, 5, 5, "#e8434f")
+    for i in range(8):
+        p.rect(7 - 0, i, 8, i, "#e8434f")
+        p.rect(i, 7, i, 8, "#e8434f")
+        p.rect(7, 15 - i, 8, 15 - i, "#e8434f")
+        p.rect(15 - i, 7, 15 - i, 8, "#e8434f")
+        p.rect(i + 1, i + 1, i + 2, i + 2, "#e8434f")
+        p.rect(14 - i, i + 1, 13 - i + 1, i + 2, "#e8434f")
+        p.rect(i + 1, 14 - i, i + 2, 14 - i, "#e8434f")
+        p.rect(14 - i, 14 - i, 14 - i, 14 - i, "#e8434f")
+    p.ellipse(7.5, 7.5, 3, 3, "#ff9a2e")
+    p.ellipse(7.5, 7.5, 1, 1, "#ffe066")
+
+
+def icon_blast(p):
+    p.ellipse(7.5, 9, 5, 5, "#3a3248")
+    p.ellipse(6, 7, 1, 1, "#7a7288")
+    p.rect(9, 2, 10, 4, "#c9a26a")
+    p.rect(11, 1, 12, 1, "#ff9a2e")
+    p.rect(12, 0, 13, 2, "#ffe066")
+
+
+def icon_die(p):
+    p.rect(2, 2, 13, 13, "#f7f3ea")
+    p.rect(2, 13, 13, 13, "#cfc8ba")
+    for x, y in ((4, 4), (10, 4), (7, 7), (4, 10), (10, 10)):
+        p.rect(x, y, x + 1, y + 1, "#1a1423")
+
+
+def icon_shop(p):
+    """A market stall under a striped awning."""
+    for x in range(1, 15):
+        color = "#d62f4b" if (x - 1) // 3 % 2 == 0 else "#f7f3ea"
+        p.rect(x, 2, x, 6, color)
+    p.rect(1, 7, 14, 7, "#8e1f2c")
+    p.rect(2, 8, 2, 14, "#8a5e3c")
+    p.rect(13, 8, 13, 14, "#8a5e3c")
+    p.rect(2, 11, 13, 14, "#b8824e")
+    p.rect(2, 11, 13, 11, "#e8c26a")
+    p.rect(6, 9, 9, 10, "#f2c14e")
+
+
+def icon_shrine(p):
+    p.rect(1, 2, 14, 3, "#c8323a")
+    p.rect(3, 5, 12, 5, "#c8323a")
+    p.rect(3, 2, 4, 14, "#c8323a")
+    p.rect(11, 2, 12, 14, "#c8323a")
+    p.rect(1, 2, 14, 2, "#3a2a22")
+    p.ellipse(7.5, 10, 2, 2, "#ffe066")
+
+
+def icon_enhance(p):
+    for row, half in enumerate((1, 2, 3, 4, 5)):
+        p.rect(8 - half, 2 + row, 7 + half, 2 + row, "#4cc46a")
+    p.rect(6, 7, 9, 13, "#4cc46a")
+    p.rect(2, 13, 3, 14, "#ffe066")
+    p.rect(12, 11, 13, 12, "#ffe066")
+
+
+def icon_leave(p):
+    p.rect(2, 1, 9, 14, "#8a5e3c")
+    p.rect(3, 2, 8, 14, "#3a2a22")
+    p.rect(7, 7, 7, 8, "#ffe066")
+    p.rect(9, 7, 13, 8, "#f7f3ea")
+    p.rect(12, 5, 12, 10, "#f7f3ea")
+    p.rect(13, 6, 13, 9, "#f7f3ea")
+    p.rect(14, 7, 14, 8, "#f7f3ea")
+
+
+def icon_reroll(p):
+    """Two arrows chasing each other round."""
+    for x, y in ((3, 2), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 1), (2, 3), (2, 4), (1, 5), (1, 6), (1, 7)):
+        p.rect(x, y, x + 1, y + 1, "#7fd0ff")
+    for x, y in ((12, 12), (11, 13), (10, 13), (9, 13), (8, 13), (7, 13), (6, 13), (13, 11), (13, 10), (14, 9), (14, 8), (14, 7)):
+        p.rect(x - 1, y - 1, x, y, "#7fd0ff")
+    p.rect(9, 0, 10, 4, "#f7f3ea")
+    p.rect(11, 1, 11, 3, "#f7f3ea")
+    p.rect(12, 2, 12, 2, "#f7f3ea")
+    p.rect(5, 11, 6, 15, "#f7f3ea")
+    p.rect(4, 12, 4, 14, "#f7f3ea")
+    p.rect(3, 13, 3, 13, "#f7f3ea")
+
+
+def icon_skip(p):
+    for x in (2, 8):
+        for row, half in enumerate((1, 2, 3, 4, 4, 3, 2, 1)):
+            p.rect(x, 4 + row, x + half, 4 + row, "#f7f3ea")
+    p.rect(13, 4, 14, 11, "#f7f3ea")
+
+
+def icon_score(p):
+    p.rect(4, 1, 11, 7, "#f2c14e")
+    p.rect(1, 2, 3, 2, "#c9963e")
+    p.rect(1, 2, 1, 5, "#c9963e")
+    p.rect(12, 2, 14, 2, "#c9963e")
+    p.rect(14, 2, 14, 5, "#c9963e")
+    p.ellipse(7.5, 7, 3, 3, "#f2c14e")
+    p.rect(7, 10, 8, 12, "#c9963e")
+    p.rect(4, 13, 11, 14, "#8a5e3c")
+    p.rect(5, 2, 6, 5, "#ffe066")
+
+
+def icon_time(p):
+    p.ellipse(7.5, 7.5, 6, 6, "#f7f3ea")
+    p.ellipse(7.5, 7.5, 5, 5, "#3a3248")
+    p.rect(7, 3, 8, 8, "#f7f3ea")
+    p.rect(8, 7, 11, 8, "#f7f3ea")
+
+
+def icon_ticket(p):
+    p.rect(1, 4, 14, 11, "#e8d8a8")
+    p.rect(1, 7, 1, 8, (0, 0, 0, 0))
+    p.rect(14, 7, 14, 8, (0, 0, 0, 0))
+    for y in (6, 8, 10):
+        p.rect(4, y - 1, 9, y - 1, "#8a7248")
+    for y in range(4, 12, 2):
+        p.set(11, y, "#8a7248")
+
+
+def icon_eye(p):
+    p.ellipse(7.5, 7.5, 7, 7, "#1f4fa8")
+    p.ellipse(7.5, 7.5, 5, 5, "#f2eee6")
+    p.ellipse(7.5, 7.5, 3, 3, "#59a8e8")
+    p.ellipse(7.5, 7.5, 1, 1, "#1a1423")
+
+
+def icon_boss(p):
+    icon_cursed(p)
+    p.rect(3, 0, 12, 2, "#f2c14e")
+    for x in (3, 7, 12):
+        p.set(x, 0, "#ffe066")
+    for y in range(3, 3):
+        pass
+    p.rect(4, 5, 6, 8, "#7a1a2a")
+    p.rect(9, 5, 11, 8, "#7a1a2a")
+
+
+def icon_check(p):
+    for i in range(4):
+        p.rect(2 + i, 8 + i, 3 + i, 9 + i, "#4cc46a")
+    for i in range(8):
+        p.rect(6 + i, 11 - i, 7 + i, 12 - i, "#4cc46a")
+
+
+def icon_sig_traveller(p):
+    """A compass."""
+    p.ellipse(7.5, 7.5, 7, 7, "#c9963e")
+    p.ellipse(7.5, 7.5, 5, 5, "#f7f3ea")
+    for i in range(5):
+        p.rect(7, 3 + i, 8, 3 + i, "#d62f4b")
+        p.rect(7, 8 + i, 8, 8 + i, "#3a3248")
+    p.rect(5, 7, 10, 8, "#3a3248")
+    p.rect(7, 7, 8, 8, "#ffe066")
+
+
+def icon_sig_firecracker(p):
+    for y, x in ((3, 3), (7, 7), (11, 3)):
+        p.rect(x, y, x + 7, y + 2, "#d62f4b")
+        p.rect(x, y, x + 1, y + 2, "#f2c14e")
+        p.rect(x + 6, y, x + 7, y + 2, "#f2c14e")
+    p.rect(1, 1, 2, 2, "#ffe066")
+    p.rect(13, 13, 14, 14, "#ff9a2e")
+
+
+def icon_sig_highroller(p):
+    for y, color in ((11, "#d62f4b"), (8, "#f7f3ea"), (5, "#2f6fb0"), (2, "#2f8a4c")):
+        p.rect(3, y, 12, y + 2, color)
+        p.rect(3, y + 2, 12, y + 2, "#1a1423")
+        p.rect(6, y, 9, y + 1, "#f2c14e")
+
+
+def icon_sig_iaido(p):
+    for i in range(11):
+        p.rect(3 + i, 12 - i, 4 + i, 13 - i, "#dfe6ee")
+    p.rect(2, 12, 5, 13, "#3a2a22")
+    p.rect(1, 14, 3, 14, "#c8323a")
+    p.rect(4, 10, 7, 11, "#c9a26a")
+
+
+def icon_sig_marble(p):
+    p.ellipse(7.5, 7.5, 6, 6, "#2f8ac8")
+    p.ellipse(9, 9, 3, 3, "#6fd8e8")
+    p.ellipse(5, 5, 1, 1, "#ffffff")
+
+
+def icon_sig_chakram(p):
+    p.ellipse(7.5, 7.5, 7, 7, "#f2c14e")
+    p.ellipse(7.5, 7.5, 4, 4, (0, 0, 0, 0))
+    p.ellipse(7.5, 7.5, 6, 6, "#c9963e")
+    p.ellipse(7.5, 7.5, 4, 4, (0, 0, 0, 0))
+    for x, y in ((7, 0), (7, 14), (0, 7), (14, 7)):
+        p.rect(x, y, x + 1, y + 1, "#ffe066")
+
+
+def icon_sig_khamsa(p):
+    """A raised open hand with an eye in the palm."""
+    for x, top in ((4, 2), (7, 1), (10, 2)):
+        p.rect(x, top, x + 1, 8, "#59a8e8")
+    p.rect(1, 7, 2, 10, "#59a8e8")
+    p.rect(13, 7, 14, 10, "#59a8e8")
+    p.rect(3, 8, 12, 12, "#59a8e8")
+    p.rect(5, 13, 10, 14, "#59a8e8")
+    p.ellipse(7.5, 10, 2, 2, "#f2eee6")
+    p.ellipse(7.5, 10, 1, 1, "#1f4fa8")
+
+
+def icon_sig_matryoshka(p):
+    p.ellipse(7.5, 4, 4, 4, "#c8323a")
+    p.ellipse(7.5, 4, 2, 2, "#f0c39a")
+    p.rect(3, 7, 12, 14, "#c8323a")
+    p.rect(3, 9, 12, 10, "#f2c14e")
+    p.ellipse(7.5, 12, 1, 1, "#f2eee6")
+
+
+ICONS = (
+    icon_coin, icon_shard, icon_heart, icon_lucky, icon_cursed, icon_bust, icon_blast, icon_die,
+    icon_shop, icon_shrine, icon_enhance, icon_leave, icon_reroll, icon_skip, icon_score, icon_time,
+    icon_ticket, icon_eye, icon_boss, icon_check, icon_sig_traveller, icon_sig_firecracker, icon_sig_highroller, icon_sig_iaido,
+    icon_sig_marble, icon_sig_chakram, icon_sig_khamsa, icon_sig_matryoshka,
+)
+
+
+def make_icons():
+    columns, cell = 8, 18
+    rows = (len(ICONS) + columns - 1) // columns
+    sheet = Pixels(columns * cell, rows * cell)
+    for index, draw in enumerate(ICONS):
+        icon = Pixels(16, 16)
+        draw(icon)
+        icon = icon.outlined()
+        ox = index % columns * cell + 1
+        oy = (index // columns) * cell + 1
+        for y in range(16):
+            for x in range(16):
+                sheet.grid[oy + y][ox + x] = icon.grid[y][x]
+    save("ui/icons", sheet)
+
+
+# --- Scenes behind the level cards ------------------------------------------------------------
+
+SCENE_W, SCENE_H = 148, 119
+
+
+def sky(p, colors):
+    band = SCENE_H / len(colors)
+    for y in range(SCENE_H):
+        position = y / band
+        low = min(int(position), len(colors) - 1)
+        high = min(low + 1, len(colors) - 1)
+        fraction = position - int(position)
+        for x in range(SCENE_W):
+            dither = ((x * 3 + y * 5) % 7) / 7
+            p.grid[y][x] = rgba(colors[high] if fraction > 0.5 + (dither - 0.5) * 0.6 else colors[low])
+
+
+def stars(p, count, seed, color="#f7f3ea", bottom=60):
+    value = seed
+    for _ in range(count):
+        value = (value * 1103515245 + 12345) & 0x7FFFFFFF
+        x = value % SCENE_W
+        value = (value * 1103515245 + 12345) & 0x7FFFFFFF
+        p.set(x, value % bottom, color)
+
+
+def scene_china():
+    p = Pixels(SCENE_W, SCENE_H)
+    sky(p, ("#120a24", "#2a1238", "#54183c", "#7c2230"))
+    stars(p, 30, 3, bottom=40)
+    for x, width, top in ((0, 40, 70), (38, 34, 78), (70, 42, 66), (110, 38, 74)):  # stall roofs
+        p.rect(x, top, x + width, SCENE_H - 1, "#2a1626")
+        p.rect(x - 3, top, x + width + 3, top + 3, "#8e1f2c")
+        p.rect(x, top + 8, x + width, top + 26, "#f2a24e")
+        p.rect(x + 2, top + 10, x + width - 2, top + 24, "#ffd27a")
+        for sx in range(x + 6, x + width - 2, 11):
+            p.rect(sx, top + 10, sx + 1, top + 24, "#54301e")
+    p.rect(0, SCENE_H - 16, SCENE_W, SCENE_H - 1, "#1c1020")
+    for string_y, offset in ((26, 0), (44, 9)):
+        for x in range(SCENE_W):
+            sag = abs(((x + offset) % 50) - 25) // 5
+            p.set(x, string_y + 5 - sag, "#54301e")
+        for x in range(8 + offset, SCENE_W, 25):
+            p.ellipse(x, string_y + 13, 5, 6, "#d6303c")
+            p.ellipse(x, string_y + 13, 2, 3, "#ff9a4e")
+            p.rect(x - 1, string_y + 5, x + 1, string_y + 7, "#f2c14e")
+            p.rect(x, string_y + 19, x, string_y + 22, "#f2c14e")
+    return p
+
+
+def scene_vegas():
+    p = Pixels(SCENE_W, SCENE_H)
+    sky(p, ("#0a0a24", "#1a1040", "#3a1458", "#7a1e6a"))
+    stars(p, 26, 7, bottom=50)
+    for x, width, top, lit in ((4, 26, 44, "#ffd27a"), (34, 20, 58, "#7fd0ff"), (112, 32, 40, "#ff7ac8"), (96, 16, 62, "#ffd27a")):
+        p.rect(x, top, x + width, SCENE_H - 1, "#141028")
+        for wy in range(top + 4, SCENE_H - 6, 6):
+            for wx in range(x + 3, x + width - 2, 5):
+                if (wx * 7 + wy * 3) % 5:
+                    p.rect(wx, wy, wx + 1, wy + 2, lit)
+    p.rect(60, 30, 96, 86, "#d62f4b")  # a big neon seven
+    p.rect(62, 32, 94, 84, "#1a0a24")
+    p.rect(68, 40, 88, 46, "#ff4fa3")
+    for i in range(30):
+        p.rect(84 - i // 2, 46 + i, 88 - i // 2, 46 + i, "#ff4fa3")
+    for x in range(62, 96, 4):
+        p.set(x, 32, "#ffe066")
+        p.set(x, 84, "#ffe066")
+    p.rect(0, SCENE_H - 14, SCENE_W, SCENE_H - 1, "#0e0a1c")
+    for x in range(0, SCENE_W, 12):
+        p.rect(x, SCENE_H - 8, x + 5, SCENE_H - 7, "#f2c14e")
+    return p
+
+
+def mountain(p, peak_x, peak_y, slope, color, base=SCENE_H):
+    for y in range(peak_y, base):
+        half = (y - peak_y) * slope
+        p.rect(int(peak_x - half), y, int(peak_x + half), y, color)
+
+
+def scene_japan():
+    p = Pixels(SCENE_W, SCENE_H)
+    sky(p, ("#1c2448", "#34305e", "#6a4470", "#c8706a"))
+    p.ellipse(112, 28, 13, 13, "#f7ead0")
+    mountain(p, 34, 34, 1.3, "#2a3058")
+    mountain(p, 118, 46, 1.2, "#232850")
+    mountain(p, 74, 56, 1.5, "#1a1e40")
+    p.rect(0, 100, SCENE_W, SCENE_H - 1, "#141830")
+    p.rect(44, 62, 104, 66, "#c8323a")  # torii
+    p.rect(40, 60, 108, 62, "#3a1a22")
+    p.rect(50, 72, 98, 74, "#c8323a")
+    p.rect(54, 62, 59, 112, "#c8323a")
+    p.rect(89, 62, 94, 112, "#c8323a")
+    p.rect(52, 110, 61, 113, "#3a1a22")
+    p.rect(87, 110, 96, 113, "#3a1a22")
+    p.rect(71, 76, 77, 90, "#c9963e")  # the bell under the gate
+    p.rect(69, 88, 79, 92, "#8e6426")
+    value = 11
+    for _ in range(36):
+        value = (value * 1103515245 + 12345) & 0x7FFFFFFF
+        x = value % SCENE_W
+        value = (value * 1103515245 + 12345) & 0x7FFFFFFF
+        p.rect(x, value % SCENE_H, x + 1, value % SCENE_H, "#ffc0d0")
+    return p
+
+
+def palm(p, x, base, height, color):
+    for i in range(height):
+        p.rect(x + i // 8, base - i, x + 2 + i // 8, base - i, color)
+    tip_x, tip_y = x + height // 8, base - height
+    for dx, dy in ((-14, 5), (14, 5), (-10, -3), (11, -3), (-5, 8), (6, 8)):
+        steps = max(abs(dx), abs(dy))
+        for i in range(steps):
+            droop = (i * i) // 22
+            p.rect(tip_x + dx * i // steps, tip_y + dy * i // steps + droop, tip_x + dx * i // steps + 1, tip_y + dy * i // steps + droop, color)
+
+
+def scene_malaysia():
+    p = Pixels(SCENE_W, SCENE_H)
+    sky(p, ("#3a2a6a", "#a8485e", "#f0844a", "#ffc65e"))
+    p.ellipse(100, 74, 19, 19, "#ffe9a8")
+    p.rect(0, 92, SCENE_W, SCENE_H - 1, "#3a2a1c")
+    p.rect(0, 92, SCENE_W, 96, "#5a3a22")
+    p.rect(28, 64, 96, 90, "#6a3e24")  # a house on stilts
+    p.rect(30, 66, 94, 88, "#8a5e3c")
+    for x in range(30, 96, 5):
+        p.rect(x, 66, x, 88, "#6a3e24")
+    for row in range(22):
+        p.rect(62 - row * 2 - 6, 42 + row, 62 + row * 2 + 6, 42 + row, "#2a1a14")
+    for x in (34, 58, 86):
+        p.rect(x, 90, x + 2, 110, "#2a1a14")
+    p.rect(52, 70, 64, 84, "#ffc65e")
+    p.rect(57, 70, 58, 84, "#6a3e24")
+    p.rect(72, 70, 84, 80, "#ffc65e")
+    palm(p, 118, 100, 62, "#1c1420")
+    palm(p, 12, 104, 54, "#1c1420")
+    return p
+
+
+def scene_india():
+    p = Pixels(SCENE_W, SCENE_H)
+    sky(p, ("#f0844a", "#f6a85a", "#ffd27a", "#ffe9b8"))
+    tiers = ("#d6303c", "#2f8a8a", "#e8b24e", "#c8506a", "#2f8a8a", "#d6303c", "#e8b24e")
+    for i, color in enumerate(tiers):  # a gopuram, tier on tier
+        top = 8 + i * 13
+        half = 11 + i * 6
+        p.rect(74 - half, top, 74 + half, top + 11, color)
+        p.rect(74 - half - 2, top + 10, 74 + half + 2, top + 12, "#f7f3ea")
+        for x in range(74 - half + 2, 74 + half, 5):
+            p.rect(x, top + 3, x + 2, top + 8, "#54301e" if i % 2 else "#f7f3ea")
+    for x in range(69, 80, 5):
+        p.rect(x, 2, x + 1, 8, "#f2c14e")
+    p.rect(64, 76, 84, 100, "#3a2a1c")
+    p.ellipse(74, 76, 10, 8, "#3a2a1c")
+    p.rect(0, 100, SCENE_W, SCENE_H - 1, "#c98a52")
+    for cx, cy in ((26, 109), (122, 109)):  # kolam on the ground
+        for dot_x in range(-12, 13, 6):
+            for dot_y in (-6, 0, 6):
+                p.set(cx + dot_x, cy + dot_y, "#f7f3ea")
+        p.ellipse(cx, cy, 12, 7, "#f7f3ea")
+        p.ellipse(cx, cy, 11, 6, "#c98a52")
+    for x in range(0, SCENE_W):  # a marigold garland across the top
+        y = 4 + abs(((x + 14) % 74) - 37) // 4
+        if x % 2 == 0:
+            p.rect(x, y, x + 1, y + 1, "#f2922e" if x % 4 else "#ffd24e")
+    return p
+
+
+def scene_arabia():
+    p = Pixels(SCENE_W, SCENE_H)
+    sky(p, ("#0a0a2e", "#16164a", "#2a2064", "#54307a"))
+    stars(p, 60, 19, bottom=70)
+    p.ellipse(34, 24, 11, 11, "#f7ead0")
+    p.ellipse(39, 21, 10, 10, "#0e0e36")
+    for x, top, half in ((118, 72, 44), (28, 80, 52)):  # dunes
+        for y in range(top, SCENE_H):
+            p.rect(x - half - (y - top) * 2, y, x + half + (y - top) * 2, y, "#3a2a5a")
+    for x, width in ((22, 28), (56, 36), (98, 28)):  # a row of market arches
+        p.rect(x, 62, x + width, 106, "#a8784a")
+        p.rect(x, 62, x + width, 65, "#d8a868")
+        p.rect(x + 5, 80, x + width - 5, 106, "#2a1a3a")
+        p.ellipse(x + width / 2, 80, width / 2 - 5, 9, "#2a1a3a")
+        p.rect(x + width // 2 - 1, 66, x + width // 2, 72, "#54301e")
+        p.ellipse(x + width / 2, 78, 3, 4, "#ffc65e")
+    p.rect(0, 106, SCENE_W, SCENE_H - 1, "#6a4a3a")
+    for x in range(0, SCENE_W, 3):
+        p.set(x, 106, "#a8784a")
+    for x, color in ((30, "#a8323a"), (66, "#2f6f9a"), (106, "#a8323a")):  # rolled rugs
+        p.rect(x, 108, x + 18, 112, color)
+        p.rect(x, 110, x + 18, 110, "#f2c14e")
+    return p
+
+
+def scene_russia():
+    p = Pixels(SCENE_W, SCENE_H)
+    sky(p, ("#141c3a", "#22305a", "#34487a", "#566a9a"))
+    stars(p, 34, 23, bottom=50)
+    p.ellipse(120, 22, 9, 9, "#f7ead0")
+    p.rect(0, 90, SCENE_W, SCENE_H - 1, "#6f86a8")
+    p.rect(0, 90, SCENE_W, 92, "#a8bcd4")
+    for x in (8, 138):  # birches
+        p.rect(x, 28, x + 3, 92, "#f2eee6")
+        for y in range(32, 92, 9):
+            p.rect(x, y, x + 1, y, "#2b2230")
+            p.rect(x + 2, y + 4, x + 3, y + 4, "#2b2230")
+    for x, base, half in ((26, 92, 12), (120, 94, 14)):  # firs
+        for row in range(28):
+            p.rect(x - row * half // 28, base - 30 + row, x + row * half // 28, base - 30 + row, "#1f3a3a" if row % 5 else "#a8bcd4")
+    p.rect(44, 58, 106, 86, "#b8323a")  # a tram at its stop
+    p.rect(44, 58, 106, 61, "#e8d8a8")
+    p.rect(44, 74, 106, 76, "#e8d8a8")
+    for x in range(48, 104, 13):
+        p.rect(x, 63, x + 9, 72, "#ffe9a8")
+        p.rect(x + 4, 63, x + 4, 72, "#b8823a")
+    p.rect(40, 86, 110, 88, "#2b2230")
+    for x in (54, 90):
+        p.ellipse(x, 88, 4, 3, "#1a1423")
+    p.rect(74, 50, 75, 58, "#2b2230")
+    p.rect(66, 50, 84, 50, "#2b2230")
+    p.rect(0, 96, SCENE_W, 96, "#2b2230")
+    p.rect(0, 102, SCENE_W, 102, "#2b2230")
+    value = 5
+    for _ in range(50):
+        value = (value * 1103515245 + 12345) & 0x7FFFFFFF
+        x = value % SCENE_W
+        value = (value * 1103515245 + 12345) & 0x7FFFFFFF
+        p.set(x, value % SCENE_H, "#f7f3ea")
+    return p
+
+
+def make_scenes():
+    for name, draw in (("china", scene_china), ("vegas", scene_vegas), ("japan", scene_japan), ("malaysia", scene_malaysia),
+                       ("india", scene_india), ("arabia", scene_arabia), ("russia", scene_russia)):
+        save("scene/" + name, draw())
+
+
 def make_enemies():
+    save("prop/jar", prop_jar())
     for name, draw in {
         "ladder": prop_ladder, "snake": prop_snake, "shagun": prop_shagun, "eye": prop_eye, "chest": prop_chest,
         "hare": prop_hare, "duck": prop_duck, "egg": prop_egg, "needle": prop_needle, "doll": prop_doll,
@@ -794,6 +1450,13 @@ def make_enemies():
         "russia_chaser": wolf,
         "russia_shooter": snow_spirit,
         "russia_boss": koschei,
+        "china_special": gold_ingot,
+        "vegas_special": joker,
+        "japan_special": stone_guardian,
+        "malaysia_special": kancil,
+        "india_special": temple_monkey,
+        "arabia_special": mirage,
+        "russia_special": nesting_doll,
     }
     for name, draw in enemies.items():
         for frame in range(2):
@@ -1193,6 +1856,7 @@ def make_dice():
 
 def contact_sheet(path, scale=3, columns=14):
     cell = 52
+    saved[:] = [item for item in saved if item[1].w <= cell and item[1].h <= cell]
     rows = len(saved) // columns + 1
     sheet = Pixels(columns * cell * scale, rows * cell * scale)
     sheet.fill("#50506a")
@@ -1213,6 +1877,8 @@ if __name__ == "__main__":
     make_enemies()
     make_rooms()
     make_dice()
+    make_icons()
+    make_scenes()
     print(len(saved), "sprites written to", OUT)
     if len(sys.argv) > 1:
         contact_sheet(sys.argv[1])

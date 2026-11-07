@@ -37,10 +37,6 @@ namespace LuckyNumber
         public const string Bell = "bell_108";
 
         public const string MusicMenu = "music_menu";
-        public const string MusicChina = "music_combat_china";
-        public const string MusicVegas = "music_combat_vegas";
-        public const string MusicJapan = "music_combat_japan";
-        public const string MusicBoss = "music_boss";
         public const string MusicDeath = "music_death";
         public const string MusicVictory = "music_victory";
         const string MusicHurt = "music_hurt";

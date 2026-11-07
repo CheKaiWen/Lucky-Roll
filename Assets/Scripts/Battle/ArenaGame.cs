@@ -29,6 +29,8 @@ namespace LuckyNumber
         const float MaxSpawnDistance = 12f;
         const float SpawnEdgeMargin = 1f;
         const int SpawnAttempts = 30;
+        const float SpecialHpScale = 1.5f;
+        const float TeachSeconds = 3f;
         const float PropPlayerClearance = 3f;
         const float BlastSeconds = 0.3f;
         const float EchoSeconds = 0.5f;
@@ -122,6 +124,8 @@ namespace LuckyNumber
 
         readonly System.Random rng = new System.Random();
         readonly List<EnemyController> enemies = new List<EnemyController>();
+        readonly HashSet<string> enemiesTaught = new HashSet<string>();
+        readonly Queue<string> lessons = new Queue<string>();
 
         Camera gameCamera;
         Hud hud;
@@ -152,6 +156,7 @@ namespace LuckyNumber
         bool paused;
         bool choosing;
         bool endless;
+        bool teaching;
 
         public GameFeel Feel { get; private set; }
         public PlayerController Player { get; private set; }
@@ -232,22 +237,13 @@ namespace LuckyNumber
         void ShowRunState()
         {
             hud.SetBattleHud(running);
+            if (running && style != null) hud.SetSignature(Icons.Get("sig_" + style.Id), Player.Charge / AttackStyle.FullCharge);
 
             bool fighting = PlayerHasControl && Mechanic != null;
             hud.SetStatus(fighting ? Mechanic.Status : "");
             hud.SetTarget(fighting ? Mechanic.Target : 0);
             hud.SetScore(running && endless ? Loc.F("hud.score", score) : "");
 
-            if (!running || style == null)
-            {
-                hud.SetSignature("", false);
-                return;
-            }
-
-            bool ready = Player.Charge >= AttackStyle.FullCharge;
-            hud.SetSignature(ready
-                ? Loc.F("hud.signature_ready", style.SignatureName)
-                : Loc.F("hud.signature", style.SignatureName, Mathf.FloorToInt(Player.Charge)), ready);
         }
 
         /// <summary>Points to the open door, or to the nearest enemy when none are in view.</summary>
@@ -396,6 +392,7 @@ namespace LuckyNumber
                 stagesCleared++;
                 levelIndex = endlessRun.Next();
                 ChangeLevel(LevelRules.Levels[levelIndex]);
+                GameSound.Play(level.CombatMusic);
                 firstFloor = 0;
                 showRules = true;
             }
@@ -558,7 +555,8 @@ namespace LuckyNumber
             {
                 int picked = -1;
                 hud.ShowGrid(Loc.T("menu.choose_level"), LevelRules.Levels.Select(DescribeLevel).ToList(), LevelColumns,
-                    LevelCardSize, LevelRowStep, index => picked = index);
+                    LevelCardSize, LevelRowStep, index => picked = index, null, 0,
+                    LevelRules.Levels.Select(place => Art.Get("scene/" + place.id)).ToList());
                 while (picked < 0) yield return null;
 
                 if (picked >= LevelRules.Levels.Length) yield break;
@@ -610,7 +608,7 @@ namespace LuckyNumber
 
         static string DescribeLevel(LevelRules place, int index)
         {
-            string cleared = SaveGame.IsCleared(place) ? $"\n<size=20><color=#e08a00>{Loc.T("level.cleared")}</color></size>" : "";
+            string cleared = SaveGame.IsCleared(place) ? $"\n<size=20><color=#ffc733>:check: {Loc.T("level.cleared")}</color></size>" : "";
             return $"<size=20>{Loc.F("level.number", index + 1)}\n{place.Name}</size>\n<size=19>{Loc.F("level.lucky", place.LuckyText)}\n" +
                 $"{Loc.F("level.cursed", place.CursedText)}\n{Loc.F("level.bust", place.bustLimit)}</size>{cleared}";
         }
@@ -621,7 +619,7 @@ namespace LuckyNumber
                 return $"<size=22>{known.Name}</size>\n\n<size=17>{Loc.F("style.locked", Loc.T($"level.{known.TaughtBy}.name"))}</size>";
 
             return $"<size=22>{known.Name}</size>\n<size=15>{known.Description}\n\n" +
-                $"<color=#e08a00>Q  {known.SignatureName}</color>\n{known.SignatureDescription}</size>";
+                $"<size=19>:sig_{known.Id}:</size> <color=#e08a00>{known.SignatureName}</color>\n{known.SignatureDescription}</size>";
         }
 
         IEnumerator ShowSettings()
@@ -766,7 +764,7 @@ namespace LuckyNumber
             Mechanic.OnRoomStarted(isBoss);
 
             RoomsEntered++;
-            GameSound.Play(isBoss ? GameSound.MusicBoss : level.combatMusic);
+            GameSound.Play(isBoss ? level.BossMusic : level.CombatMusic);
 
             roomLabel = isBoss ? Loc.F("hud.boss", level.Name) : Loc.F("hud.floor", level.Name, floor + 1, RunMap.FloorsIn(endless));
             hud.SetRoomLabel(roomLabel);
@@ -815,9 +813,9 @@ namespace LuckyNumber
         IEnumerator SpawnWave(Wave wave, bool withElite)
         {
             var waiting = new List<(EnemyKind kind, Vector2 point, GameObject marker, bool elite)>();
-            for (int i = 0; i < wave.chasers + wave.shooters; i++)
+            for (int i = 0; i < wave.chasers + wave.shooters + wave.specials; i++)
             {
-                EnemyKind kind = i < wave.chasers ? EnemyKind.Chaser : EnemyKind.Shooter;
+                EnemyKind kind = i < wave.chasers ? EnemyKind.Chaser : i < wave.chasers + wave.shooters ? EnemyKind.Shooter : EnemyKind.Special;
                 Vector2 point = PickSpawnPoint();
                 waiting.Add((kind, point, AddSpawnMarker(point), withElite && i == 0));
             }
@@ -856,12 +854,73 @@ namespace LuckyNumber
 
         void SpawnEnemy(EnemyKind kind, Vector2 point, bool elite)
         {
+            EnemyTrait trait = EnemyTrait.For(level, kind);
             int baseHp = kind == EnemyKind.Shooter ? level.shooterHp : level.chaserHp;
-            float scale = (1f + FloorHpGrowth * Depth) * Player.Stats.enemyHpScale * (elite ? EliteHpScale : 1f);
+            float scale = (1f + FloorHpGrowth * Depth) * Player.Stats.enemyHpScale * (elite ? EliteHpScale : 1f)
+                * (kind == EnemyKind.Special ? SpecialHpScale : 1f) * (trait?.HpScale ?? 1f);
 
-            var enemy = EnemyController.Spawn(this, kind, level, point, Mathf.RoundToInt(baseHp * scale), elite);
+            var enemy = EnemyController.Spawn(this, kind, level, point, Mathf.RoundToInt(baseHp * scale), elite, trait);
             enemies.Add(enemy);
             Mechanic.OnEnemySpawned(enemy);
+            TeachEnemy(kind);
+        }
+
+        /// <summary>Brings in a helper or a split-off piece, outside the wave's own count.</summary>
+        /// <param name="share">Its health, as a share of the level's chaser at this depth.</param>
+        public EnemyController SpawnExtra(EnemyKind kind, Vector2 point, float share, EnemyTrait trait)
+        {
+            int hp = Mathf.Max(1, Mathf.RoundToInt(level.chaserHp * (1f + FloorHpGrowth * Depth) * share));
+            var enemy = EnemyController.Spawn(this, kind, level, point, hp, false, trait);
+            enemies.Add(enemy);
+            return enemy;
+        }
+
+        /// <summary>The first time a kind of enemy turns up, says in one line what it does.</summary>
+        void TeachEnemy(EnemyKind kind)
+        {
+            string key = $"enemy.{level.id}.{kind.ToString().ToLowerInvariant()}";
+            if (!Loc.Has(key) || !enemiesTaught.Add(key)) return;
+
+            lessons.Enqueue(Loc.T(key));
+            if (!teaching) StartCoroutine(TeachInTurn());
+        }
+
+        IEnumerator TeachInTurn()
+        {
+            teaching = true;
+            while (lessons.Count > 0)
+            {
+                hud.ShowLesson(lessons.Dequeue());
+                yield return new WaitForSecondsRealtime(TeachSeconds);
+            }
+            hud.ShowLesson("");
+            teaching = false;
+        }
+
+        /// <summary>A marked circle that bursts after a moment, hurting enemies and player alike.</summary>
+        public void DelayedBurst(Vector2 center, float radius, float delay, int enemyDamage)
+        {
+            StartCoroutine(Burst(center, radius, delay, enemyDamage));
+        }
+
+        IEnumerator Burst(Vector2 center, float radius, float delay, int enemyDamage)
+        {
+            if (delay > 0f)
+            {
+                var marker = new GameObject("Burst Warning");
+                marker.transform.position = center;
+                marker.transform.localScale = Vector3.one * (radius * 2f);
+                Greybox.AddSprite(marker, Greybox.Circle, SpawnWarning, 4);
+                yield return new WaitForSeconds(delay);
+                Destroy(marker);
+            }
+            if (Ended) yield break;
+
+            GameSound.Play(GameSound.BlastNormal);
+            StartCoroutine(BlastRing(center, new Color(1f, 0.55f, 0.2f), radius));
+            foreach (var enemy in EnemiesWithin(center, radius))
+                enemy.TakeDamage(enemyDamage, ((Vector2)enemy.transform.position - center).normalized);
+            if (Vector2.Distance(Player.Position, center) <= radius) Player.TakeHit(center, "cause.burst");
         }
 
         GameObject AddSpawnMarker(Vector2 point)

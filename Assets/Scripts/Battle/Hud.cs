@@ -28,6 +28,15 @@ namespace LuckyNumber
         const float ScoreX = -500f;
         const float ScoreWidth = 240f;
         const int CardFontSize = 16;
+        const float BadgeX = 575f;
+        const float BadgeY = -268f;
+        const float BadgeSize = 92f;
+        const float BadgeRing = 8f;
+        const float BadgeIconSize = 60f;
+        const float BadgePulseSpeed = 7f;
+        const float BadgePulse = 0.07f;
+        const int BadgeKeyFontSize = 20;
+        const float LessonY = 236f;
         const float TrackWidth = 1200f;
         const int CellFontSize = 20;
         const int StatusFontSize = 26;
@@ -106,6 +115,8 @@ namespace LuckyNumber
         static readonly Vector2 TextOutlineOffset = new Vector2(1.2f, -1.2f);
         static readonly Color StripColor = new Color(0.05f, 0.04f, 0.09f, 0.65f);
         static readonly Color TargetCell = new Color(0.25f, 0.85f, 0.95f);
+        static readonly Color StripSolid = new Color(0.08f, 0.07f, 0.13f);
+        static readonly Color BadgeWaiting = new Color(0.6f, 0.6f, 0.66f);
         static readonly Color LineLearned = new Color(1f, 0.78f, 0.2f, 0.9f);
         static readonly Color LineDark = new Color(1f, 1f, 1f, 0.15f);
 
@@ -127,8 +138,11 @@ namespace LuckyNumber
         Text bannerText;
         Text coinText;
         Text statusText;
-        Text signatureText;
+        Text lessonText;
         Text scoreText;
+        Image badgeRing;
+        Image badgeIcon;
+        Transform badge;
         Image statusBack;
         Image scoreBack;
         GameObject screen;
@@ -184,8 +198,9 @@ namespace LuckyNumber
             coinText.alignment = TextAnchor.MiddleLeft;
             statusBack = AddImage(battleHud, new Vector2(0f, StatusLineY), new Vector2(0f, StatusHeight), Shade);
             statusText = AddText(battleHud, new Vector2(0f, StatusLineY), new Vector2(1100f, StatusHeight), StatusFontSize);
-            signatureText = AddText(battleHud, new Vector2(430f, RulesLineY), new Vector2(380f, 34f), CellFontSize);
-            signatureText.alignment = TextAnchor.MiddleRight;
+            lessonText = AddText(battleHud, new Vector2(0f, LessonY), new Vector2(1100f, 40f), StatusFontSize);
+            lessonText.color = ArenaGame.Gold;
+            BuildBadge();
             scoreBack = AddImage(battleHud, new Vector2(ScoreX, StatusLineY), new Vector2(ScoreWidth, StatusHeight), Shade);
             scoreBack.enabled = false;
             scoreText = AddText(battleHud, new Vector2(ScoreX, StatusLineY), new Vector2(ScoreWidth, StatusHeight), StatusFontSize);
@@ -226,6 +241,42 @@ namespace LuckyNumber
             }
         }
 
+        /// <summary>The signature move: a big picture in a ring that fills as it charges.</summary>
+        void BuildBadge()
+        {
+            var holder = new GameObject("Signature Badge", typeof(RectTransform));
+            badge = holder.transform;
+            Place((RectTransform)badge, battleHud, new Vector2(BadgeX, BadgeY), Vector2.zero);
+
+            AddImage(badge, Vector2.zero, Vector2.one * BadgeSize, CellNormal).sprite = Greybox.Circle;
+
+            badgeRing = AddImage(badge, Vector2.zero, Vector2.one * BadgeSize, ArenaGame.Gold);
+            badgeRing.sprite = Greybox.Circle;
+            badgeRing.type = Image.Type.Filled;
+            badgeRing.fillMethod = Image.FillMethod.Radial360;
+            badgeRing.fillOrigin = (int)Image.Origin360.Top;
+
+            AddImage(badge, Vector2.zero, Vector2.one * (BadgeSize - BadgeRing * 2f), StripSolid).sprite = Greybox.Circle;
+            badgeIcon = AddImage(badge, Vector2.zero, Vector2.one * BadgeIconSize, Color.white);
+            AddText(badge, new Vector2(0f, -BadgeSize / 2f + 2f), new Vector2(40f, 24f), BadgeKeyFontSize).text = "Q";
+        }
+
+        public void SetSignature(Sprite icon, float charge)
+        {
+            bool ready = charge >= 1f;
+            badgeIcon.sprite = icon;
+            badgeIcon.color = ready ? Color.white : BadgeWaiting;
+            badgeRing.fillAmount = charge;
+            float pulse = ready ? 1f + BadgePulse * Mathf.Sin(Time.unscaledTime * BadgePulseSpeed) : 1f;
+            badge.localScale = Vector3.one * pulse;
+        }
+
+        /// <summary>One line about an enemy the player has not met yet.</summary>
+        public void ShowLesson(string message)
+        {
+            lessonText.text = message;
+        }
+
         /// <summary>Hides the fight's interface while the menus are up.</summary>
         public void SetBattleHud(bool visible)
         {
@@ -262,12 +313,6 @@ namespace LuckyNumber
             statusText.text = message;
             statusBack.enabled = message.Length > 0;
             statusBack.rectTransform.sizeDelta = new Vector2(statusText.preferredWidth + StatusPadding, StatusHeight);
-        }
-
-        public void SetSignature(string message, bool ready)
-        {
-            signatureText.text = message;
-            signatureText.color = ready ? ArenaGame.Gold : Color.white;
         }
 
         public void SetScore(string message)
@@ -393,12 +438,13 @@ namespace LuckyNumber
 
         /// <summary>Cards in rows, with a way back as the last choice.</summary>
         /// <param name="unavailable">Cards shown greyed out and refused, or null.</param>
+        /// <param name="backdrops">A picture behind each card, or null.</param>
         public void ShowGrid(string title, IReadOnlyList<string> cards, int columns, Vector2 cardSize, float rowStep,
-            Action<int> onPick, HashSet<int> unavailable = null, int startFocus = 0)
+            Action<int> onPick, HashSet<int> unavailable = null, int startFocus = 0, IReadOnlyList<Sprite> backdrops = null)
         {
             OpenScreen(title, "");
             screenTitle.rectTransform.anchoredPosition = new Vector2(0f, OfferTitleY);
-            BuildGrid(cards, columns, cardSize, rowStep, GridTopY, onPick, unavailable, startFocus);
+            BuildGrid(cards, columns, cardSize, rowStep, GridTopY, onPick, unavailable, startFocus, backdrops);
         }
 
         /// <summary>The talent tree: a grid whose columns are branches, joined top to bottom.</summary>
@@ -430,11 +476,11 @@ namespace LuckyNumber
                 AddImage(screen.transform, new Vector2(x, y), new Vector2(TreeLineWidth, rowStep - cardSize.y), learned[i - columns] ? LineLearned : LineDark);
             }
 
-            BuildGrid(cards, columns, cardSize, rowStep, TreeTopY, onPick, unavailable, startFocus);
+            BuildGrid(cards, columns, cardSize, rowStep, TreeTopY, onPick, unavailable, startFocus, null);
         }
 
         void BuildGrid(IReadOnlyList<string> cards, int columns, Vector2 cardSize, float rowStep, float topY,
-            Action<int> onPick, HashSet<int> unavailable, int startFocus)
+            Action<int> onPick, HashSet<int> unavailable, int startFocus, IReadOnlyList<Sprite> backdrops)
         {
             onChoice = onPick;
             unavailableChoices = unavailable;
@@ -446,7 +492,7 @@ namespace LuckyNumber
                 int inRow = Mathf.Min(columns, cards.Count - row * columns);
                 float startX = -CardSpacing * (inRow - 1) / 2f;
                 var position = new Vector2(startX + CardSpacing * (i % columns), topY - rowStep * row);
-                Text text = AddCardButton(position, cardSize, cards[i], i);
+                Text text = AddCardButton(position, cardSize, cards[i], i, backdrops?[i]);
                 if (IsUnavailable(i)) text.color = UnavailableText;
             }
 
@@ -543,9 +589,9 @@ namespace LuckyNumber
             return text;
         }
 
-        Text AddCardButton(Vector2 position, Vector2 size, string label, int index)
+        Text AddCardButton(Vector2 position, Vector2 size, string label, int index, Sprite backdrop = null)
         {
-            Text text = AddButton(position, size, label, index, CardFocusShift, false);
+            Text text = AddButton(position, size, label, index, CardFocusShift, false, backdrop);
             text.fontStyle = FontStyle.Normal;
             text.supportRichText = true;
             text.alignment = TextAnchor.UpperLeft;
@@ -553,7 +599,7 @@ namespace LuckyNumber
             return text;
         }
 
-        Text AddButton(Vector2 position, Vector2 size, string label, int index, Vector2 focusShift, bool drawStrand)
+        Text AddButton(Vector2 position, Vector2 size, string label, int index, Vector2 focusShift, bool drawStrand, Sprite backdrop = null)
         {
             var image = AddImage(screen.transform, new Vector2(Side(position.x), position.y), size, Color.white);
             image.raycastTarget = true;
@@ -563,7 +609,7 @@ namespace LuckyNumber
             text.text = label;
 
             var button = image.gameObject.AddComponent<MenuButton>();
-            button.Build(new Vector2(Side(position.x), position.y), size, text, focusShift, buttons.Count, drawStrand, Mirrored);
+            button.Build(new Vector2(Side(position.x), position.y), size, text, focusShift, buttons.Count, drawStrand, Mirrored, backdrop);
             button.Hovered = () => FocusChoice(index, true);
             button.Clicked = () => PressChoice(index);
             buttons.Add(button);

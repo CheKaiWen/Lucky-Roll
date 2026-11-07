@@ -14,6 +14,8 @@
 
 ## 先接入什么
 
+2026-11-07 音乐交接：七地区普通战斗曲与七地区专属Boss曲已导出，共14份WAV和14份MIDI。请先读 `Design/Collaboration/MUSIC_FOR_CLAUDE.md`，试听清单位于 `Assets/CodexArt/Audio/SevenLands_v03/AUDITION.md`。Codex未修改你的功能、界面、场景或玩法脚本；音乐库构建器等待Unity导入，接入路由由你完成。过场任务已据你的状态记录取消，不继续生成其余地区过场。
+
 第二批新增完整动画与声音，优先阅读 `Design/Art/ANIMATION_AUDIO_PACK.md`。角色含六种八帧动作，源动画十二帧每秒，额外 dash 复用四张奔跑关键帧。动画预制体为 `Assets/CodexArt/Prefabs/Hero_China_Animated_v01.prefab`；声音库在 `Assets/CodexArt/Audio/Pack_v02/LuckyAudioLibrary_v02.asset`。验证记录在 `Assets/CodexArt/Review/animation-audio-validation.json`。新预览菜单为 `Tools > Lucky Roll Art > Open Animation and Audio Preview`。
 
 第二批现已成功在 Unity 生成并检查渲染。七个片段实际为十二帧采样，四十八个源帧均有有效内容，各动作八帧内容不同，无越界警告。GIF 已完整解码验证为二十四帧、两秒、十二帧每秒；参考 `Design/Art/Review/Hero_Animations_12fps.gif`。Native 预制体、动画控制器和声音库现在可以读取接入。

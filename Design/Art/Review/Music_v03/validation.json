@@ -1,0 +1,392 @@
+{
+  "checkedAt": "2026-11-06T16:09:07.719Z",
+  "trackCount": 14,
+  "uniqueAudio": 14,
+  "uniqueLeadSequences": 14,
+  "totalSeconds": 755.9772789115647,
+  "allTechnicalChecksPass": true,
+  "problems": [],
+  "humanAuditionComplete": false,
+  "codecLoopAuditionPending": true,
+  "webglBuildTested": false,
+  "clips": [
+    {
+      "cue": "music_combat_china",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Combat_china_v03.wav",
+      "seconds": 66.20689342403628,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -2.2913343882271042,
+      "rmsDbfs": -17.077704000186998,
+      "dc": [
+        -8.967999040748372e-9,
+        -2.1322515201779345e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 2918363,
+      "seamDelta": 0.00201416015625,
+      "maxExactSilenceMs": 0,
+      "sha256": "acf3879ae494d689afa00f506c8184f154c2ac63a2ab8bced602517517272411",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 920,
+        "beats": 128
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_boss_china",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Boss_china_v03.wav",
+      "seconds": 40,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -3.013852567770141,
+      "rmsDbfs": -17.077704412345913,
+      "dc": [
+        -5.259265164399093e-9,
+        -1.204094919217687e-8
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 1763204,
+      "seamDelta": 0.00421142578125,
+      "maxExactSilenceMs": 0.022675736961451247,
+      "sha256": "f08e88a3f9a42a1f3c8660955fc7139aaa7b59e8b8c6eee8b02fc04801b4fefd",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 738,
+        "beats": 96
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_combat_vegas",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Combat_vegas_v03.wav",
+      "seconds": 58.18181405895692,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -3.416438185312271,
+      "rmsDbfs": -17.077704187055318,
+      "dc": [
+        3.0448379425196955e-9,
+        -4.817028776251862e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 2564542,
+      "seamDelta": 0.006011962890625,
+      "maxExactSilenceMs": 0.022675736961451247,
+      "sha256": "cefa472b88b6d1a8f8d9dfd362e395839085ea1f100400234ab72133a178b9bc",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 970,
+        "beats": 128
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_boss_vegas",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Boss_vegas_v03.wav",
+      "seconds": 37.89473922902494,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -3.114944533712085,
+      "rmsDbfs": -17.077703914889277,
+      "dc": [
+        -1.2673367340939635e-8,
+        -5.7523209112334086e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 1670365,
+      "seamDelta": 0.003173828125,
+      "maxExactSilenceMs": 0,
+      "sha256": "3fd6b6d2b01b103f5ec8c3ab46e8620e5dc221e3baa4b273ce5be7cbdc67cc82",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 778,
+        "beats": 96
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_combat_japan",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Combat_japan_v03.wav",
+      "seconds": 73.84614512471656,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -3.6319957971434573,
+      "rmsDbfs": -17.077704551692477,
+      "dc": [
+        -9.680191918026848e-9,
+        6.1473435607217926e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 3255369,
+      "seamDelta": 0.00762939453125,
+      "maxExactSilenceMs": 0.022675736961451247,
+      "sha256": "30e5e8b1cd2aabc9495b18f8a60ab1621cac2a44f515cf2fe3d8b7fc482747a9",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 635,
+        "beats": 128
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_boss_japan",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Boss_japan_v03.wav",
+      "seconds": 43.636371882086166,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -4.0173301750812165,
+      "rmsDbfs": -17.07770462066637,
+      "dc": [
+        3.0131200977309907e-9,
+        6.58128863451769e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 1923733,
+      "seamDelta": 0.009521484375,
+      "maxExactSilenceMs": 0,
+      "sha256": "a2a3490ef13ca322de12042b1623fb329aa5c3935b1442aa819f61370464a3e5",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 570,
+        "beats": 96
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_combat_malaysia",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Combat_malaysia_v03.wav",
+      "seconds": 64.28571428571429,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -2.126235476117083,
+      "rmsDbfs": -17.0777040187882,
+      "dc": [
+        3.530781525573192e-9,
+        5.920517802028219e-10
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 2833616,
+      "seamDelta": 0.001678466796875,
+      "maxExactSilenceMs": 0,
+      "sha256": "f592507fb832f0bb96ce031646e94e36a5d9645ce2960618bc50c53f20eab226",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 947,
+        "beats": 120
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_boss_malaysia",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Boss_malaysia_v03.wav",
+      "seconds": 40,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -2.6574923062046385,
+      "rmsDbfs": -17.077704910792267,
+      "dc": [
+        4.5153559470663266e-9,
+        -2.3009285094246033e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 1763195,
+      "seamDelta": 0.003021240234375,
+      "maxExactSilenceMs": 0,
+      "sha256": "4f5ad1ea322c9768e557d2322d967f43e5ecad321b8093acb2e2dce049cf3dde",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 832,
+        "beats": 96
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_combat_india",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Combat_india_v03.wav",
+      "seconds": 66.66666666666667,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -3.371772498959644,
+      "rmsDbfs": -17.077704257942177,
+      "dc": [
+        -5.273105335884354e-9,
+        5.8440124096513605e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 2938723,
+      "seamDelta": 0.00042724609375,
+      "maxExactSilenceMs": 0.022675736961451247,
+      "sha256": "0b0243ba9f46680a816aabfd8c7c670f9f31833a4a3bc958cb91b4d27510dac5",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 1105,
+        "beats": 140
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_boss_india",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Boss_india_v03.wav",
+      "seconds": 44.8,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -3.395252121217412,
+      "rmsDbfs": -17.077703933823326,
+      "dc": [
+        1.3284093166656544e-9,
+        8.341174779063411e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 1974775,
+      "seamDelta": 0.00653076171875,
+      "maxExactSilenceMs": 0.022675736961451247,
+      "sha256": "57b4d0757b7da5f73e681eadc85907bb5706f7280e7465c6b4ffed89b9f2ead6",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 960,
+        "beats": 112
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_combat_arabia",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Combat_arabia_v03.wav",
+      "seconds": 71.11111111111111,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -1.7618735840159112,
+      "rmsDbfs": -17.077704566691203,
+      "dc": [
+        -5.663657674984056e-9,
+        -2.7053210200095663e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 3134402,
+      "seamDelta": 0.001312255859375,
+      "maxExactSilenceMs": 0.022675736961451247,
+      "sha256": "b9ba250ddbbabd66b13024db51a4838ace896624e977c2b8ae5951d83834e266",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 858,
+        "beats": 128
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_boss_arabia",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Boss_arabia_v03.wav",
+      "seconds": 41.73913832199546,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -2.244528625119861,
+      "rmsDbfs": -17.077704454438827,
+      "dc": [
+        -4.824596367012804e-9,
+        -6.963334962698892e-10
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 1839860,
+      "seamDelta": 0.001434326171875,
+      "maxExactSilenceMs": 0,
+      "sha256": "cf4c086eaf1d0d68106f4444dad86c5e0070deafc91b0e8df0a2461b8d1c65c7",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 690,
+        "beats": 96
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_combat_russia",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Combat_russia_v03.wav",
+      "seconds": 62.60868480725624,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -3.525536986515885,
+      "rmsDbfs": -17.077703996973515,
+      "dc": [
+        -9.947624978133263e-11,
+        -2.2769008283282804e-9
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 2760062,
+      "seamDelta": 0.00927734375,
+      "maxExactSilenceMs": 0,
+      "sha256": "bf3fcf27cef3ab0e3d41c75db7feec220509f02e3549f54bb690213cd0ce493e",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 978,
+        "beats": 144
+      },
+      "issues": []
+    },
+    {
+      "cue": "music_boss_russia",
+      "file": "Assets/CodexArt/Audio/SevenLands_v03/MUS_Boss_russia_v03.wav",
+      "seconds": 45,
+      "channels": 2,
+      "sampleRate": 44100,
+      "pcmBits": 16,
+      "peakDbfs": -3.479912504133249,
+      "rmsDbfs": -17.077704388690044,
+      "dc": [
+        -1.1456586396132527e-8,
+        -1.6500560004094232e-8
+      ],
+      "clippedSamples": 0,
+      "stereoDifferentSamples": 1983751,
+      "seamDelta": 0.0009765625,
+      "maxExactSilenceMs": 0.022675736961451247,
+      "sha256": "d39009c9e5aaeb56c32dd4b58757a48f33692e91a9e82843cd6f94996ced8591",
+      "metaExists": false,
+      "midi": {
+        "tracks": 6,
+        "ppq": 480,
+        "noteOns": 884,
+        "beats": 120
+      },
+      "issues": []
+    }
+  ]
+}

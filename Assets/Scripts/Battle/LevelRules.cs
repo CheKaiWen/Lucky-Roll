@@ -9,11 +9,13 @@ namespace LuckyNumber
     {
         public int chasers;
         public int shooters;
+        public int specials;
 
-        public Wave(int chasers, int shooters)
+        public Wave(int chasers, int shooters, int specials)
         {
             this.chasers = chasers;
             this.shooters = shooters;
+            this.specials = specials;
         }
     }
 
@@ -34,7 +36,6 @@ namespace LuckyNumber
         public int bustLimit = 14;
         /// <summary>The narrator's language, and the first language on the intro screen.</summary>
         public Language language;
-        public string combatMusic;
         public string footstepCue;
         public int chaserHp;
         public int shooterHp;
@@ -53,6 +54,8 @@ namespace LuckyNumber
         public string DefeatLine => Loc.T("defeat." + id);
         public string LuckyText => string.Join(", ", luckyNumbers);
         public string CursedText => cursedNumberMoves ? MovingNumber : string.Join(", ", cursedNumbers);
+        public string CombatMusic => "music_combat_" + id;
+        public string BossMusic => "music_boss_" + id;
 
         const string MovingNumber = "?";
 
@@ -67,7 +70,6 @@ namespace LuckyNumber
             cursedNumbers = new[] { 4, 14 },
             bustLimit = 20,
             language = Language.Chinese,
-            combatMusic = GameSound.MusicChina,
             footstepCue = GameSound.FootstepStone,
             chaserHp = 8,
             shooterHp = 6,
@@ -83,7 +85,6 @@ namespace LuckyNumber
             cursedNumbers = new[] { 13 },
             bustLimit = 21,
             language = Language.English,
-            combatMusic = GameSound.MusicVegas,
             footstepCue = GameSound.FootstepWood,
             chaserHp = 10,
             shooterHp = 8,
@@ -99,7 +100,6 @@ namespace LuckyNumber
             luckyNumbers = new[] { 7 },
             cursedNumbers = new[] { 4, 9 },
             language = Language.Japanese,
-            combatMusic = GameSound.MusicJapan,
             footstepCue = GameSound.FootstepWood,
             chaserHp = 12,
             shooterHp = 10,
@@ -117,7 +117,6 @@ namespace LuckyNumber
             cursedNumbers = new[] { 13 },
             bustLimit = 16,
             language = Language.Malay,
-            combatMusic = GameSound.MusicChina,
             footstepCue = GameSound.FootstepWood,
             chaserHp = 12,
             shooterHp = 10,
@@ -135,7 +134,6 @@ namespace LuckyNumber
             cursedNumbers = new[] { 10, 20 },
             bustLimit = 25,
             language = Language.Tamil,
-            combatMusic = GameSound.MusicChina,
             footstepCue = GameSound.FootstepStone,
             chaserHp = 14,
             shooterHp = 12,
@@ -154,7 +152,6 @@ namespace LuckyNumber
             cursedNumberMoves = true,
             bustLimit = 20,
             language = Language.Arabic,
-            combatMusic = GameSound.MusicJapan,
             footstepCue = GameSound.FootstepStone,
             chaserHp = 14,
             shooterHp = 12,
@@ -173,7 +170,6 @@ namespace LuckyNumber
             evenBlastsAreWeak = true,
             bustLimit = 27,
             language = Language.Russian,
-            combatMusic = GameSound.MusicVegas,
             footstepCue = GameSound.FootstepStone,
             chaserHp = 16,
             shooterHp = 14,

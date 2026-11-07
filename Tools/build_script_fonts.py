@@ -23,6 +23,9 @@ ARABIC_SOURCE = "Tools/fonts/NotoSansArabic-Regular.ttf"
 TAMIL_SOURCE = "Tools/fonts/NotoSansTamil-Regular.ttf"
 FIRST_ARABIC_CODE = 0xE000
 FIRST_TAMIL_CODE = 0xF000
+FIRST_ICON_CODE = 0xF800
+ICON_COUNT = 64
+ICON_ADVANCE = 1200
 LAST_CODE = 0xF8FF
 
 ARABIC_WORD = re.compile("[؀-ۿݐ-ݿ]+")
@@ -109,6 +112,14 @@ def bake(source, strings, first_code, family):
         added.append((name, glyph, pen_x))
         codes[string] = code
         mapping[code] = name
+
+    if first_code == FIRST_TAMIL_CODE:
+        for index in range(ICON_COUNT):
+            name = f"icon{index}"
+            glyph = TTGlyphPen(glyph_set).glyph()
+            glyf[name] = glyph
+            added.append((name, glyph, ICON_ADVANCE))
+            mapping[FIRST_ICON_CODE + index] = name
 
     font.setGlyphOrder(list(dict.fromkeys(order + [name for name, _, _ in added])))
     for name, glyph, advance in added:

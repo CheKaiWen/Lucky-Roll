@@ -264,6 +264,7 @@ namespace LuckyNumber
         {
             GameSound.Play(GameSound.Bell);
             game.ShowBlast(Player.Position, false, RingRadius);
+            foreach (var enemy in game.Enemies) enemy.Trait?.OnBellToll();
 
             Vector2 above = Player.Position + Vector2.up * 1.7f;
             if (Player.IsMoving)
@@ -398,6 +399,32 @@ namespace LuckyNumber
             }
         }
 
+        /// <summary>The closest tile to a point, for monkeys to raid.</summary>
+        public bool NearestTile(Vector2 point, out Vector2 found)
+        {
+            found = point;
+            float best = float.MaxValue;
+            foreach (Tile tile in tiles)
+            {
+                float distance = Vector2.Distance(tile.Marker.transform.position, point);
+                if (distance >= best) continue;
+                best = distance;
+                found = tile.Marker.transform.position;
+            }
+            return tiles.Count > 0;
+        }
+
+        /// <summary>Takes the tile at a point off the board. It grows back as usual.</summary>
+        public void StealTile(Vector2 point)
+        {
+            Tile tile = tiles.Find(candidate => (Vector2)candidate.Marker.transform.position == point);
+            if (tile == null) return;
+
+            tiles.Remove(tile);
+            Object.Destroy(tile.Marker);
+            game.StartCoroutine(Regrow(tile, game.CurrentRoom));
+        }
+
         IEnumerator Regrow(Tile tile, Room room)
         {
             yield return new WaitForSeconds(RegrowSeconds);
@@ -520,7 +547,7 @@ namespace LuckyNumber
         const int HalfTicket = 3;
         const int LuckyTicketHeal = 1;
         const int LuckyTicketCoins = 10;
-        const string EmptyDigit = "_";
+        const string EmptyDigit = "\u00B7";
 
         struct Link
         {

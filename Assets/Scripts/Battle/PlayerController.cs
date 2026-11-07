@@ -124,6 +124,9 @@ namespace LuckyNumber
         public bool IsMoving => moveInput != Vector2.zero || IsDashing;
         public int FreeLuckyBlasts => freeLuckyBlastsLeft;
         public Vector2 Position => transform.position;
+
+        /// <summary>The way the player is facing.</summary>
+        public Vector2 Aim => aimDirection;
         public bool IsDashing => Time.time < dashUntil;
         public bool IsStunned => Time.time < stunUntil;
         public bool IsCursed => Time.time < cursedUntil;
@@ -300,7 +303,7 @@ namespace LuckyNumber
         /// <summary>Moves the total by a set amount, as if a die had landed.</summary>
         public void AddToTotal(int amount)
         {
-            Score(Mathf.Max(amount, -Meter.Total));
+            Score(amount);
         }
 
         public void SetLuckyTotal(int total)
@@ -424,11 +427,11 @@ namespace LuckyNumber
         {
             if (scores) face = Meter.Nudge(face);
             int damage = DieDamage(face);
-            int score = game.Mechanic.ScoreFor(enemy, face);
+            int score = game.Mechanic.ScoreFor(enemy, enemy.Trait != null ? enemy.Trait.ScoreFor(face) : face);
             Vector2 hitPoint = enemy.transform.position;
 
             GameSound.Play(GameSound.DiceHit);
-            enemy.TakeDamage(damage, direction);
+            enemy.TakeDamage(damage, direction, face);
             DiceDamage += damage;
             game.Feel.PopupSprite(hitPoint + Vector2.up * 1.3f, Art.Get("ui/die_" + face));
             game.Feel.HitStop(0.03f);
@@ -462,8 +465,10 @@ namespace LuckyNumber
 
         void Score(int amount)
         {
+            if (amount == 0) return;
+
             Vector2 headline = Position + Vector2.up * 1.7f;
-            switch (Meter.Add(amount))
+            switch (Meter.Add(Mathf.Max(amount, -Meter.Total)))
             {
                 case RollOutcome.Lucky:
                     GameSound.Play(GameSound.LuckyReady);

@@ -1,0 +1,394 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83bfcf9f9d8bffb47b96363bd8ce00c4, type: 3}
+  m_Name: LuckyAudioLibrary_SevenLands_v03
+  m_EditorClassIdentifier: Assembly-CSharp::LuckyRoll.ArtAssets.GameAudioLibrary
+  cues:
+  - id: throw_dice
+    variations:
+    - {fileID: 8300000, guid: c52baa5ba5ed29b4ab0194af2a870b6c, type: 3}
+    - {fileID: 8300000, guid: 3f2840e16f493ae43a0a627ae5c40979, type: 3}
+    - {fileID: 8300000, guid: ecf42f718b1f33b49951b59f1041af88, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: dice_hit
+    variations:
+    - {fileID: 8300000, guid: a5ac25a953f6a2948a98e070385868bc, type: 3}
+    - {fileID: 8300000, guid: 341b8d3a0d0a61146bdbebb9806d3ea3, type: 3}
+    - {fileID: 8300000, guid: 932cf45d92e62b8469aba0f14794ae05, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: dice_miss
+    variations:
+    - {fileID: 8300000, guid: 15bb59130ee57264ea7ef4fb4ad02d91, type: 3}
+    - {fileID: 8300000, guid: f7ea0d87afdef20429e2fb8a0cfa5b14, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: dash
+    variations:
+    - {fileID: 8300000, guid: fffc4d7b2164e794ab0582a0d23557d9, type: 3}
+    - {fileID: 8300000, guid: 7c4ae3a5e63b85e4a83c2bcc536d164b, type: 3}
+    - {fileID: 8300000, guid: f3fe369e03d16cb4bbe962321a97c62e, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: footstep_stone
+    variations:
+    - {fileID: 8300000, guid: 92fc32df68e9d47438b7356effd2eb5d, type: 3}
+    - {fileID: 8300000, guid: 66d5d8ee38592f947a0237c817b7cd0a, type: 3}
+    - {fileID: 8300000, guid: 5e8035943bdf26d4880513b04c372b21, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.25
+    minimumInterval: 0.08
+    importance: 10
+  - id: footstep_wood
+    variations:
+    - {fileID: 8300000, guid: d4ce0b3dc537a094185528a093970720, type: 3}
+    - {fileID: 8300000, guid: db361da575d1c4c45afeb1eb177a330a, type: 3}
+    - {fileID: 8300000, guid: 9f5dac3468161a14097b482048802e2a, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.25
+    minimumInterval: 0.08
+    importance: 10
+  - id: player_hurt
+    variations:
+    - {fileID: 8300000, guid: 397a7f4b85f014f4ca7be84a98cf48b5, type: 3}
+    - {fileID: 8300000, guid: 60bed9ca82cd6e347b55c22f702366a1, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.7
+    minimumInterval: 0.035
+    importance: 95
+  - id: player_death
+    variations:
+    - {fileID: 8300000, guid: c38b29060e6938f429e4c223b6802058, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.7
+    minimumInterval: 0.035
+    importance: 95
+  - id: loot_coin
+    variations:
+    - {fileID: 8300000, guid: 0b40ca8eda4d4e74a883d16ecf0ca59f, type: 3}
+    - {fileID: 8300000, guid: bce41f2cabbda3d40a0b4e49105cbbab, type: 3}
+    - {fileID: 8300000, guid: f72e2e7dbf48be345b8138e448c32732, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: loot_upgrade
+    variations:
+    - {fileID: 8300000, guid: c2674d5a5c17bdd40bd577527857006e, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: ui_click
+    variations:
+    - {fileID: 8300000, guid: 12f0289ab6c621f48a70a4291258a89d, type: 3}
+    - {fileID: 8300000, guid: 05e6f79c6d2051748b92aa3c6f1b4e78, type: 3}
+    - {fileID: 8300000, guid: 7a5a5244fa716c84aa53ef3d05776dee, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: ui_hover
+    variations:
+    - {fileID: 8300000, guid: d3af1e6f545cd1b4599d0782f5745724, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: ui_back
+    variations:
+    - {fileID: 8300000, guid: 7ba4bb0005fbff04d88040c80ed99cb2, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: ui_deny
+    variations:
+    - {fileID: 8300000, guid: 60737f447e99fe0498bb93ba39c2712b, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: enemy_hit
+    variations:
+    - {fileID: 8300000, guid: 85ed0b328d782ba449e3270fd0f60a86, type: 3}
+    - {fileID: 8300000, guid: c5326543dd37d0048b3badec614bdc89, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: enemy_death
+    variations:
+    - {fileID: 8300000, guid: 0f08444455542fe4f92294e0b2ada09c, type: 3}
+    - {fileID: 8300000, guid: e6d8c9f470a90374ca29a1321a75ebbb, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: blast_normal
+    variations:
+    - {fileID: 8300000, guid: 0e5304e4d4a67fa429fc1b3354e8d2d6, type: 3}
+    - {fileID: 8300000, guid: 2fce25dc04405694c8bfb29da9c9a800, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: blast_lucky
+    variations:
+    - {fileID: 8300000, guid: 0738d8fb81c6d664f925ec69fc2da5d4, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: lucky_ready
+    variations:
+    - {fileID: 8300000, guid: 4aea9a8ef3e8a704193aa078f66a54dd, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: curse
+    variations:
+    - {fileID: 8300000, guid: 86a9b42342618344e9a91a2d114fd1fc, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: bust
+    variations:
+    - {fileID: 8300000, guid: 3afbc091679021649b2cc3f4e050dcc1, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: room_clear
+    variations:
+    - {fileID: 8300000, guid: e513b30077ab2d04aabd169e7cebaa63, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: door_open
+    variations:
+    - {fileID: 8300000, guid: dd857195a8748a5488a818a92b5c66ed, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: boss_warning
+    variations:
+    - {fileID: 8300000, guid: 182cb769457005542a33ce7c1c309661, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.7
+    minimumInterval: 0.035
+    importance: 95
+  - id: spawn_warning
+    variations:
+    - {fileID: 8300000, guid: 75fe15923254f1f41945e7a79c34e5f3, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: bell_108
+    variations:
+    - {fileID: 8300000, guid: 32b1ee7615c648444b5b4f8037556a6a, type: 3}
+    music: 0
+    loop: 0
+    volume: 0.5
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_combat_china
+    variations:
+    - {fileID: 8300000, guid: 36b45e2aaf7908947922806d385a52d9, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_combat_vegas
+    variations:
+    - {fileID: 8300000, guid: 32b7e2be7274d3045882dfe04052145a, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_combat_japan
+    variations:
+    - {fileID: 8300000, guid: ce6f724f38c0db6429c5d439db39cfeb, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_boss
+    variations:
+    - {fileID: 8300000, guid: b4778c8eef8f773458a599f3a6f117cb, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_menu
+    variations:
+    - {fileID: 8300000, guid: 844a256407a3fb1459bd807de57d47a2, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_death
+    variations:
+    - {fileID: 8300000, guid: 10c7209e718bfdb4db90e345c982da4c, type: 3}
+    music: 1
+    loop: 0
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_victory
+    variations:
+    - {fileID: 8300000, guid: 47d92457354b43b44bb17dbf6dcbb1e6, type: 3}
+    music: 1
+    loop: 0
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_hurt
+    variations:
+    - {fileID: 8300000, guid: 885d84c92144a8d4080534a363367d30, type: 3}
+    music: 1
+    loop: 0
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_boss_china
+    variations:
+    - {fileID: 8300000, guid: 3c971eb4ae40d2e49bbe48a1caa55fc0, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_boss_vegas
+    variations:
+    - {fileID: 8300000, guid: 4f40eab6c1302c44bb8bfead990712b9, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_boss_japan
+    variations:
+    - {fileID: 8300000, guid: 70c27f2d7e8ac644d9f307cd884d4399, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_combat_malaysia
+    variations:
+    - {fileID: 8300000, guid: 3ccca9ecaa7655e4981350ce1121e382, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_boss_malaysia
+    variations:
+    - {fileID: 8300000, guid: f83b913bbbe809d40bd95e920069c2b7, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_combat_india
+    variations:
+    - {fileID: 8300000, guid: b13e928b6ab13f14890245acdd1fc22f, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_boss_india
+    variations:
+    - {fileID: 8300000, guid: 2f01eec87966cfa4885f9bda3a9ab936, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_combat_arabia
+    variations:
+    - {fileID: 8300000, guid: 27d5b39df416a6c4b90cba388b824818, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_boss_arabia
+    variations:
+    - {fileID: 8300000, guid: da5ea141d74aca040adc7731e74c3a8c, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_combat_russia
+    variations:
+    - {fileID: 8300000, guid: d900ded4390627f45a00eb7439a68d1d, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50
+  - id: music_boss_russia
+    variations:
+    - {fileID: 8300000, guid: 9bc69ac238d5e9147ab4af350ec59c14, type: 3}
+    music: 1
+    loop: 1
+    volume: 0.8
+    minimumInterval: 0.035
+    importance: 50

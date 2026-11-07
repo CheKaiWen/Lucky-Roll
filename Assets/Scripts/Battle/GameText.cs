@@ -5,40 +5,47 @@ using UnityEngine.UI;
 namespace LuckyNumber
 {
     /// <summary>
-    /// A Text that can show Arabic and Tamil. It keeps the plain words as its text and only swaps in
-    /// the shaped glyphs while drawing. Other languages go through the normal Text path untouched.
+    /// A Text that can show Arabic, Tamil and icons. It keeps the plain words as its text and only
+    /// swaps in glyphs and pictures while drawing. Anything else goes through the normal Text path.
     /// </summary>
     public class GameText : Text
     {
         readonly UIVertex[] quad = new UIVertex[4];
 
+        CanvasRenderer iconRenderer;
+        Mesh iconMesh;
+
         public override float preferredWidth
         {
             get
             {
-                if (!ScriptText.NeedsShaping(m_Text)) return base.preferredWidth;
+                if (!IsSpecial) return base.preferredWidth;
 
                 var settings = GetGenerationSettings(Vector2.zero);
-                return cachedTextGeneratorForLayout.GetPreferredWidth(ScriptText.ForOneLine(m_Text), settings) / pixelsPerUnit;
+                return cachedTextGeneratorForLayout.GetPreferredWidth(ScriptText.ForOneLine(Icons.Insert(m_Text)), settings) / pixelsPerUnit;
             }
         }
 
+        bool IsSpecial => ScriptText.NeedsShaping(m_Text) || Icons.HasMarks(m_Text);
+
         protected override void OnPopulateMesh(VertexHelper toFill)
         {
-            if (font == null || !ScriptText.NeedsShaping(m_Text))
+            if (font == null || !IsSpecial)
             {
                 base.OnPopulateMesh(toFill);
+                ClearIcons();
                 return;
             }
 
             m_DisableFontTextureRebuiltCallback = true;
 
             var settings = GetGenerationSettings(rectTransform.rect.size);
-            string shaped = ScriptText.Shape(m_Text);
+            string shaped = ScriptText.Shape(Icons.Insert(m_Text));
             if (ScriptText.HasRightToLeft(shaped)) shaped = LayOutRightToLeft(shaped, ref settings);
 
             cachedTextGenerator.PopulateWithErrors(shaped, settings, gameObject);
             AddQuads(toFill);
+            DrawIcons(shaped);
 
             m_DisableFontTextureRebuiltCallback = false;
         }
@@ -88,6 +95,87 @@ namespace LuckyNumber
                 quad[corner].position.y += rounding.y;
                 if (corner == 3) toFill.AddUIVertexQuad(quad);
             }
+        }
+
+        /// <summary>
+        /// Puts each picture in the gap its blank glyph left. Pictures use another texture from the
+        /// font, so they get a renderer of their own on a child object.
+        /// </summary>
+        void DrawIcons(string shaped)
+        {
+            IList<UICharInfo> characters = cachedTextGenerator.characters;
+            IList<UILineInfo> lines = cachedTextGenerator.lines;
+            float unitsPerPixel = 1f / pixelsPerUnit;
+
+            using (var helper = new VertexHelper())
+            {
+                int line = 0;
+                int count = Mathf.Min(shaped.Length, characters.Count);
+                for (int i = 0; i < count; i++)
+                {
+                    while (line + 1 < lines.Count && lines[line + 1].startCharIdx <= i) line++;
+                    if (!Icons.IsIcon(shaped[i])) continue;
+
+                    float width = characters[i].charWidth * unitsPerPixel;
+                    float size = width * Icons.PictureShare;
+                    float left = characters[i].cursorPos.x * unitsPerPixel + (width - size) / 2f;
+                    float middle = (lines[line].topY - lines[line].height / 2f) * unitsPerPixel;
+                    AddIcon(helper, shaped[i], new Rect(left, middle - size / 2f, size, size));
+                }
+
+                if (helper.currentVertCount == 0)
+                {
+                    ClearIcons();
+                    return;
+                }
+
+                PrepareIconRenderer();
+                helper.FillMesh(iconMesh);
+                iconRenderer.SetMesh(iconMesh);
+            }
+        }
+
+        static void AddIcon(VertexHelper helper, char icon, Rect rect)
+        {
+            Rect uv = Icons.Uv(icon);
+            int start = helper.currentVertCount;
+            helper.AddVert(new Vector3(rect.xMin, rect.yMin), Color.white, new Vector4(uv.xMin, uv.yMin));
+            helper.AddVert(new Vector3(rect.xMin, rect.yMax), Color.white, new Vector4(uv.xMin, uv.yMax));
+            helper.AddVert(new Vector3(rect.xMax, rect.yMax), Color.white, new Vector4(uv.xMax, uv.yMax));
+            helper.AddVert(new Vector3(rect.xMax, rect.yMin), Color.white, new Vector4(uv.xMax, uv.yMin));
+            helper.AddTriangle(start, start + 1, start + 2);
+            helper.AddTriangle(start + 2, start + 3, start);
+        }
+
+        void PrepareIconRenderer()
+        {
+            if (iconRenderer != null) return;
+
+            var layer = new GameObject("Icons", typeof(RectTransform), typeof(CanvasRenderer));
+            var rect = (RectTransform)layer.transform;
+            rect.SetParent(rectTransform, false);
+            rect.anchorMin = rect.anchorMax = rectTransform.pivot;
+            rect.sizeDelta = Vector2.zero;
+
+            iconMesh = new Mesh();
+            iconRenderer = layer.GetComponent<CanvasRenderer>();
+            iconRenderer.materialCount = 1;
+            iconRenderer.SetMaterial(Canvas.GetDefaultCanvasMaterial(), 0);
+            iconRenderer.SetTexture(Icons.Texture);
+        }
+
+        void ClearIcons()
+        {
+            if (iconRenderer != null) iconRenderer.Clear();
+            if (iconRenderer != null) iconRenderer = null;
+            Transform old = transform.Find("Icons");
+            if (old != null) Destroy(old.gameObject);
+        }
+
+        protected override void OnDestroy()
+        {
+            if (iconMesh != null) Destroy(iconMesh);
+            base.OnDestroy();
         }
     }
 }

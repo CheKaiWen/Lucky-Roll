@@ -1,5 +1,44 @@
 # Codex 当前美术任务
 
+## 当前任务：七国专属音乐 v03（2026-11-07）
+
+用户要求只做每个国家关卡的独立背景音乐，避开Claude正在修改的feature和界面。已读取最新CLAUDE_STATUS.md与LevelRules.cs：当前七地区为china、vegas、japan、malaysia、india、arabia、russia。过场动画据Claude状态已取消，旧CUTSCENE任务不再继续；以下旧记录仅作历史保留。
+
+### 已实际制作
+
+- 7首地区战斗曲＋7首地区专属Boss曲，共14份WAV和14份多轨MIDI，总长755.98秒（约12分36秒）。
+- 文件在Assets/CodexArt/Audio/SevenLands_v03；AUDITION.md列出曲名、节奏、长度与试听文件。12秒试听在Design/Art/Review/Music_v03。
+- 七地区旋律、和声、节奏、编排独立。村庄6/8、印度7/8、俄罗斯3/4、赌场摇摆、古寺稀疏等；Boss另写主题变奏和鼓组，不共用旧Boss曲。
+- 作曲与编曲由Codex完成，Node.js自建合成器渲染，是原创电子/像素风软件合成配乐。没有调用外部音乐生成模型，没有第三方采样、现成歌曲、真人声音或宗教吟唱；不冒称真实乐器录音或交响乐。
+- 2026-11-07 用户明确选择「原创电子／像素风：我直接制作可播放的WAV与MIDI」，本包音色方向据此锁定。这是制作方向确认，不代表十四首已获听感验收。当前可发现的音乐生成插件不可用，未安装插件、未购买服务或下载采样。
+
+### 已完成技术检查
+
+Design/Art/Review/Music_v03/validation.json记录14/14通过：WAV PCM格式与长度、44.1kHz/16bit/立体声、非静音、无削波、左右声道有差异；14个音频哈希与14条主旋律事件序列均不同。MIDI格式和事件范围合法、各曲MIDI/WAV时长一致。无损源的循环边界采样差小于0.01满幅；没有把这当成压缩后或人耳循环验收。峰值约-4.02至-1.76dBFS。报告的RMS不是LUFS。
+
+作曲源：Design/Tools/compose-seven-lands-v03.mjs；显式主题/编排：Design/Art/SEVEN_LANDS_MUSIC_V03.json；独立校验：Design/Tools/audit-seven-lands-v03.mjs。旧Pack_v02未覆盖。
+
+### Unity与Claude交接
+
+Assets/CodexArt/Editor/SevenLandsMusicBuilder.cs只处理本批14首新音乐，导入后生成独立LuckyAudioLibrary_SevenLands_v03.asset，复制旧库SFX/公共音乐条目，在新库替换旧三地区引用并新增四地区及七Boss，预计45条cue。只为新音乐设置CompressedInMemory/Vorbis，保留立体声与44.1kHz，不修改旧音效、全局设置或场景。没有自动播放、切换场景、停止Play或构建WebGL。
+
+当前本项目尚未确认导入这批文件：新WAV还没有.meta，构建器还没有编译/导入，音乐库与unity-validation.json尚未生成。ArtRefreshBridge请求已写入但还未处理，不声称已在Editor编译或游戏内生效。
+
+Design/Collaboration/MUSIC_FOR_CLAUDE.md已写出全部cue映射及具体接入点，FOR_CLAUDE.md加入入口。Claude需换新库引用、设置七地区combatMusic，并将EnterRoom共用music_boss改为对应地区Boss cue。用户要求避免冲突，所以本轮未写Assets/Scripts、Assets/Scenes、Assets/Editor、ProjectSettings、Packages或Claude状态文件。交接是共享文件，尚无Claude本轮接收确认。
+
+### 尚未完成的验收
+
+- [x] 14份真实可播放WAV与14份MIDI已落盘，不是只给方案或提示词。
+- [x] 文件、时长、无削波、唯一性、MIDI与无损源接缝的技术校验通过。
+- [ ] 人耳试听、音色喜好、游戏内混音。
+- [ ] 本项目Editor编译/导入与原生音乐库生成报告。
+- [ ] Claude七地区/七Boss实际路由接入。
+- [ ] Unity压缩后循环试听及最终WebGL实测（按最新约定仅最终提交时构建）。
+
+发布申报应如实记录Codex辅助作曲/编曲和软件合成，不填不存在的外部音乐服务，也不称使用真人演奏。没有外部音乐素材许可需要冒充已核查；游戏活动的实际AI披露规则仍由提交时确认。
+
+## 历史记录：已取消的开场与此前美术任务
+
 ## 马来西亚开场：检查点二待审
 
 2026-11-06 用户说「人物形象我很喜欢，继续吧」，据此锁定五张既有角色设定，只执行 opening_malaysia。已完整阅读 CUTSCENE_PROMPTS_FOR_CODEX.md；现在交付视觉审片包并停止，等待用户与 Claude 确认。没有制作 region_china、region_vegas 或 region_japan 过场。

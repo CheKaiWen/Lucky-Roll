@@ -2,21 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "pv-check",
-      "runtimeExecutable": "python",
-      "runtimeArgs": [
-        "-I",
-        "-m",
-        "http.server",
-        "8094",
-        "--bind",
-        "127.0.0.1",
-        "--directory",
-        "C:/Users/Asus/AppData/Local/Temp/claude/b09ebafbca9f69cd/412897aa-b07f-4d3a-8334-77f4d553b2a8/scratchpad"
-      ],
-      "port": 8094
-    },
-    {
       "name": "lucky-roll-web",
       "runtimeExecutable": "python",
       "runtimeArgs": [

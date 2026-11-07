@@ -20,16 +20,20 @@ namespace LuckyNumber
         const float StrandHeight = 2f;
         const float AccentWidth = 5f;
         const float LabelShift = 14f;
+        const float SettleGap = 0.002f;
 
         static readonly Color PlateColor = new Color(0.1f, 0.09f, 0.15f, 0.82f);
         static readonly Color FillColor = new Color(1f, 0.945f, 0.804f);
         static readonly Color AccentColor = new Color(1f, 0.78f, 0.2f);
         static readonly Color FocusedText = new Color(0.09f, 0.08f, 0.15f);
+        static readonly Color SceneDim = new Color(0.5f, 0.5f, 0.55f);
+        static readonly Color ScrimColor = new Color(0.03f, 0.02f, 0.06f, 0.35f);
 
         RectTransform rect;
         RectTransform fill;
         RectTransform strand;
         RectTransform labelRect;
+        Image scene;
         Image accent;
         Text label;
         Outline outline;
@@ -40,6 +44,8 @@ namespace LuckyNumber
         Vector2 focusShift;
         Vector2 labelRest;
         float side = 1f;
+        float fillWidth;
+        float fillHeight;
         float focus;
         float arrival;
         float arrivalDelay;
@@ -53,7 +59,8 @@ namespace LuckyNumber
         /// <param name="order">Its place in the menu, which staggers its arrival.</param>
         /// <param name="drawStrand">Whether a line runs out from the edge, which suits a lone column.</param>
         /// <param name="mirrored">Flips the whole button for a language read from right to left.</param>
-        public void Build(Vector2 position, Vector2 size, Text text, Vector2 focusShift, int order, bool drawStrand, bool mirrored)
+        /// <param name="backdrop">A picture behind the text, which brightens on focus, or null.</param>
+        public void Build(Vector2 position, Vector2 size, Text text, Vector2 focusShift, int order, bool drawStrand, bool mirrored, Sprite backdrop)
         {
             rect = (RectTransform)transform;
             side = mirrored ? -1f : 1f;
@@ -75,8 +82,18 @@ namespace LuckyNumber
 
             GetComponent<Image>().color = PlateColor;
 
-            fill = AddBar("Fill", FillColor, new Vector2(0f, 0.5f), Vector2.zero, size);
-            fill.localScale = new Vector3(0f, 1f, 1f);
+            // The fill changes width rather than scale. A scale closing in on zero leaves a matrix the
+            // pixel-perfect canvas cannot invert, and the bar flashes across the screen as it shrinks.
+            fillWidth = backdrop != null ? 0f : size.x;
+            fillHeight = size.y;
+            fill = AddBar("Fill", FillColor, new Vector2(0f, 0.5f), Vector2.zero, new Vector2(0f, size.y));
+
+            if (backdrop != null)
+            {
+                scene = AddBar("Scene", SceneDim, new Vector2(0f, 0.5f), Vector2.zero, size).GetComponent<Image>();
+                scene.sprite = backdrop;
+                AddBar("Scrim", ScrimColor, new Vector2(0f, 0.5f), Vector2.zero, size);
+            }
 
             accent = AddBar("Accent", AccentColor, new Vector2(0f, 0.5f), Vector2.zero, new Vector2(AccentWidth, size.y)).GetComponent<Image>();
 
@@ -110,13 +127,22 @@ namespace LuckyNumber
 
             arrivalDelay -= deltaTime;
             if (arrivalDelay <= 0f) arrival = Ease(arrival, 1f, ArrivalRate, deltaTime);
-            focus = Ease(focus, Focused ? 1f : 0f, FocusRate, deltaTime);
+            float target = Focused ? 1f : 0f;
+            focus = Ease(focus, target, FocusRate, deltaTime);
+            if (Mathf.Abs(focus - target) < SettleGap) focus = target;
 
             group.alpha = arrival;
             rect.anchoredPosition = restPosition + focusShift * focus + Vector2.left * (ArrivalDistance * side * (1f - arrival));
 
-            fill.localScale = new Vector3(focus, 1f, 1f);
+            fill.sizeDelta = new Vector2(fillWidth * focus, fillHeight);
             strand.sizeDelta = new Vector2(strandLength * focus, StrandHeight);
+            if (scene != null)
+            {
+                scene.color = Color.Lerp(SceneDim, Color.white, focus);
+                labelRect.anchoredPosition = labelRest + Vector2.right * (LabelShift * focus);
+                return;
+            }
+
             label.color = Color.Lerp(restingText, FocusedText, focus);
 
             // A dark outline suits light text on the plate, but only smears dark text on the fill.
