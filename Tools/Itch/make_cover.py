@@ -1,44 +1,38 @@
-"""Draws the itch.io cover from the game's own art, using only numpy.
+"""Paints the itch.io cover from the game's own art, using only numpy and scipy.
 
 Run it from the project root:
 
     python -I -X utf8 Tools/Itch/make_cover.py Builds/Itch/cover.png
+    python -I -X utf8 Tools/Itch/make_cover.py Builds/Itch/cover_wide.png --wide
 
-It writes a 1260x1000 picture, twice the size itch.io recommends, so it stays sharp on large screens.
+The first writes 1260x1000, twice the size itch.io recommends. The second writes 1920x1080 for the
+trailer's last shot and the video thumbnail. Everything sits on one 6-pixel grid, so nothing looks
+blurred. The rays behind the blast are a roulette wheel and a rising sun at once.
 """
 import struct
 import sys
 import zlib
 
 import numpy as np
+from scipy import ndimage
+from scipy.cluster.vq import kmeans2
 
-WIDTH, HEIGHT = 1260, 1000
 ART = "Assets/Resources/Art/"
-HERO = "Assets/CodexArt/Textures/Hero_China_Idle_v01.png"
-LANDS = ("china", "vegas", "japan", "malaysia", "india", "arabia", "russia")
+ATLAS = "Assets/CodexArt/Animations/Hero_China_v01/Atlases/Hero_China_%s_v01.png"
+GRID = 6
 
-GOLD_TOP = np.array((255, 236, 150))
-GOLD_BOTTOM = np.array((245, 150, 30))
-INK = np.array((26, 14, 30))
-DIE_FACE = (255, 242, 214)
-DIE_SIDE = (206, 176, 140)
-PIP = (120, 24, 56)
-PIPS = {
-    3: ((-1, -1), (0, 0), (1, 1)),
-    4: ((-1, -1), (-1, 1), (1, -1), (1, 1)),
-    5: ((-1, -1), (-1, 1), (0, 0), (1, -1), (1, 1)),
-    6: ((-1, -1), (0, -1), (1, -1), (-1, 1), (0, 1), (1, 1)),
-}
+INK = (20, 10, 26)
+WHITE = (255, 252, 236)
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 - 0.47
 
-LETTERS = {
-    "L": ("X....", "X....", "X....", "X....", "X....", "X....", "XXXXX"),
-    "U": ("X...X", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."),
-    "C": (".XXXX", "X....", "X....", "X....", "X....", "X....", ".XXXX"),
-    "K": ("X...X", "X..X.", "X.X..", "XX...", "X.X..", "X..X.", "X...X"),
-    "Y": ("X...X", "X...X", ".X.X.", "..X..", "..X..", "..X..", "..X.."),
-    "R": ("XXXX.", "X...X", "X...X", "XXXX.", "X.X..", "X..X.", "X...X"),
-    "O": (".XXX.", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."),
-    " ": (".....",) * 7,
+HOT = [(255, 214, 92), (255, 158, 48), (240, 84, 40), (205, 34, 46), (138, 18, 52), (74, 14, 52), (36, 12, 44), (20, 10, 32)]
+DARK = [(255, 130, 44), (214, 50, 42), (150, 22, 50), (96, 14, 52), (56, 12, 48), (32, 11, 40), (20, 10, 32), (14, 8, 26)]
+
+FONT = {
+    "L": "X... X... X... X... X... X... XXXX", "U": "X...X X...X X...X X...X X...X X...X .XXX.",
+    "C": ".XXXX X.... X.... X.... X.... X.... .XXXX", "K": "X...X X..X. X.X.. XX... X.X.. X..X. X...X",
+    "Y": "X...X X...X .X.X. ..X.. ..X.. ..X.. ..X..", "R": "XXXX. X...X X...X XXXX. X.X.. X..X. X...X",
+    "7": "XXXXX ....X ...X. ..X.. ..X.. ..X.. ..X..",
 }
 
 
@@ -109,145 +103,367 @@ def write_png(path, rgb):
         file.write(chunk(b"IEND", b""))
 
 
-def scaled(image, scale):
-    """Nearest-neighbour, which keeps pixel art crisp."""
-    height, width = image.shape[:2]
-    ys = (np.arange(int(height * scale)) / scale).astype(int)
-    xs = (np.arange(int(width * scale)) / scale).astype(int)
-    return image[ys][:, xs]
+
+def glyph(letter):
+    return np.array([[c == "X" for c in row] for row in FONT[letter].split(" ")])
 
 
-def paste(canvas, image, left, top, opacity=1.0):
-    height, width = image.shape[:2]
-    x0, y0 = max(0, left), max(0, top)
-    x1, y1 = min(WIDTH, left + width), min(HEIGHT, top + height)
+def hero(pose, row, column, cell):
+    """Resamples one atlas frame onto a clean pixel grid with a small palette."""
+    atlas = read_png(ATLAS % pose)
+    size = atlas.shape[1] // 4
+    frame = atlas[row * size:(row + 1) * size, column * size:(column + 1) * size].astype(np.float32)
+    opaque = frame[..., 3] > 170
+    ys, xs = np.where(opaque)
+    frame = frame[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+
+    height = int(round(frame.shape[0] / cell))
+    width = int(round(frame.shape[1] / cell))
+    out = np.zeros((height, width, 4), np.float32)
+    for y in range(height):
+        y0, y1 = int(y * cell), max(int(y * cell) + 1, int((y + 1) * cell))
+        for x in range(width):
+            x0, x1 = int(x * cell), max(int(x * cell) + 1, int((x + 1) * cell))
+            part = frame[y0:y1, x0:x1].reshape(-1, 4)
+            solid = part[part[:, 3] > 170]
+            if len(part) and len(solid) >= 0.5 * len(part):
+                out[y, x, :3] = np.median(solid[:, :3], axis=0)
+                out[y, x, 3] = 255
+
+    mask = out[..., 3] > 0
+    mask = ndimage.binary_opening(mask, np.ones((2, 2))) | (ndimage.binary_erosion(mask) & mask)
+    labels, count = ndimage.label(mask)
+    if count > 1:
+        sizes = ndimage.sum(mask, labels, range(1, count + 1))
+        mask = labels == 1 + int(np.argmax(sizes))
+    out[~mask] = 0
+
+    colors = out[mask][:, :3]
+    centers, labels = kmeans2(colors, 22, seed=3, minit="++")
+    out[..., :3][mask] = centers[labels]
+    return out
+
+
+def paste(canvas, sprite, x, y):
+    height, width = sprite.shape[:2]
+    canvas_height, canvas_width = canvas.shape[:2]
+    x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + width, canvas_width), min(y + height, canvas_height)
     if x1 <= x0 or y1 <= y0:
         return
-    part = image[y0 - top:y1 - top, x0 - left:x1 - left].astype(np.float32)
-    alpha = part[..., 3:4] / 255.0 * opacity
-    canvas[y0:y1, x0:x1] = canvas[y0:y1, x0:x1] * (1.0 - alpha) + part[..., :3] * alpha
+    part = sprite[y0 - y:y1 - y, x0 - x:x1 - x]
+    solid = part[..., 3] > 127
+    canvas[y0:y1, x0:x1][solid] = part[..., :3][solid]
 
 
-def blur(mask, radius):
-    for _ in range(3):
-        for axis in (0, 1):
-            total = np.cumsum(mask, axis=axis)
-            shifted = np.roll(total, 2 * radius + 1, axis=axis)
-            shifted[(slice(None),) * axis + (slice(0, 2 * radius + 1),)] = 0
-            mask = np.roll(total - shifted, -radius, axis=axis) / (2 * radius + 1)
-    return mask
+def outlined(sprite, color=INK, thickness=1, second=None):
+    """Pads a sprite and rings it with an outline, and optionally a second, outer one."""
+    pad = thickness + (1 if second else 0) + 1
+    grown = np.zeros((sprite.shape[0] + pad * 2, sprite.shape[1] + pad * 2, 4), np.float32)
+    grown[pad:-pad, pad:-pad] = sprite
+    mask = grown[..., 3] > 127
+    ring = ndimage.binary_dilation(mask, ndimage.generate_binary_structure(2, 1), iterations=thickness)
+    if second:
+        outer = ndimage.binary_dilation(ring, ndimage.generate_binary_structure(2, 2))
+        grown[outer & ~ring] = (*second, 255)
+    grown[ring & ~mask] = (*color, 255)
+    return grown
 
 
-def seven_lands(center):
-    """A wheel of seven wedges, one land in each, turning on the hero like a roulette wheel."""
-    ys, xs = np.mgrid[0:HEIGHT, 0:WIDTH]
-    angle = np.arctan2(ys - center[1], xs - center[0]) + np.pi / 2.0 + np.pi / 7.0
-    share = (angle / (2.0 * np.pi)) % 1.0
-    wedge = (share * len(LANDS)).astype(int)
+def rim_lit(sprite, side, color=(255, 226, 130), share=0.75):
+    """Lights the edges that face the blast and shades the edges that do not."""
+    lit = sprite.copy()
+    mask = lit[..., 3] > 127
+    height, width = mask.shape
+    _, xs = np.mgrid[0:height, 0:width]
+    far = np.clip((xs / width) if side > 0 else (1 - xs / width), 0, 1)
+    lit[..., :3] *= (0.9 + 0.1 * far)[..., None]
+    for depth, strength in ((1, share), (2, share * 0.45)):
+        edge = mask & ~np.roll(mask, -side * depth, axis=1)
+        lit[..., :3][edge] = lit[..., :3][edge] * (1 - strength) + np.array(color) * strength
+    top = mask & ~np.roll(mask, 1, axis=0)
+    lit[..., :3][top] = lit[..., :3][top] * (1 - share * 0.55) + np.array(color) * share * 0.55
+    return lit
 
-    canvas = np.zeros((HEIGHT, WIDTH, 3), np.float32)
-    for index, land in enumerate(LANDS):
-        picture = read_png(f"{ART}scene/{land}.png")
-        scale = max(WIDTH / picture.shape[1], HEIGHT / picture.shape[0])
-        big = scaled(picture, scale)[:HEIGHT, :WIDTH, :3]
-        canvas[wedge == index] = big[wedge == index]
 
-    distance = np.hypot(xs - center[0], ys - center[1])
-    canvas *= (0.78 - 0.5 * np.clip(distance / 900.0, 0.0, 1.0))[..., None]
+def enemy(name, angle, scale=2, flip=False):
+    sprite = read_png(f"{ART}enemy/{name}.png").astype(np.float32)
+    if flip:
+        sprite = sprite[:, ::-1]
+    if scale != 1:
+        sprite = np.repeat(np.repeat(sprite, scale, 0), scale, 1)
+    if angle:
+        sprite = ndimage.rotate(sprite, angle, reshape=True, order=0, mode="constant")
+    return sprite
 
-    edge = np.abs(((share * len(LANDS)) + 0.5) % 1.0 - 0.5) * (2.0 * np.pi / len(LANDS)) * distance
-    line = np.clip(5.0 - edge, 0.0, 1.0)[..., None]
-    canvas = canvas * (1.0 - line) + GOLD_BOTTOM * line
+
+def ramp(palette, share, bayer):
+    index = np.clip(share * (len(palette) - 1) + bayer * 0.9, 0, len(palette) - 1)
+    return np.array(palette, np.float32)[np.round(index).astype(int)]
+
+
+def background(width, height, center, wedges=32):
+    ys, xs = np.mgrid[0:height, 0:width]
+    dx, dy = xs - center[0], ys - center[1]
+    radius = np.hypot(dx, dy)
+    angle = np.arctan2(dy, dx) / (2 * np.pi) + 0.5 + 0.03
+    wedge = (angle * wedges).astype(int) % wedges
+    bayer = BAYER[ys % 4, xs % 4]
+
+    share = np.clip((radius - 30) / (0.62 * max(width, height)), 0, 1) ** 0.78
+    share = np.clip(share + 0.75 * np.clip(1.0 - ys / (height * 0.3), 0, 1) ** 1.5, 0, 1)
+    light = ramp(HOT, share, bayer)
+    dark = ramp(DARK, share, bayer)
+    canvas = np.where((wedge % 2 == 0)[..., None], light, dark)
+
+    # Every seventh pair is a gold spoke: a roulette wheel seen as a burst of light.
+    gold = (wedge % 8 == 0) & (radius > 20) & (ys > height * 0.26)
+    gold_ramp = ramp([(255, 232, 130), (255, 196, 70), (240, 130, 40), (170, 70, 40), (90, 34, 44), (40, 16, 40)], share, bayer)
+    canvas[gold] = gold_ramp[gold]
     return canvas
 
 
-def glow(canvas, mask, radius, color, strength):
-    light = blur(mask.astype(np.float32), radius)[..., None]
-    canvas += light * np.array(color, np.float32) * strength
-    np.clip(canvas, 0.0, 255.0, canvas)
+def star(width, height, center, radius, teeth, depth, seed, squash=0.92):
+    """A jagged comic-book blast outline."""
+    rng = np.random.default_rng(seed)
+    ys, xs = np.mgrid[0:height, 0:width]
+    dx, dy = xs - center[0], (ys - center[1]) / squash
+    distance = np.hypot(dx, dy)
+    angle = (np.arctan2(dy, dx) / (2 * np.pi) + 0.5) * teeth
+    index = angle.astype(int) % teeth
+    phase = angle - np.floor(angle)
+    reach = 1.0 + rng.uniform(0.25, 1.0, teeth) * depth
+    next_reach = np.roll(reach, -1)
+    # Rises to a sharp point at the middle of each tooth.
+    shape = 1.0 - np.abs(phase - 0.5) * 2.0
+    outline = radius * (1.0 + (shape ** 1.6) * (reach[index] * 0.9 + next_reach[index] * 0.1 - 1.0 + depth * 0.25))
+    return distance < outline
 
 
-def title(canvas, text, top):
-    cell = 19
-    gap = 1
-    columns = len(text) * (5 + gap) - gap
-    rows = len(LETTERS["L"])
-    left = (WIDTH - columns * cell) // 2
-
-    mask = np.zeros((HEIGHT, WIDTH), bool)
-    for index, letter in enumerate(text):
-        for row, line in enumerate(LETTERS[letter]):
-            for column, mark in enumerate(line):
-                if mark == "X":
-                    x = left + (index * (5 + gap) + column) * cell
-                    y = top + row * cell
-                    mask[y:y + cell, x:x + cell] = True
-
-    from scipy import ndimage
-
-    outline = ndimage.binary_dilation(mask, ndimage.generate_binary_structure(2, 1), iterations=11)
-    shadow = np.roll(outline, 16, axis=0)
-    glow(canvas, outline, 26, GOLD_BOTTOM, 0.55)
-    canvas[shadow] = INK * 0.5
-    canvas[outline] = INK
-
-    share = np.clip((np.arange(HEIGHT) - top) / (rows * cell), 0.0, 1.0)[..., None]
-    gold = GOLD_TOP * (1.0 - share) + GOLD_BOTTOM * share
-    canvas[mask] = np.broadcast_to(gold[:, None, :], (HEIGHT, WIDTH, 3))[mask]
-
-    # A hard highlight across the middle of the letters, as on a stamped gold coin.
-    band = np.zeros((HEIGHT, WIDTH), bool)
-    band[top + cell * 3:top + cell * 3 + cell // 3] = True
-    canvas[mask & band] = (255, 250, 214)
+def blast(canvas, center):
+    height, width = canvas.shape[:2]
+    layers = (
+        (54, 15, 0.55, 2, (120, 16, 48)),
+        (50, 15, 0.5, 3, (224, 40, 40)),
+        (43, 13, 0.46, 5, (255, 112, 34)),
+        (35, 13, 0.42, 6, (255, 190, 60)),
+        (27, 11, 0.36, 8, (255, 238, 150)),
+        (18, 9, 0.3, 9, WHITE),
+    )
+    for radius, teeth, depth, seed, color in layers:
+        canvas[star(width, height, center, radius, teeth, depth, seed)] = color
 
 
-def die_picture(face):
-    """The game's dice are too small to enlarge, so this one is drawn for the cover in the same style."""
-    size = 26
-    die = np.zeros((size, size, 4), np.uint8)
-    die[1:size - 1, 0:size] = (*INK, 255)
-    die[0:size, 1:size - 1] = (*INK, 255)
-    die[1:size - 1, 1:size - 1] = (*DIE_SIDE, 255)
-    die[1:size - 3, 1:size - 2] = (*DIE_FACE, 255)
+def sparks(canvas, center, count, inner, outer, seed):
+    height, width = canvas.shape[:2]
+    rng = np.random.default_rng(seed)
+    colors = np.array([WHITE, (255, 226, 120), (255, 170, 60), (255, 110, 50)], np.float32)
+    for _ in range(count):
+        angle = rng.uniform(0, 2 * np.pi)
+        start = rng.uniform(inner, outer)
+        length = rng.uniform(2, 3 + start * 0.14)
+        color = colors[rng.integers(0, 4)]
+        for step in np.arange(0, length, 0.5):
+            x = int(center[0] + np.cos(angle) * (start + step))
+            y = int(center[1] + np.sin(angle) * (start + step))
+            if 0 <= x < width and 0 <= y < height:
+                canvas[y, x] = color
 
-    middle = (size - 3) // 2
-    step = 7
-    for row, column in PIPS[face]:
-        y = middle + row * step - 1
-        x = middle + column * step - 1
-        die[y:y + 4, x:x + 4] = (*PIP, 255)
-        die[y, x] = die[y, x + 3] = die[y + 3, x] = die[y + 3, x + 3] = (*DIE_FACE, 255)
+
+def block_text(letters, scale, gap):
+    """Lines up big pixel letters. A letter of None leaves a hole for a die."""
+    cell_w, cell_h = 5 * scale, 7 * scale
+    mask = np.zeros((cell_h, (cell_w + gap) * len(letters) - gap), bool)
+    for index, letter in enumerate(letters):
+        if letter is not None:
+            big = np.repeat(np.repeat(glyph(letter), scale, 0), scale, 1)
+            mask[:, index * (cell_w + gap):index * (cell_w + gap) + cell_w] = big
+    return mask
+
+
+def shear(mask, slant, rise):
+    """Italic slant plus an upward tilt, kept on the pixel grid."""
+    height, width = mask.shape
+    extra_x = int(abs(slant) * height) + 1
+    extra_y = int(abs(rise) * width) + 1
+    out = np.zeros((height + extra_y, width + extra_x), bool)
+    ys, xs = np.where(mask)
+    new_x = (xs + (height - 1 - ys) * slant).round().astype(int)
+    new_y = (ys + (width - 1 - xs) * rise).round().astype(int)
+    out[new_y, new_x] = True
+    return ndimage.binary_closing(out, np.ones((2, 2))) | out
+
+
+def logo_layer(canvas, mask, x, y, top, bottom, depth=3):
+    """Stamps gold letters with a heavy 3D block behind them."""
+    height, width = mask.shape
+    canvas_height, canvas_width = canvas.shape[:2]
+    pad = depth + 4
+    field = np.zeros((height + pad * 2, width + pad * 2), bool)
+    field[pad:pad + height, pad:pad + width] = mask
+
+    block = np.zeros_like(field)
+    for step in range(1, depth + 1):
+        block |= np.roll(np.roll(field, step, axis=0), -step // 2, axis=1)
+
+    outline = ndimage.binary_dilation(field | block, ndimage.generate_binary_structure(2, 2), iterations=2)
+
+    def stamp(area, values):
+        ys, xs = np.where(area)
+        keep = (ys + y - pad >= 0) & (ys + y - pad < canvas_height) & (xs + x - pad >= 0) & (xs + x - pad < canvas_width)
+        ys, xs = ys[keep], xs[keep]
+        if np.ndim(values) == 1:
+            canvas[ys + y - pad, xs + x - pad] = values
+        else:
+            canvas[ys + y - pad, xs + x - pad] = values[ys, xs]
+
+    stamp(outline, np.array(INK, np.float32))
+
+    rows = np.arange(field.shape[0])[..., None]
+    share = np.clip((rows - pad) / height, 0, 1)
+    side = np.array((176, 34, 40), np.float32) * (1 - share) + np.array((88, 14, 52), np.float32) * share
+    stamp(block, np.broadcast_to(side[:, None, :], (*field.shape, 3)))
+
+    gold = np.array(top, np.float32) * (1 - share) + np.array(bottom, np.float32) * share
+    stamp(field, np.broadcast_to(gold[:, None, :], (*field.shape, 3)))
+
+    # A hard shine along the top edge of every stroke and a band through the middle.
+    shine = field & ~np.roll(field, 2, axis=0)
+    stamp(shine, np.array((255, 252, 226), np.float32))
+    edge = field & ~np.roll(field, -2, axis=0)
+    stamp(edge, np.array((206, 84, 24), np.float32))
+
+
+def die_sprite(size, face):
+    """An ivory die with crimson pips, in the colours of the game's own dice."""
+    die = np.zeros((size, size, 4), np.float32)
+    die[:, :] = (255, 240, 208, 255)
+    die[-max(2, size // 8):, :] = (206, 168, 128, 255)
+    die[:, -max(1, size // 12):] = (206, 168, 128, 255)
+    die[0, :2] = die[0, -2:] = die[1, 0] = die[1, -1] = 0
+    die[-1, :2] = die[-1, -2:] = die[-2, 0] = die[-2, -1] = 0
+    pip = max(2, size // 5)
+    low, mid, high = size // 5, (size - pip) // 2, size - size // 5 - pip
+    spots = {
+        1: [(mid, mid)], 2: [(low, low), (high, high)], 3: [(low, low), (mid, mid), (high, high)],
+        4: [(low, low), (low, high), (high, low), (high, high)],
+        5: [(low, low), (low, high), (mid, mid), (high, low), (high, high)],
+        6: [(low, low), (low, high), (mid, low), (mid, high), (high, low), (high, high)],
+    }[face]
+    for y, x in spots:
+        die[y:y + pip, x:x + pip] = (150, 20, 50, 255)
+        die[y, x] = die[y, x + pip - 1] = die[y + pip - 1, x] = die[y + pip - 1, x + pip - 1] = (196, 90, 90, 255)
     return die
 
 
-def flying_die(canvas, face, left, top, scale):
-    die = scaled(die_picture(face), scale)
-    mask = np.zeros((HEIGHT, WIDTH), bool)
-    height, width = die.shape[:2]
-    mask[top:top + height, left:left + width] = die[:, :, 3] > 128
-    glow(canvas, mask, 22, GOLD_TOP, 0.9)
-    paste(canvas, die, left, top)
+def spun(sprite, angle):
+    return ndimage.rotate(sprite, angle, reshape=True, order=0, mode="constant")
+
+
+def streak(canvas, start, end, thickness, color):
+    length = int(np.hypot(end[0] - start[0], end[1] - start[1]))
+    height, width = canvas.shape[:2]
+    for step in range(length):
+        share = step / max(1, length)
+        half = max(0, int(round(thickness * share)))
+        x = int(start[0] + (end[0] - start[0]) * share)
+        y = int(start[1] + (end[1] - start[1]) * share)
+        canvas[max(0, y - half):min(height, y + half + 1), max(0, x):min(width, x + 1)] = color
+
+
+def cover(width, height, grid, layout):
+    center = layout["blast"]
+    canvas = background(width, height, center)
+    blast(canvas, center)
+    sparks(canvas, center, 150, 40, 130, 11)
+
+    for name, x, y, angle, flip in layout["enemies"]:
+        sprite = outlined(enemy(name, angle, flip=flip), INK, 1, (255, 232, 170))
+        paste(canvas, sprite, x, y)
+
+    # The giant lucky number at the heart of the blast.
+    number = shear(np.repeat(np.repeat(glyph("7"), 8, 0), 8, 1), 0.2, 0.0)
+    logo_layer(canvas, number, center[0] - number.shape[1] // 2, center[1] - number.shape[0] // 2,
+               (255, 255, 255), (255, 214, 70), 5)
+
+    body = hero(*layout["pose"], layout["cell"])
+    body[..., :3] = np.clip(body[..., :3] * layout.get("gain", 1.12) + 6, 0, 255)
+    body = outlined(rim_lit(body, 1), INK, 1)
+    bx, by = layout["hero"]
+    silhouette = np.zeros((height, width), bool)
+    y0, y1 = max(by, 0), min(by + body.shape[0], height)
+    x0, x1 = max(bx, 0), min(bx + body.shape[1], width)
+    silhouette[y0:y1, x0:x1] = body[y0 - by:y1 - by, x0 - bx:x1 - bx, 3] > 127
+    halo = ndimage.binary_dilation(silhouette, ndimage.generate_binary_structure(2, 2), iterations=1) & ~silhouette
+    ys, xs = np.mgrid[0:height, 0:width]
+    near = np.clip(1.0 - np.hypot(xs - center[0], ys - center[1]) / (width * 0.62), 0, 1)[..., None] ** 0.8
+    tone = np.array((150, 30, 56), np.float32) * (1 - near) + np.array((255, 196, 90), np.float32) * near
+    canvas[halo] = tone[halo]
+    paste(canvas, body, bx, by)
+
+    hand = layout["hand"]
+    for x, y, face, size, angle in layout["shrapnel"]:
+        sprite = outlined(spun(die_sprite(size, face), angle), INK, 1)
+        paste(canvas, sprite, x, y)
+
+    for index, (share, face, size, angle) in enumerate(layout["dice"]):
+        x = int(hand[0] + (center[0] - hand[0]) * share)
+        y = int(hand[1] + (center[1] - hand[1]) * share)
+        tail = (x - 26 * (center[0] - hand[0]) / np.hypot(center[0] - hand[0], center[1] - hand[1]),
+                y - 26 * (center[1] - hand[1]) / np.hypot(center[0] - hand[0], center[1] - hand[1]))
+        streak(canvas, tail, (x, y), size // 3, (255, 214, 100))
+        sprite = outlined(spun(die_sprite(size, face), angle), INK, 1)
+        paste(canvas, sprite, x - sprite.shape[1] // 2, y - sprite.shape[0] // 2)
+
+    scale, gap, space, slant = layout["title"]
+    tx, ty = layout["title_at"]
+    letters = list("LUCKY") + [" "] + ["R", None, "L", "L"]
+    die_size, die_angle = layout["title_die"]
+    die = outlined(spun(die_sprite(die_size, 5), die_angle), INK, 2)
+    widths = [space if l == " " else die.shape[1] - 5 if l is None else glyph(l).shape[1] * scale for l in letters]
+    mask = np.zeros((7 * scale, sum(widths) + gap * len(letters)), bool)
+    x = 0
+    die_x = 0
+    for letter, letter_width in zip(letters, widths):
+        if letter is None:
+            die_x = x
+        elif letter != " ":
+            mask[:, x:x + letter_width] = np.repeat(np.repeat(glyph(letter), scale, 0), scale, 1)
+        x += letter_width + gap
+    sheared = shear(mask, slant, 0.0)
+    logo_layer(canvas, sheared, tx, ty, (255, 246, 170), (255, 150, 28))
+    paste(canvas, die, tx + die_x - 3 + int(slant * 7 * scale / 2),
+          ty + (7 * scale - die.shape[0]) // 2 + 1)
+
+    picture = np.repeat(np.repeat(np.clip(canvas, 0, 255).astype(np.uint8), grid, 0), grid, 1)
+    return picture
+
+
+LAYOUTS = {
+    "cover": dict(
+        size=(1260, 1000), blast=(152, 108), pose=("sprint", 0, 3), hero=(-3, 62), cell=3.45, hand=(84, 82),
+        title=(4, 2, 5, 0.14), title_at=(1, 5), title_die=(26, -12),
+        dice=[(0.42, 6, 16, 24)],
+        shrapnel=[(92, 42, 3, 13, -30), (192, 150, 2, 12, 40)],
+        enemies=[("china_chaser_0", 170, 42, 28, False), ("vegas_special_0", 158, 122, -18, False),
+                 ("japan_chaser_0", 102, 130, 170, False), ("malaysia_chaser_0", 120, 37, -38, True)],
+    ),
+    "wide": dict(
+        size=(1920, 1080), blast=(226, 112), pose=("sprint", 0, 3), hero=(28, 62), cell=3.45, hand=(115, 82),
+        title=(4, 2, 5, 0.14), title_at=(56, 6), title_die=(26, -12),
+        dice=[(0.45, 6, 16, 24)],
+        shrapnel=[(150, 56, 3, 13, -30), (284, 150, 2, 12, 40)],
+        enemies=[("china_chaser_0", 268, 44, 28, False), ("vegas_special_0", 236, 134, -18, False),
+                 ("japan_chaser_0", 140, 134, 170, False), ("malaysia_chaser_0", 186, 46, -38, True),
+                 ("india_chaser_0", 20, 30, 16, False)],
+    ),
+}
 
 
 def main():
-    center = (WIDTH // 2, 640)
-    canvas = seven_lands(center)
-
-    hero = scaled(read_png(HERO), 0.62)
-    left = center[0] - hero.shape[1] // 2 - 10
-    top = HEIGHT - hero.shape[0] + 12
-    silhouette = np.zeros((HEIGHT, WIDTH), bool)
-    silhouette[top:HEIGHT, left:left + hero.shape[1]] = hero[:HEIGHT - top, :, 3] > 128
-    glow(canvas, silhouette, 40, (255, 190, 80), 1.1)
-    paste(canvas, hero, left, top)
-
-    flying_die(canvas, 6, 92, 320, 5)
-    flying_die(canvas, 5, 1000, 280, 4)
-    flying_die(canvas, 4, 150, 690, 4)
-    flying_die(canvas, 3, 1030, 640, 5)
-
-    title(canvas, "LUCKY ROLL", 48)
-    write_png(sys.argv[1], np.clip(canvas, 0.0, 255.0).astype(np.uint8))
+    layout = LAYOUTS["wide" if "--wide" in sys.argv else "cover"]
+    width, height = layout["size"]
+    cells_wide, cells_high = int(np.ceil(width / GRID)), int(np.ceil(height / GRID))
+    write_png(sys.argv[1], cover(cells_wide, cells_high, GRID, layout)[:height, :width])
 
 
 if __name__ == "__main__":

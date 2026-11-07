@@ -1,0 +1,440 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using LuckyNumber;
+
+/// <summary>
+/// Plays the real game with real keyboard and mouse input and records every frame for the trailer.
+/// The clock runs at exactly 60 frames per second whatever the machine manages, so the footage is smooth.
+/// </summary>
+public class VideoCapture
+{
+    const string Out = @"C:\Users\Asus\AppData\Local\Temp\claude\b09ebafbca9f69cd\4398e3d0-3f23-416c-9712-7393fed258fa\scratchpad\takes\";
+    const int Width = 1920, Height = 1080, Fps = 60;
+    const int EndlessFloor = 2;
+
+    // Boss footage: the fight lasts long enough to show its patterns, then a finishing blow is filmed.
+    const int BossHp = 2800;
+    const float BossSeconds = 22f;
+    const int FinishBeforeEndFrames = 300;
+    const int PostRollFrames = 150;
+    const int SignatureEveryFrames = 300;
+    const int PageFrames = 80;
+
+    Keyboard kb;
+    Mouse mouse;
+    RenderTexture target;
+    Texture2D grabbed;
+    FileStream file;
+    StringBuilder events;
+    StringBuilder track;
+    PlayerController tracked;
+    ArenaGame trackedGame;
+    int lastTotal;
+    float lastCharge;
+    int frame;
+
+    class Take
+    {
+        public string Name;
+        public int Level;
+        public int Floor;
+        public int Style;
+        public float Seconds;
+        public bool Greedy;
+
+        /// <summary>Holds out for a lucky number at least this high, for the footage of pushing your luck.</summary>
+        public int HoldFor;
+
+        /// <summary>Films the pages on the way in, one press at a time, instead of the fight.</summary>
+        public bool Pages;
+
+        public bool IsBoss => Floor == 10;
+
+        // The looks differ by land, so the seven fights do not all sparkle in the same colours.
+        public string[] Blessings => Greedy ? new string[0] : Builds[Level];
+    }
+
+    static readonly string[][] Builds =
+    {
+        new[] { "sharp", "wrist", "wide", "bang", "nudge" },
+        new[] { "golden", "nudge", "wrist", "sharp", "wide" },
+        new[] { "temple", "eater", "wide", "bang", "wrist" },
+        new[] { "feet", "step", "golden", "nudge", "wide" },
+        new[] { "charm", "mend", "golden", "nudge", "wrist" },
+        new[] { "bead", "eater", "wide", "bang", "nudge" },
+        new[] { "nerves", "gloves", "sharp", "wrist", "wide" },
+    };
+
+    static int[] Indexes(string[] ids)
+    {
+        return ids.Select(id => Upgrade.IndexOf(Upgrade.Every.First(upgrade => upgrade.Id == id))).ToArray();
+    }
+
+    static readonly Take[] Takes =
+    {
+        new Take { Name = "china_fight", Level = 0, Floor = EndlessFloor, Style = 1, Seconds = 13f },
+        new Take { Name = "china_boss", Level = 0, Floor = 10, Style = 1, Seconds = BossSeconds },
+        new Take { Name = "vegas_fight", Level = 1, Floor = EndlessFloor, Style = 2, Seconds = 13f },
+        new Take { Name = "vegas_boss", Level = 1, Floor = 10, Style = 2, Seconds = BossSeconds },
+        new Take { Name = "vegas_bust", Level = 1, Floor = EndlessFloor, Style = 0, Seconds = 14f, Greedy = true },
+        new Take { Name = "china_climb", Level = 0, Floor = EndlessFloor, Style = 0, Seconds = 20f, HoldFor = 18 },
+        new Take { Name = "vegas_climb", Level = 1, Floor = EndlessFloor, Style = 0, Seconds = 20f, HoldFor = 21 },
+        new Take { Name = "flow", Level = 0, Floor = 3, Style = 0, Seconds = 16f, Pages = true },
+        new Take { Name = "japan_fight", Level = 2, Floor = EndlessFloor, Style = 3, Seconds = 13f },
+        new Take { Name = "japan_boss", Level = 2, Floor = 10, Style = 3, Seconds = BossSeconds },
+        new Take { Name = "malaysia_fight", Level = 3, Floor = EndlessFloor, Style = 4, Seconds = 13f },
+        new Take { Name = "malaysia_boss", Level = 3, Floor = 10, Style = 4, Seconds = BossSeconds },
+        new Take { Name = "india_fight", Level = 4, Floor = EndlessFloor, Style = 5, Seconds = 13f },
+        new Take { Name = "india_boss", Level = 4, Floor = 10, Style = 5, Seconds = BossSeconds },
+        new Take { Name = "arabia_fight", Level = 5, Floor = EndlessFloor, Style = 6, Seconds = 13f },
+        new Take { Name = "arabia_boss", Level = 5, Floor = 10, Style = 6, Seconds = BossSeconds },
+        new Take { Name = "russia_fight", Level = 6, Floor = EndlessFloor, Style = 7, Seconds = 13f },
+        new Take { Name = "russia_boss", Level = 6, Floor = 10, Style = 7, Seconds = BossSeconds },
+    };
+
+    static void SetHp(EnemyController enemy, int hp, int maxHp)
+    {
+        typeof(EnemyController).GetProperty("MaxHp").GetSetMethod(true).Invoke(enemy, new object[] { maxHp });
+        typeof(EnemyController).GetProperty("Hp").GetSetMethod(true).Invoke(enemy, new object[] { hp });
+    }
+
+    IEnumerator Tap(Key key)
+    {
+        InputSystem.QueueStateEvent(kb, new KeyboardState(key));
+        yield return null;
+        InputSystem.QueueStateEvent(kb, new KeyboardState());
+        yield return null;
+    }
+
+    IEnumerator Boot()
+    {
+        InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        kb = InputSystem.GetDevice<Keyboard>() ?? InputSystem.AddDevice<Keyboard>();
+        mouse = InputSystem.GetDevice<Mouse>() ?? InputSystem.AddDevice<Mouse>();
+        kb.MakeCurrent();
+        mouse.MakeCurrent();
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = Vector2.zero });
+        SceneManager.LoadScene("Battle");
+        yield return null;
+        yield return null;
+        yield return new WaitForSecondsRealtime(0.6f);
+    }
+
+    /// <summary>Puts the HUD into the camera's picture, as it would be on a 1920 by 1080 screen.</summary>
+    static void PrepareCanvases(Camera camera)
+    {
+        foreach (Canvas canvas in Object.FindObjectsByType<Canvas>())
+        {
+            float factor = Width / 1280f;
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = camera;
+            canvas.planeDistance = 1f;
+            canvas.sortingOrder = Mathf.Max(canvas.sortingOrder, 1000);
+            var scaler = canvas.GetComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPixelSize;
+            scaler.scaleFactor = factor;
+            canvas.scaleFactor = factor;
+        }
+
+        foreach (var text in Object.FindObjectsByType<UnityEngine.UI.Text>()) text.SetAllDirty();
+        Canvas.ForceUpdateCanvases();
+    }
+
+    void Begin(string name)
+    {
+        Directory.CreateDirectory(Out);
+        file = new FileStream(Out + name + ".raw", FileMode.Create, FileAccess.Write, FileShare.None, 1 << 22);
+        events = new StringBuilder();
+        track = new StringBuilder();
+        tracked = null;
+        trackedGame = null;
+        lastTotal = -1;
+        lastCharge = 0f;
+        frame = 0;
+    }
+
+    void End(string name)
+    {
+        file.Dispose();
+        file = null;
+        File.WriteAllText(Out + name + ".txt", events.ToString());
+        File.WriteAllText(Out + name + ".pos", track.ToString());
+        Debug.Log($"CAPTURE {name}: {frame} frames");
+    }
+
+    void Heard(string message, string stack, LogType type)
+    {
+        const string Prefix = "SMOKE cue ";
+        if (file != null && message.StartsWith(Prefix)) events.Append(frame).Append(' ').Append(message.Substring(Prefix.Length)).Append('\n');
+    }
+
+    void Grab(Camera camera)
+    {
+        camera.targetTexture = target;
+        camera.Render();
+        camera.targetTexture = null;
+        RenderTexture.active = target;
+        grabbed.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
+        RenderTexture.active = null;
+
+        file.Write(grabbed.GetRawTextureData<byte>().AsReadOnlySpan());
+
+        // Where the hero is on screen and how busy the room is, for the edit.
+        if (tracked != null)
+        {
+            Vector3 seen = camera.WorldToViewportPoint(tracked.Position);
+            int total = tracked.Meter.Total;
+            if (total != lastTotal) events.Append(frame).Append(" total ").Append(total).Append('\n');
+            lastTotal = total;
+            if (lastCharge >= AttackStyle.FullCharge && tracked.Charge < AttackStyle.FullCharge) events.Append(frame).Append(" signature\n");
+            lastCharge = tracked.Charge;
+            track.Append(frame).Append(' ').Append(seen.x.ToString("F3", System.Globalization.CultureInfo.InvariantCulture)).Append(' ')
+                .Append(seen.y.ToString("F3", System.Globalization.CultureInfo.InvariantCulture)).Append(' ')
+                .Append(trackedGame.Enemies.Count).Append('\n');
+        }
+
+        frame++;
+    }
+
+    /// <summary>Plays like a person: circles the nearest enemy, throws, and sets the total off on a lucky number.</summary>
+    IEnumerator Fight(ArenaGame game, Take take)
+    {
+        Camera camera = Camera.main;
+        PlayerController player = game.Player;
+        tracked = player;
+        trackedGame = game;
+        int frames = Mathf.RoundToInt(take.Seconds * Fps);
+        float orbit = 1f;
+        Vector2 last = player.Position;
+        int still = 0;
+        int age = 0;
+        int quietFrames = 0;
+        bool bossReady = false;
+        bool finishing = false;
+
+        while (frame < frames && !game.Ended)
+        {
+            age++;
+            player.Heal(99);
+            if (age % SignatureEveryFrames == 1) player.Charge = AttackStyle.FullCharge;
+
+            if (take.IsBoss)
+            {
+                EnemyController boss = game.Enemies.FirstOrDefault(found => found.IsBoss);
+                if (boss != null && !bossReady)
+                {
+                    SetHp(boss, BossHp, BossHp);
+                    bossReady = true;
+                }
+                if (boss != null) boss.IsDeathless = false;
+                if (boss != null && !finishing && frame > frames - FinishBeforeEndFrames)
+                {
+                    SetHp(boss, Mathf.Min(boss.Hp, boss.MaxHp / 12), boss.MaxHp);
+                    finishing = true;
+                }
+            }
+
+            if (!game.PlayerHasControl)
+            {
+                InputSystem.QueueStateEvent(kb, new KeyboardState());
+                yield return Tap(Key.Digit1);
+                continue;
+            }
+
+            EnemyController enemy = game.Enemies
+                .OrderBy(found => found.IsBoss ? 0f : Vector2.Distance(found.transform.position, player.Position))
+                .FirstOrDefault();
+
+            if (enemy == null)
+            {
+                if (game.CurrentRoom != null && game.CurrentRoom.DoorIsOpen) break;
+                quietFrames++;
+                if (quietFrames > 240) break;
+                InputSystem.QueueStateEvent(kb, new KeyboardState());
+                yield return null;
+                Grab(camera);
+                continue;
+            }
+
+            quietFrames = 0;
+            Vector2 toEnemy = (Vector2)enemy.transform.position - player.Position;
+            float distance = toEnemy.magnitude;
+            Vector2 forward = toEnemy.normalized;
+            Vector2 wanted = new Vector2(-forward.y, forward.x) * orbit + forward * Mathf.Clamp((distance - 3.8f) / 2f, -1f, 1f);
+            wanted.x -= Mathf.Clamp((player.Position.x * Mathf.Abs(player.Position.x)) / 150f, -1.5f, 1.5f);
+            wanted.y -= Mathf.Clamp((player.Position.y * Mathf.Abs(player.Position.y)) / 40f, -1.5f, 1.5f);
+
+            still = (player.Position - last).sqrMagnitude < 0.0004f ? still + 1 : 0;
+            last = player.Position;
+            if (still > 15)
+            {
+                orbit = -orbit;
+                still = 0;
+            }
+
+            var keys = new List<Key>();
+            if (wanted.x > 0.25f) keys.Add(Key.D);
+            if (wanted.x < -0.25f) keys.Add(Key.A);
+            if (wanted.y > 0.25f) keys.Add(Key.W);
+            if (wanted.y < -0.25f) keys.Add(Key.S);
+            if (age % 140 == 70 && distance < 5f) keys.Add(Key.LeftShift);
+            if (age % SignatureEveryFrames == 12) keys.Add(Key.Q);
+            InputSystem.QueueStateEvent(kb, new KeyboardState(keys.ToArray()));
+
+            var state = new MouseState { position = camera.WorldToScreenPoint(enemy.transform.position) };
+            if (age % 8 < 2) state = state.WithButton(MouseButton.Left);
+
+            int total = player.Meter.Total;
+            bool detonate = !take.Greedy && total > 0 && (take.HoldFor > 0
+                ? total >= take.HoldFor && player.Meter.Rules.Judge(total) == Fortune.Lucky
+                : player.Meter.Rules.Judge(total) == Fortune.Lucky || total >= player.Meter.BustLimit - 3);
+            if (detonate && age % 8 >= 4) state = state.WithButton(MouseButton.Right);
+            InputSystem.QueueStateEvent(mouse, state);
+
+            yield return null;
+            Grab(camera);
+        }
+
+        InputSystem.QueueStateEvent(kb, new KeyboardState());
+        InputSystem.QueueStateEvent(mouse, new MouseState());
+
+        if (take.IsBoss)
+        {
+            for (int i = 0; i < PostRollFrames; i++)
+            {
+                yield return null;
+                Grab(camera);
+            }
+        }
+    }
+
+    /// <summary>The story page, the rules card and the shop, each held long enough to read.</summary>
+    IEnumerator FilmPages(ArenaGame game, Take take)
+    {
+        Camera camera = Camera.main;
+        int frames = Mathf.RoundToInt(take.Seconds * Fps);
+        Key[] presses = { Key.Enter, Key.Digit1, Key.Enter, Key.Digit1, Key.Digit2, Key.Enter };
+        int press = 0;
+        while (frame < frames)
+        {
+            for (int i = 0; i < PageFrames; i++)
+            {
+                yield return null;
+                Grab(camera);
+            }
+
+            if (game.PlayerHasControl) break;
+            yield return Tap(presses[press++ % presses.Length]);
+        }
+    }
+
+    IEnumerator Record(Take take)
+    {
+        PlayerPrefs.DeleteAll();
+        bool deep = take.Floor == EndlessFloor;
+        SaveGame.Write(new SaveData
+        {
+            levelIndex = take.Level, floor = take.Floor, style = take.Style, hp = 12, maxHp = 12, coins = take.Pages ? 400 : 0,
+            upgrades = Indexes(take.Blessings), enhanced = Indexes(take.Blessings),
+            endless = deep, stagesCleared = deep ? 6 : 0,
+            endlessOrder = deep ? new[] { take.Level, (take.Level + 1) % 7 } : null, endlessPosition = 0,
+        });
+        yield return Boot();
+        var game = Object.FindAnyObjectByType<ArenaGame>();
+        yield return new WaitForSecondsRealtime(1f);
+        if (take.Pages)
+        {
+            PrepareCanvases(Camera.main);
+            Time.captureFramerate = Fps;
+            Begin(take.Name);
+            yield return Tap(Key.Digit2);
+            yield return FilmPages(game, take);
+            End(take.Name);
+            Time.captureFramerate = 0;
+            yield break;
+        }
+
+        yield return Tap(Key.Digit2);
+        yield return new WaitForSecondsRealtime(1.2f);
+        for (int i = 0; i < 6 && !game.PlayerHasControl; i++)
+        {
+            yield return Tap(Key.Enter);
+            yield return new WaitForSecondsRealtime(0.6f);
+        }
+
+        Camera.main.aspect = (float)Width / Height;
+        Debug.Log($"CAPTURE {take.Name} start: control {game.PlayerHasControl} room {game.RoomsEntered} enemies {game.Enemies.Count} screen {Screen.width}x{Screen.height} aspect {Camera.main.aspect}");
+        PrepareCanvases(Camera.main);
+
+        Time.captureFramerate = Fps;
+        Begin(take.Name);
+        yield return Fight(game, take);
+        End(take.Name);
+        Time.captureFramerate = 0;
+    }
+
+    /// <summary>The main menu, the level grid and the zoom into a level.</summary>
+    IEnumerator RecordMenus()
+    {
+        PlayerPrefs.DeleteAll();
+        foreach (LevelRules place in LevelRules.Levels) SaveGame.MarkCleared(place);
+        yield return Boot();
+        Camera camera = Camera.main;
+        PrepareCanvases(camera);
+
+        Time.captureFramerate = Fps;
+        Begin("menu");
+        for (int i = 0; i < 80; i++)
+        {
+            yield return null;
+            Grab(camera);
+        }
+
+        yield return Tap(Key.Enter);
+        PrepareCanvases(camera);
+        for (int i = 0; i < 100; i++)
+        {
+            yield return null;
+            Grab(camera);
+        }
+
+        yield return Tap(Key.Digit3);
+        for (int i = 0; i < 200; i++)
+        {
+            yield return null;
+            Grab(camera);
+        }
+
+        End("menu");
+        Time.captureFramerate = 0;
+    }
+
+    [UnityTest, Timeout(7000000)]
+    public IEnumerator RecordEverything()
+    {
+        target = new RenderTexture(Width, Height, 24);
+        grabbed = new Texture2D(Width, Height, TextureFormat.RGB24, false);
+        Application.logMessageReceived += Heard;
+
+        string only = System.Environment.GetEnvironmentVariable("TAKES");
+        string[] names = string.IsNullOrEmpty(only) ? null : only.Split(',');
+        if (names == null || names.Contains("menu")) yield return RecordMenus();
+        foreach (Take take in Takes)
+        {
+            if (names == null || names.Contains(take.Name)) yield return Record(take);
+        }
+
+        Application.logMessageReceived -= Heard;
+        PlayerPrefs.DeleteAll();
+    }
+}
