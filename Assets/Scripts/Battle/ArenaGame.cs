@@ -159,6 +159,7 @@ namespace LuckyNumber
         bool teaching;
 
         public GameFeel Feel { get; private set; }
+        public AttackEffects Effects { get; private set; }
         public PlayerController Player { get; private set; }
         public LevelMechanic Mechanic { get; private set; }
         public IReadOnlyList<EnemyController> Enemies => enemies;
@@ -201,6 +202,8 @@ namespace LuckyNumber
             level = LevelRules.Levels[0];
             meter = new LuckMeter(level, rng);
             deck = new BlessingDeck(rng);
+            Effects = gameObject.AddComponent<AttackEffects>();
+            Effects.Init(deck);
             Player = PlayerController.Spawn(this, meter, gameCamera, heroVisual);
             Player.SetRegion(level);
             Feel.Follow(Player.transform);
@@ -535,17 +538,17 @@ namespace LuckyNumber
                     if (result.Mode == StartMode.Intro) yield break;
                 }
                 else if (picked == TalentsOption) yield return ShowTalents();
-                else if (picked == RulesOption) yield return ShowPage(Loc.T("menu.how"), RulesPage());
-                else if (picked == ControlsOption) yield return ShowPage(Loc.T("menu.controls"), Loc.T("page.controls"));
-                else if (picked == StoryOption) yield return ShowPage(Loc.T("menu.story"), Loc.T("page.story"));
+                else if (picked == RulesOption) yield return ShowPage(hud.ShowRulesPage);
+                else if (picked == ControlsOption) yield return ShowPage(hud.ShowControlsPage);
+                else if (picked == StoryOption) yield return ShowPage(hud.ShowStoryPage);
                 else yield return ShowSettings();
             }
         }
 
-        IEnumerator ShowPage(string title, string body)
+        IEnumerator ShowPage(System.Action<System.Action> show)
         {
             bool closed = false;
-            hud.ShowPage(title, body, () => closed = true);
+            show(() => closed = true);
             while (!closed) yield return null;
         }
 
@@ -681,14 +684,6 @@ namespace LuckyNumber
             return $"<size=19>{talent.Name}  {talent.Level}/{talent.MaxLevel}</size>\n<size=15>{talent.Description}\n<color=#e08a00>{state}</color></size>";
         }
 
-        static string RulesPage()
-        {
-            string page = Loc.T("page.rules") + "<size=17>";
-            for (int i = 0; i < LevelRules.Levels.Length; i++)
-                page += $"{i + 1}. {RulesLine(LevelRules.Levels[i], LevelRules.Levels[i].bustLimit)}\n";
-            return page + "</size>";
-        }
-
         static string RulesLine(LevelRules place, int bustLimit)
         {
             return Loc.F("page.rule_line", place.Name, place.LuckyText, place.CursedText, bustLimit);
@@ -740,16 +735,15 @@ namespace LuckyNumber
             GameSound.StopMusic();
             hud.SetFade(1f);
 
-            Language preferred = GameSettings.Language;
-            Language own = GameSettings.CanShow(level.language) ? level.language : preferred;
-            string first = $"{LevelIntros.Text(level.id, own)}\n\n{LevelIntros.Rules(level, own)}";
-            string second = preferred == own ? null : $"{LevelIntros.Text(level.id, preferred)}\n\n{LevelIntros.Rules(level, preferred)}";
+            Language mine = GameSettings.Language;
+            bool hasNarrator = level.language != mine && GameSettings.CanShow(level.language);
 
             var voice = Resources.Load<AudioClip>(VoiceFolder + level.id);
             if (voice != null) GameSound.PlayVoice(voice);
 
             bool done = false;
-            hud.ShowIntro(first, second, () => done = true);
+            hud.ShowIntro(LevelIntros.Page(level, mine), hasNarrator ? LevelIntros.Page(level, level.language) : null,
+                GameSettings.NameInGameLanguage(mine), GameSettings.NameInGameLanguage(level.language), () => done = true);
             while (!done) yield return null;
 
             GameSound.StopVoice();
@@ -1568,6 +1562,7 @@ namespace LuckyNumber
         {
             if (lucky) hud.FlashScreen();
             StartCoroutine(BlastRing(position, lucky ? Gold : Color.white, radius));
+            Effects.Blast(position, radius, lucky);
         }
 
         IEnumerator BlastRing(Vector2 position, Color color, float radius)

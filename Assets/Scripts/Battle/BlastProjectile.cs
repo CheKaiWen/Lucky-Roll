@@ -15,6 +15,8 @@ namespace LuckyNumber
         int bonusDamage;
         float radius;
         float expiresAt;
+        float nextTrailAt;
+        Vector2 heading;
         bool spent;
 
         public static void Spawn(ArenaGame game, PlayerController thrower, Vector2 position, Vector2 direction,
@@ -38,11 +40,18 @@ namespace LuckyNumber
             projectile.bonusDamage = bonusDamage;
             projectile.radius = blast.IsLucky ? radius * LuckyRadiusScale : radius;
             projectile.expiresAt = Time.time + Range / Speed;
+            projectile.heading = direction;
         }
 
         void Update()
         {
             if (Time.time >= expiresAt) Explode();
+
+            if (Time.time >= nextTrailAt)
+            {
+                nextTrailAt = Time.time + game.Effects.BlastTrailStep;
+                game.Effects.Trail(transform.position, heading);
+            }
         }
 
         void OnTriggerEnter2D(Collider2D other)

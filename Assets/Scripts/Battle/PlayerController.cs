@@ -124,6 +124,7 @@ namespace LuckyNumber
         public bool IsMoving => moveInput != Vector2.zero || IsDashing;
         public int FreeLuckyBlasts => freeLuckyBlastsLeft;
         public Vector2 Position => transform.position;
+        public AttackEffects Effects => game.Effects;
 
         /// <summary>The way the player is facing.</summary>
         public Vector2 Aim => aimDirection;
@@ -431,6 +432,7 @@ namespace LuckyNumber
             Vector2 hitPoint = enemy.transform.position;
 
             GameSound.Play(GameSound.DiceHit);
+            game.Effects.Hit(hitPoint);
             enemy.TakeDamage(damage, direction, face);
             DiceDamage += damage;
             game.Feel.PopupSprite(hitPoint + Vector2.up * 1.3f, Art.Get("ui/die_" + face));

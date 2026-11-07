@@ -21,6 +21,7 @@ namespace LuckyNumber
         const float AccentWidth = 5f;
         const float LabelShift = 14f;
         const float SettleGap = 0.002f;
+        const float ZoomTextFadeRate = 4f;
 
         static readonly Color PlateColor = new Color(0.1f, 0.09f, 0.15f, 0.82f);
         static readonly Color FillColor = new Color(1f, 0.945f, 0.804f);
@@ -34,15 +35,18 @@ namespace LuckyNumber
         RectTransform strand;
         RectTransform labelRect;
         Image scene;
+        Image scrim;
         Image accent;
         Text label;
         Outline outline;
         CanvasGroup group;
+        CanvasGroup zoomingText;
         Color restingText;
         Color restingOutline;
         Vector2 restPosition;
         Vector2 focusShift;
         Vector2 labelRest;
+        Vector2 zoomStart;
         float side = 1f;
         float fillWidth;
         float fillHeight;
@@ -50,7 +54,9 @@ namespace LuckyNumber
         float arrival;
         float arrivalDelay;
         float strandLength;
+        bool leaving;
 
+        public Vector2 Size => rect.sizeDelta;
         public bool Focused { get; set; }
         public Action Hovered { get; set; }
         public Action Clicked { get; set; }
@@ -92,7 +98,7 @@ namespace LuckyNumber
             {
                 scene = AddBar("Scene", SceneDim, new Vector2(0f, 0.5f), Vector2.zero, size).GetComponent<Image>();
                 scene.sprite = backdrop;
-                AddBar("Scrim", ScrimColor, new Vector2(0f, 0.5f), Vector2.zero, size);
+                scrim = AddBar("Scrim", ScrimColor, new Vector2(0f, 0.5f), Vector2.zero, size).GetComponent<Image>();
             }
 
             accent = AddBar("Accent", AccentColor, new Vector2(0f, 0.5f), Vector2.zero, new Vector2(AccentWidth, size.y)).GetComponent<Image>();
@@ -121,12 +127,38 @@ namespace LuckyNumber
         public void OnPointerEnter(PointerEventData eventData) => Hovered?.Invoke();
         public void OnPointerClick(PointerEventData eventData) => Clicked?.Invoke();
 
+        /// <summary>Sends the button off the way it came.</summary>
+        public void Leave() => leaving = true;
+
+        /// <summary>Carries the card to the middle of the screen, growing until its picture fills it.</summary>
+        /// <param name="progress">0 where the card rests, 1 at full size.</param>
+        /// <param name="fullSize">The scale at which the card covers the screen.</param>
+        public void ZoomIn(float progress, float fullSize)
+        {
+            if (zoomingText == null)
+            {
+                zoomStart = rect.anchoredPosition;
+                zoomingText = label.gameObject.AddComponent<CanvasGroup>();
+            }
+
+            float size = Mathf.Lerp(1f, fullSize, progress);
+            rect.localScale = new Vector3(side * size, size, 1f);
+            rect.anchoredPosition = Vector2.Lerp(zoomStart, Vector2.zero, progress);
+            zoomingText.alpha = 1f - Mathf.Clamp01(progress * ZoomTextFadeRate);
+
+            scene.color = Color.white;
+            scrim.color = Color.Lerp(ScrimColor, Color.clear, progress * ZoomTextFadeRate);
+        }
+
         void Update()
         {
+            if (zoomingText != null) return;
+
             float deltaTime = Time.unscaledDeltaTime;
 
             arrivalDelay -= deltaTime;
-            if (arrivalDelay <= 0f) arrival = Ease(arrival, 1f, ArrivalRate, deltaTime);
+            if (leaving) arrival = Ease(arrival, 0f, ArrivalRate, deltaTime);
+            else if (arrivalDelay <= 0f) arrival = Ease(arrival, 1f, ArrivalRate, deltaTime);
             float target = Focused ? 1f : 0f;
             focus = Ease(focus, target, FocusRate, deltaTime);
             if (Mathf.Abs(focus - target) < SettleGap) focus = target;

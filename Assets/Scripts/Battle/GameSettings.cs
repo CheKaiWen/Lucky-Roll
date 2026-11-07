@@ -29,6 +29,9 @@ namespace LuckyNumber
         /// <summary>Arabic and Tamil need fonts of their own, so they wait until those are in.</summary>
         public static bool CanShow(Language language) => !Greybox.NeedsFont(language) || Greybox.HasFont(language);
 
+        /// <summary>A language's name in the player's own language, so it can always be read.</summary>
+        public static string NameInGameLanguage(Language language) => Loc.T("language." + language.ToString().ToLowerInvariant());
+
         /// <summary>Each language in its own writing, for the settings page.</summary>
         public static string NameOf(Language language)
         {

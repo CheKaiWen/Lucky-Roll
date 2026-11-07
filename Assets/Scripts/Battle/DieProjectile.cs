@@ -20,6 +20,7 @@ namespace LuckyNumber
         bool spent;
         bool boomerang;
         bool returning;
+        float nextTrailAt;
         readonly HashSet<EnemyController> alreadyHit = new HashSet<EnemyController>();
 
         /// <summary>False for a die that deals damage without adding to the total.</summary>
@@ -29,7 +30,7 @@ namespace LuckyNumber
         {
             var dieObject = new GameObject("Die");
             dieObject.transform.position = position;
-            Greybox.AddSprite(dieObject, Art.Get("ui/die_blank"), Color.white, 20);
+            Greybox.AddSprite(dieObject, Art.Get("ui/die_blank"), thrower.Effects.DieTint, 20);
 
             var body = dieObject.AddComponent<Rigidbody2D>();
             body.gravityScale = 0f;
@@ -59,6 +60,12 @@ namespace LuckyNumber
         {
             transform.Rotate(0f, 0f, SpinDegreesPerSecond * Time.deltaTime);
             if (spent) return;
+
+            if (Time.time >= nextTrailAt)
+            {
+                nextTrailAt = Time.time + thrower.Effects.DieTrailStep;
+                thrower.Effects.Trail(transform.position, direction);
+            }
 
             if (returning) FlyHome();
             else if (Time.time >= expiresAt) EndFlight();

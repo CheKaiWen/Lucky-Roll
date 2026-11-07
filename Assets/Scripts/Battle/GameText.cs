@@ -14,6 +14,8 @@ namespace LuckyNumber
 
         CanvasRenderer iconRenderer;
         Mesh iconMesh;
+        Rect iconClip;
+        bool iconsClipped;
 
         public override float preferredWidth
         {
@@ -26,7 +28,40 @@ namespace LuckyNumber
             }
         }
 
+        public override float preferredHeight
+        {
+            get
+            {
+                if (!IsSpecial) return base.preferredHeight;
+
+                var settings = GetGenerationSettings(new Vector2(GetPixelAdjustedRect().size.x, 0f));
+                return cachedTextGeneratorForLayout.GetPreferredHeight(ScriptText.Shape(Icons.Insert(m_Text)), settings) / pixelsPerUnit;
+            }
+        }
+
         bool IsSpecial => ScriptText.NeedsShaping(m_Text) || Icons.HasMarks(m_Text);
+
+        public override void SetClipRect(Rect clipRect, bool validRect)
+        {
+            base.SetClipRect(clipRect, validRect);
+            iconClip = clipRect;
+            iconsClipped = validRect;
+            ClipIcons();
+        }
+
+        public override void Cull(Rect clipRect, bool validRect)
+        {
+            base.Cull(clipRect, validRect);
+            if (iconRenderer != null) iconRenderer.cull = canvasRenderer.cull;
+        }
+
+        void ClipIcons()
+        {
+            if (iconRenderer == null) return;
+
+            if (iconsClipped) iconRenderer.EnableRectClipping(iconClip);
+            else iconRenderer.DisableRectClipping();
+        }
 
         protected override void OnPopulateMesh(VertexHelper toFill)
         {
@@ -162,6 +197,7 @@ namespace LuckyNumber
             iconRenderer.materialCount = 1;
             iconRenderer.SetMaterial(Canvas.GetDefaultCanvasMaterial(), 0);
             iconRenderer.SetTexture(Icons.Texture);
+            ClipIcons();
         }
 
         void ClearIcons()

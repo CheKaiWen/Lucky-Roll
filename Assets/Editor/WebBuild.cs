@@ -8,6 +8,7 @@ public static class WebBuild
     const string OutputFolder = "Builds/WebGL";
     const string Scene = "Assets/Scenes/Battle.unity";
     const string ProductName = "Lucky Roll";
+    const string Template = "PROJECT:LuckyRoll";
     const int ViewWidth = 1280;
     const int ViewHeight = 720;
 
@@ -15,6 +16,7 @@ public static class WebBuild
     public static void Build()
     {
         PlayerSettings.productName = ProductName;
+        PlayerSettings.WebGL.template = Template;
         PlayerSettings.defaultWebScreenWidth = ViewWidth;
         PlayerSettings.defaultWebScreenHeight = ViewHeight;
 

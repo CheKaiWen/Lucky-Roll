@@ -264,6 +264,8 @@ namespace LuckyNumber
     {
         const float Speed = 1.8f;
         const float PreferredDistance = 5f;
+        const float WallMargin = 1f;
+        const float EdgePull = 4f;
 
         protected override void OnSpawned() => self.Collider.isTrigger = true;
 
@@ -273,7 +275,21 @@ namespace LuckyNumber
             velocity = Mathf.Abs(distance - PreferredDistance) < 1f
                 ? Vector2.zero
                 : ToPlayer.normalized * (distance > PreferredDistance ? Speed : -Speed);
+            velocity = KeptInRoom(velocity);
             return true;
+        }
+
+        /// <summary>
+        /// It drifts through blocks but not out of the room, where no die could reach it. The limit
+        /// tightens with the distance to the edge, so it settles there and comes back if knocked past.
+        /// </summary>
+        Vector2 KeptInRoom(Vector2 wanted)
+        {
+            float width = Room.HalfWidth - WallMargin;
+            float height = Room.HalfHeight - WallMargin;
+            wanted.x = Mathf.Clamp(wanted.x, (-width - Here.x) * EdgePull, (width - Here.x) * EdgePull);
+            wanted.y = Mathf.Clamp(wanted.y, (-height - Here.y) * EdgePull, (height - Here.y) * EdgePull);
+            return wanted;
         }
     }
 

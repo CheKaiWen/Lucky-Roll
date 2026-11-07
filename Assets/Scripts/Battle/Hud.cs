@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,7 +10,7 @@ using UnityEngine.UI;
 namespace LuckyNumber
 {
     /// <summary>All screen UI: hearts, the number track, banners, and the menu and upgrade screens.</summary>
-    public class Hud : MonoBehaviour
+    public partial class Hud : MonoBehaviour
     {
         const float ReferenceWidth = 1280f;
         const float ReferenceHeight = 720f;
@@ -58,13 +59,7 @@ namespace LuckyNumber
         static readonly Vector2 MenuBodySize = new Vector2(1100f, 60f);
         static readonly Vector2 ListFocusShift = new Vector2(26f, 0f);
 
-        const float PageTitleY = 295f;
-        const float PageBodyY = -5f;
         const float PageButtonX = -335f;
-        const float PageButtonY = -300f;
-        const int PageFontSize = 20;
-        const float PageLineSpacing = 0.85f;
-        static readonly Vector2 PageBodySize = new Vector2(1080f, 480f);
 
         const float CardSpacing = 306f;
         const float GridTopY = 118f;
@@ -91,16 +86,45 @@ namespace LuckyNumber
         static readonly Vector2 SummarySize = new Vector2(600f, 430f);
         const int SummaryFontSize = 20;
 
-        const float IntroTextY = 36f;
         const float IntroButtonY = -320f;
-        const float IntroLineSpacing = 0.85f;
         const float IntroFadeRate = 1.5f;
-        const int IntroFontSize = 21;
-        const int IntroSoloFontSize = 26;
-        const string IntroSecondSize = "18";
-        const string Paragraph = "\n\n";
-        const string IntroSecondColor = "#ffffffb8";
-        static readonly Vector2 IntroTextSize = new Vector2(1160f, 600f);
+        const int IntroSwitchFontSize = 22;
+        const int IntroSwitchChoice = 1;
+        const string IntroCurrentColor = "#e08a00";
+        static readonly Vector2 IntroSwitchSize = new Vector2(330f, 48f);
+        static readonly Vector2 IntroSwitchPosition = new Vector2(433f, 322f);
+
+        const float StoryWidth = 1060f;
+        const float StoryNumberY = 304f;
+        const float StoryNameY = 256f;
+        const float StoryRuleLineY = 208f;
+        const float StoryBodyTop = 190f;
+        const float StoryPanelBottom = -278f;
+        const float StoryPanelPadding = 14f;
+        const float StoryPanelGap = 14f;
+        const float StoryNumbersHeight = 40f;
+        const float StoryParagraphGap = 16f;
+        const float StoryBarX = 552f;
+        const float StoryBarWidth = 5f;
+        const float StoryThumbMinimum = 40f;
+        const float StoryWheelStep = 80f;
+        const float StoryKeySpeed = 480f;
+        const float StoryScrollRate = 16f;
+        const int StoryNumberFont = 22;
+        const int StoryNameFont = 46;
+        const int StoryBodyFont = 30;
+        const int StoryNumbersFont = 28;
+        const int StoryRuleFont = 23;
+        static readonly Vector2 StoryRuleLineSize = new Vector2(220f, 2f);
+        static readonly Color StoryPanelColor = new Color(0.1f, 0.09f, 0.15f, 1f);
+        static readonly Color StoryBarColor = new Color(1f, 1f, 1f, 0.14f);
+        static readonly Color StoryRuleColor = new Color(1f, 1f, 1f, 0.82f);
+
+        const int NoChoice = -1;
+        const float ZoomSeconds = 0.6f;
+        const float ZoomBlackoutStart = 0.6f;
+        const float ZoomOvershoot = 1.25f;
+        const float CurtainSeconds = 0.2f;
 
         static bool Mirrored => GameSettings.Language == Language.Arabic;
 
@@ -149,11 +173,21 @@ namespace LuckyNumber
         Text screenTitle;
         Text screenBody;
         CanvasGroup introText;
+        GameObject storyPage;
+        RectTransform scrollContent;
+        RectTransform scrollThumb;
+        float scrollRest;
+        float scrollOverflow;
+        float scrollTravel;
+        float scrollPosition;
+        float scrollTarget;
         Action<int> onChoice;
         HashSet<int> unavailableChoices;
         int focusedChoice;
         int gridColumns;
         int targetNumber;
+        int stayOpenChoice = NoChoice;
+        bool zoomIntoCards;
 
         public void Init(LuckMeter meter)
         {
@@ -419,23 +453,6 @@ namespace LuckyNumber
 
         bool IsUnavailable(int index) => unavailableChoices != null && unavailableChoices.Contains(index);
 
-        /// <summary>A page of reading with a way back.</summary>
-        public void ShowPage(string title, string body, Action onClose)
-        {
-            OpenScreen(title, body);
-            screenTitle.rectTransform.anchoredPosition = new Vector2(0f, PageTitleY);
-            screenBody.rectTransform.anchoredPosition = new Vector2(0f, PageBodyY);
-            screenBody.rectTransform.sizeDelta = PageBodySize;
-            screenBody.fontSize = PageFontSize;
-            screenBody.alignment = TextAnchor.UpperLeft;
-            screenBody.lineSpacing = PageLineSpacing;
-            screenBody.fontStyle = FontStyle.Normal;
-
-            onChoice = _ => onClose();
-            AddListButton(new Vector2(PageButtonX, PageButtonY), MenuButtonSize, Loc.T("menu.back"), 0);
-            FocusChoice(0, false);
-        }
-
         /// <summary>Cards in rows, with a way back as the last choice.</summary>
         /// <param name="unavailable">Cards shown greyed out and refused, or null.</param>
         /// <param name="backdrops">A picture behind each card, or null.</param>
@@ -485,6 +502,7 @@ namespace LuckyNumber
             onChoice = onPick;
             unavailableChoices = unavailable;
             gridColumns = columns;
+            zoomIntoCards = backdrops != null;
 
             for (int i = 0; i < cards.Count; i++)
             {
@@ -531,8 +549,15 @@ namespace LuckyNumber
             FocusChoice(0, false);
         }
 
-        /// <summary>White on black: the level's language, then the player's, or just one if they match.</summary>
-        public void ShowIntro(string first, string second, Action onContinue)
+        /// <summary>
+        /// The level's story, white on black, in one language at a time. It opens in the player's own
+        /// language so nothing unreadable appears unexplained, and a corner button offers the narrator's.
+        /// </summary>
+        /// <param name="mine">The story in the player's language.</param>
+        /// <param name="narrators">The story in the level's language, or null when there is nothing to switch to.</param>
+        /// <param name="myName">The player's language, named in the player's language.</param>
+        /// <param name="narratorName">The level's language, named in the player's language.</param>
+        public void ShowIntro(StoryPage mine, StoryPage narrators, string myName, string narratorName, Action onContinue)
         {
             CloseScreen();
             screen = AddFullScreen(root, Color.black).gameObject;
@@ -541,20 +566,193 @@ namespace LuckyNumber
             var words = new GameObject("Words", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
             Place(words, screen.transform, Vector2.zero, Vector2.zero);
             introText = words.GetComponent<CanvasGroup>();
-            introText.alpha = 0f;
 
-            // One text box, so the two languages flow on from each other at any length.
-            string body = second == null ? first : first + Paragraph + $"<size={IntroSecondSize}><color={IntroSecondColor}>{second}</color></size>";
-            Text text = AddText(words, new Vector2(0f, IntroTextY), IntroTextSize, second == null ? IntroSoloFontSize : IntroFontSize);
-            text.fontStyle = FontStyle.Normal;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.lineSpacing = IntroLineSpacing;
-            text.text = body;
-
-            onChoice = _ => onContinue();
             AddListButton(new Vector2(0f, IntroButtonY), MenuButtonSize, Loc.T("menu.next"), 0);
+
+            Text languages = null;
+            if (narrators != null)
+            {
+                languages = AddButton(IntroSwitchPosition, IntroSwitchSize, "", IntroSwitchChoice, ListFocusShift, false);
+                languages.fontSize = IntroSwitchFontSize;
+                stayOpenChoice = IntroSwitchChoice;
+            }
+
+            bool showingMine = true;
+
+            void ShowLanguage()
+            {
+                LayOutStory(words, showingMine ? mine : narrators);
+                introText.alpha = 0f;
+                if (languages != null) languages.text = $"{MarkCurrent(narratorName, !showingMine)} / {MarkCurrent(myName, showingMine)}";
+            }
+
+            ShowLanguage();
+
+            onChoice = index =>
+            {
+                if (index != IntroSwitchChoice)
+                {
+                    onContinue();
+                    return;
+                }
+
+                showingMine = !showingMine;
+                ShowLanguage();
+                FocusChoice(0, false);
+            };
+
             FocusChoice(0, false);
             screen.transform.SetAsLastSibling();
+        }
+
+        /// <summary>
+        /// The heading and the rules stay put, and the story fills the space between them. A story
+        /// too long for that space scrolls, so the type never has to shrink to fit.
+        /// </summary>
+        void LayOutStory(Transform parent, StoryPage page)
+        {
+            if (storyPage != null) Destroy(storyPage);
+            storyPage = new GameObject("Page", typeof(RectTransform));
+            Transform holder = storyPage.transform;
+            Place((RectTransform)holder, parent, Vector2.zero, Vector2.zero);
+
+            Text number = AddText(holder, new Vector2(0f, StoryNumberY), new Vector2(StoryWidth / 2f, 30f), StoryNumberFont);
+            number.color = ArenaGame.Gold;
+            number.text = page.Number;
+            Text name = AddText(holder, new Vector2(0f, StoryNameY), new Vector2(StoryWidth, 60f), StoryNameFont);
+            name.text = page.Name;
+            AddImage(holder, new Vector2(0f, StoryRuleLineY), StoryRuleLineSize, ArenaGame.Gold);
+
+            float panelTop = AddRulesPanel(holder, page);
+            AddStoryBody(holder, page, StoryBodyTop, panelTop + StoryPanelGap);
+        }
+
+        /// <summary>Returns where the top of the panel ended up, which depends on the rule's length.</summary>
+        float AddRulesPanel(Transform holder, StoryPage page)
+        {
+            Image panel = AddImage(holder, Vector2.zero, Vector2.zero, StoryPanelColor);
+
+            float innerWidth = StoryWidth - StoryPanelPadding * 2f;
+            Text rule = AddText(panel.transform, Vector2.zero, new Vector2(innerWidth, 0f), StoryRuleFont);
+            rule.fontStyle = FontStyle.Normal;
+            rule.horizontalOverflow = HorizontalWrapMode.Wrap;
+            rule.alignment = TextAnchor.UpperLeft;
+            rule.color = StoryRuleColor;
+            rule.text = page.Rule;
+
+            float ruleHeight = rule.preferredHeight;
+            float height = StoryPanelPadding * 2f + StoryNumbersHeight + ruleHeight;
+            float top = StoryPanelBottom + height;
+            panel.rectTransform.anchoredPosition = new Vector2(0f, StoryPanelBottom + height / 2f);
+            panel.rectTransform.sizeDelta = new Vector2(StoryWidth, height);
+
+            rule.rectTransform.sizeDelta = new Vector2(innerWidth, ruleHeight);
+            rule.rectTransform.anchoredPosition = new Vector2(0f, StoryPanelPadding - height / 2f + ruleHeight / 2f);
+
+            Text numbers = AddText(panel.transform, new Vector2(0f, height / 2f - StoryPanelPadding - StoryNumbersHeight / 2f),
+                new Vector2(innerWidth, StoryNumbersHeight), StoryNumbersFont);
+            numbers.fontStyle = FontStyle.Normal;
+            numbers.text = page.Numbers;
+
+            AddImage(holder, new Vector2(0f, top), new Vector2(StoryWidth, StoryRuleLineSize.y), ArenaGame.Gold);
+            return top;
+        }
+
+        void AddStoryBody(Transform holder, StoryPage page, float top, float bottom)
+        {
+            BeginScroll(holder, top, bottom);
+
+            float height = 0f;
+            foreach (string paragraph in page.Paragraphs)
+            {
+                Text text = AddText(scrollContent, Vector2.zero, new Vector2(StoryWidth, 0f), StoryBodyFont);
+                text.fontStyle = FontStyle.Normal;
+                text.horizontalOverflow = HorizontalWrapMode.Wrap;
+                text.alignment = TextAnchor.UpperLeft;
+                text.text = paragraph;
+
+                float paragraphHeight = text.preferredHeight;
+                HangFromTop(text.rectTransform, scrollContent);
+                text.rectTransform.anchoredPosition = new Vector2(0f, -height);
+                text.rectTransform.sizeDelta = new Vector2(StoryWidth, paragraphHeight);
+                height += paragraphHeight + StoryParagraphGap;
+            }
+
+            EndScroll(holder, top, bottom, height - StoryParagraphGap);
+        }
+
+        /// <summary>A clipped area between two heights, with scrollContent ready to fill from the top.</summary>
+        void BeginScroll(Transform holder, float top, float bottom)
+        {
+            var view = new GameObject("View", typeof(RectTransform), typeof(RectMask2D)).GetComponent<RectTransform>();
+            Place(view, holder, new Vector2(0f, (top + bottom) / 2f), new Vector2(StoryWidth, top - bottom));
+
+            scrollContent = new GameObject("Content", typeof(RectTransform)).GetComponent<RectTransform>();
+            HangFromTop(scrollContent, view);
+        }
+
+        void EndScroll(Transform holder, float top, float bottom, float height)
+        {
+            float viewHeight = top - bottom;
+
+            // Anything short sits in the middle of the space instead of leaving a gap at the bottom.
+            scrollRest = -Mathf.Max(0f, (viewHeight - height) / 2f);
+            scrollOverflow = Mathf.Max(0f, height - viewHeight);
+            scrollPosition = 0f;
+            scrollTarget = 0f;
+            scrollThumb = null;
+            if (scrollOverflow > 0f) AddScrollBar(holder, (top + bottom) / 2f, viewHeight, height);
+            PlaceScroll();
+        }
+
+        void AddScrollBar(Transform holder, float middle, float viewHeight, float contentHeight)
+        {
+            Image bar = AddImage(holder, new Vector2(Side(StoryBarX), middle), new Vector2(StoryBarWidth, viewHeight), StoryBarColor);
+            float thumbHeight = Mathf.Max(StoryThumbMinimum, viewHeight * viewHeight / contentHeight);
+            scrollThumb = AddImage(bar.transform, Vector2.zero, new Vector2(StoryBarWidth, thumbHeight), ArenaGame.Gold).rectTransform;
+            scrollThumb.anchorMin = scrollThumb.anchorMax = new Vector2(0.5f, 1f);
+            scrollThumb.pivot = new Vector2(0.5f, 1f);
+            scrollTravel = viewHeight - thumbHeight;
+        }
+
+        static void HangFromTop(RectTransform rect, Transform parent)
+        {
+            rect.SetParent(parent, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(StoryWidth, 0f);
+        }
+
+        void PlaceScroll()
+        {
+            scrollContent.anchoredPosition = new Vector2(0f, scrollRest + scrollPosition);
+            if (scrollThumb != null) scrollThumb.anchoredPosition = new Vector2(0f, -scrollTravel * scrollPosition / scrollOverflow);
+        }
+
+        /// <summary>Takes the wheel anywhere on the page, or the movement keys, which have no other use while it scrolls.</summary>
+        void UpdateScroll()
+        {
+            if (scrollContent == null || scrollOverflow <= 0f) return;
+
+            float wheel = Mouse.current != null ? Mathf.Clamp(Mouse.current.scroll.ReadValue().y, -1f, 1f) : 0f;
+            var keyboard = Keyboard.current;
+            float held = 0f;
+            if (keyboard != null)
+            {
+                if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) held += 1f;
+                if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) held -= 1f;
+            }
+
+            float deltaTime = Time.unscaledDeltaTime;
+            scrollTarget = Mathf.Clamp(scrollTarget - wheel * StoryWheelStep + held * StoryKeySpeed * deltaTime, 0f, scrollOverflow);
+            scrollPosition = Mathf.Lerp(scrollPosition, scrollTarget, 1f - Mathf.Exp(-StoryScrollRate * deltaTime));
+            PlaceScroll();
+        }
+
+        static string MarkCurrent(string language, bool current)
+        {
+            return current ? $"<color={IntroCurrentColor}>{language}</color>" : language;
         }
 
         public void CloseScreen()
@@ -562,10 +760,16 @@ namespace LuckyNumber
             if (screen != null) Destroy(screen);
             screen = null;
             introText = null;
+            storyPage = null;
+            scrollContent = null;
+            scrollThumb = null;
+            scrollOverflow = 0f;
             onChoice = null;
             unavailableChoices = null;
             focusedChoice = 0;
             gridColumns = 0;
+            stayOpenChoice = NoChoice;
+            zoomIntoCards = false;
             buttons.Clear();
         }
 
@@ -626,6 +830,8 @@ namespace LuckyNumber
 
         void PressChoice(int index)
         {
+            if (onChoice == null) return;
+
             GameSound.Play(GameSound.UiClick);
             Choose(index);
         }
@@ -638,9 +844,63 @@ namespace LuckyNumber
                 return;
             }
 
+            if (index == stayOpenChoice)
+            {
+                onChoice(index);
+                return;
+            }
+
+            // The last choice on a grid is the way back, which has no picture to enter.
+            if (zoomIntoCards && index < buttons.Count - 1)
+            {
+                StartCoroutine(ZoomIntoCard(index));
+                return;
+            }
+
             var callback = onChoice;
             CloseScreen();
             callback?.Invoke(index);
+        }
+
+        /// <summary>
+        /// Grows the picked card over the screen as if stepping into its picture, goes dark, and lets
+        /// whatever comes next fade up from that dark.
+        /// </summary>
+        IEnumerator ZoomIntoCard(int index)
+        {
+            Action<int> picked = onChoice;
+            onChoice = null;
+
+            MenuButton card = buttons[index];
+            card.transform.SetAsLastSibling();
+            foreach (MenuButton other in buttons)
+                if (other != card) other.Leave();
+            screenTitle.CrossFadeAlpha(0f, ZoomSeconds / 2f, true);
+
+            Rect area = ((RectTransform)screen.transform).rect;
+            float fullSize = ZoomOvershoot * Mathf.Max(area.width / card.Size.x, area.height / card.Size.y);
+            Image dark = AddFullScreen(screen.transform, Color.clear);
+
+            for (float time = 0f; time < ZoomSeconds; time += Time.unscaledDeltaTime)
+            {
+                float share = time / ZoomSeconds;
+                card.ZoomIn(share * share, fullSize);
+                dark.color = new Color(0f, 0f, 0f, Mathf.InverseLerp(ZoomBlackoutStart, 1f, share));
+                yield return null;
+            }
+
+            CloseScreen();
+            picked(index);
+
+            Image curtain = AddFullScreen(root, Color.black);
+            for (float time = 0f; time < CurtainSeconds; time += Time.unscaledDeltaTime)
+            {
+                curtain.transform.SetAsLastSibling();
+                curtain.color = new Color(0f, 0f, 0f, 1f - time / CurtainSeconds);
+                yield return null;
+            }
+
+            Destroy(curtain.gameObject);
         }
 
         void Update()
@@ -658,6 +918,7 @@ namespace LuckyNumber
 
             if (introText != null) introText.alpha = Mathf.Min(1f, introText.alpha + IntroFadeRate * Time.unscaledDeltaTime);
 
+            UpdateScroll();
             ReadScreenKeys();
         }
 
@@ -672,8 +933,8 @@ namespace LuckyNumber
                 return;
             }
 
-            bool down = keyboard.sKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame;
-            bool up = keyboard.wKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame;
+            bool down = scrollOverflow <= 0f && (keyboard.sKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame);
+            bool up = scrollOverflow <= 0f && (keyboard.wKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame);
             bool right = keyboard.dKey.wasPressedThisFrame || keyboard.rightArrowKey.wasPressedThisFrame;
             bool left = keyboard.aKey.wasPressedThisFrame || keyboard.leftArrowKey.wasPressedThisFrame;
             int rowStep = gridColumns > 0 ? gridColumns : 1;
