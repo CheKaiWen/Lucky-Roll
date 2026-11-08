@@ -10,6 +10,7 @@ namespace LuckyNumber
     {
         const int StartingHp = 6;
         const float WheelStepSeconds = 0.12f;
+        const float AutoAimReach = 1.3f;
         const float DashSpeedScale = 3f;
         const float DashSeconds = 0.15f;
         const float HurtInvulnerableSeconds = 0.7f;
@@ -241,14 +242,21 @@ namespace LuckyNumber
 
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
-            if (!game.PlayerHasControl || keyboard == null || mouse == null)
+            TouchPad touch = game.Touch;
+            bool touching = touch.Active;
+            if (!game.PlayerHasControl || !touching && (keyboard == null || mouse == null))
             {
                 moveInput = Vector2.zero;
                 return;
             }
 
-            UpdateAim(mouse.position.ReadValue());
-            ChooseDie(keyboard, mouse);
+            // A phone browser also sends mouse clicks for each tap, so the mouse is ignored while touch is in use.
+            if (touching) SetAim(NearestEnemyDirection());
+            else
+            {
+                UpdateAim(mouse.position.ReadValue());
+                ChooseDie(keyboard, mouse);
+            }
 
             if (IsStunned)
             {
@@ -256,23 +264,80 @@ namespace LuckyNumber
                 return;
             }
 
-            moveInput = ReadMove(keyboard);
+            moveInput = touching ? touch.Move : ReadMove(keyboard);
             if (moveInput != Vector2.zero)
             {
                 lastMove = moveInput;
                 movedAt = Time.time;
             }
 
-            if (keyboard.leftShiftKey.wasPressedThisFrame) Dash();
+            if (touching ? touch.TakeDash() : keyboard.leftShiftKey.wasPressedThisFrame) Dash();
             if (IsDashing)
             {
                 ShoulderCharge();
                 return;
             }
 
+            if (touching)
+            {
+                FollowTouch(touch);
+                return;
+            }
+
             if (mouse.leftButton.wasPressedThisFrame) ThrowDie();
             if (mouse.rightButton.wasPressedThisFrame) Detonate();
             if (keyboard.qKey.wasPressedThisFrame) UseSignature();
+        }
+
+        /// <summary>
+        /// Acts on the on-screen buttons. A throw that comes while a die is still out waits a moment
+        /// instead of being lost, since a thumb cannot see the cooldown the way a mouse hand feels it.
+        /// </summary>
+        void FollowTouch(TouchPad touch)
+        {
+            if (touch.PeekThrow(out TouchRequest throwRequest) && CanThrow)
+            {
+                touch.TakeThrow();
+                AimFor(throwRequest);
+                ThrowDie();
+            }
+
+            if (touch.TakeBlast(out TouchRequest blastRequest))
+            {
+                AimFor(blastRequest);
+                Detonate();
+            }
+
+            if (touch.TakeSignature()) UseSignature();
+        }
+
+        bool CanThrow => Time.time >= throwReadyAt && dieInFlight == null;
+
+        void AimFor(TouchRequest request)
+        {
+            if (request.Aim == TouchAim.Point) UpdateAim(request.Value);
+            else if (request.Aim == TouchAim.Direction) SetAim(request.Value.normalized);
+            else SetAim(NearestEnemyDirection());
+        }
+
+        /// <summary>Toward the nearest enemy in reach, or the way the player last aimed.</summary>
+        Vector2 NearestEnemyDirection()
+        {
+            EnemyController nearest = null;
+            float best = Stats.dieRange * AutoAimReach;
+            foreach (EnemyController enemy in game.Enemies)
+            {
+                if (enemy == null) continue;
+                float distance = Vector2.Distance(enemy.transform.position, Position);
+                if (distance < best)
+                {
+                    best = distance;
+                    nearest = enemy;
+                }
+            }
+
+            if (nearest != null) return ((Vector2)nearest.transform.position - Position).normalized;
+            return moveInput != Vector2.zero ? moveInput : aimDirection;
         }
 
         /// <summary>The wheel steps through the hand, and 1, 2 and 3 pick a die directly.</summary>
@@ -394,7 +459,12 @@ namespace LuckyNumber
         {
             Vector2 target = aimCamera.ScreenToWorldPoint(screenPosition);
             Vector2 offset = target - Position;
-            if (offset.sqrMagnitude > 0.01f) aimDirection = offset.normalized;
+            SetAim(offset.sqrMagnitude > 0.01f ? offset.normalized : aimDirection);
+        }
+
+        void SetAim(Vector2 direction)
+        {
+            if (direction.sqrMagnitude > 0.0001f) aimDirection = direction.normalized;
             aimMarker.position = Position + aimDirection * AimMarkerDistance;
             sprite.flipX = aimDirection.x < 0f;
         }

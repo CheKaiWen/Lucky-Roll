@@ -248,6 +248,7 @@ namespace LuckyNumber
             lessonText.color = ArenaGame.Gold;
             BuildBadge();
             BuildHand();
+            BuildTouch();
             scoreBack = AddImage(battleHud, new Vector2(ScoreX, StatusLineY), new Vector2(ScoreWidth, StatusHeight), Shade);
             scoreBack.enabled = false;
             scoreText = AddText(battleHud, new Vector2(ScoreX, StatusLineY), new Vector2(ScoreWidth, StatusHeight), StatusFontSize);
@@ -778,7 +779,8 @@ namespace LuckyNumber
             }
 
             float deltaTime = Time.unscaledDeltaTime;
-            scrollTarget = Mathf.Clamp(scrollTarget - wheel * StoryWheelStep + held * StoryKeySpeed * deltaTime, 0f, scrollOverflow);
+            scrollTarget = Mathf.Clamp(scrollTarget - wheel * StoryWheelStep + held * StoryKeySpeed * deltaTime + TouchScroll(),
+                0f, scrollOverflow);
             scrollPosition = Mathf.Lerp(scrollPosition, scrollTarget, 1f - Mathf.Exp(-StoryScrollRate * deltaTime));
             PlaceScroll();
         }
@@ -958,6 +960,7 @@ namespace LuckyNumber
 
             if (introText != null) introText.alpha = Mathf.Min(1f, introText.alpha + IntroFadeRate * Time.unscaledDeltaTime);
 
+            UpdateTouch();
             UpdateScroll();
             ReadScreenKeys();
         }

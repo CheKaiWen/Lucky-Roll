@@ -5,7 +5,18 @@
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
     <title>{{{ PRODUCT_NAME }}}</title>
     <style>
-      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
 
       /* Always 16:9 and as large as the window allows, because the game is laid out for that shape. */
       #game {
@@ -36,10 +47,40 @@
       }
 
       #bar { width: 40%; height: 10px; background: #2a2433; }
+
+      /* The game is laid out sideways, so a phone held upright is asked to turn. */
+      #turn {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+        background: #0b0912;
+        color: #ffc733;
+        font: 700 22px sans-serif;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 18px;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      #turn .phone { width: 46px; height: 80px; border: 4px solid #ffc733; border-radius: 9px; transform: rotate(90deg); }
+      @media (orientation: portrait) and (pointer: coarse) {
+        #turn { display: flex; }
+      }
       #fill { width: 0; height: 100%; background: #ffc733; }
     </style>
   </head>
   <body>
+    <div id="turn">
+      <div class="phone"></div>
+      <div>Turn your phone sideways to play</div>
+      <div>请把手机横过来玩</div>
+    </div>
     <div id="game">
       <canvas id="unity-canvas" tabindex="-1"></canvas>
       <div id="loading">
@@ -71,6 +112,8 @@
         companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
         productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
         productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        // Phones have very dense screens. Drawing the pixel art at full density costs a lot and shows nothing more.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1.5 : 2),
       }, function (progress) {
         fill.style.width = (progress * 100) + "%";
       }).then(function () {

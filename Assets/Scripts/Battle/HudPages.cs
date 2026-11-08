@@ -122,6 +122,8 @@ namespace LuckyNumber
 
             pageY += RowGap;
             AddPanelText(parts[1], NoteFont, NoteColor);
+            pageY += RowGap;
+            AddPanelText(Loc.T("page.touch"), NoteFont, NoteColor);
             FinishReadingPage();
         }
 

@@ -157,6 +157,7 @@ namespace LuckyNumber
         bool teaching;
 
         public GameFeel Feel { get; private set; }
+        public TouchPad Touch => hud.Touch;
         public AttackEffects Effects { get; private set; }
         public PlayerController Player { get; private set; }
         public LevelMechanic Mechanic { get; private set; }
@@ -231,8 +232,9 @@ namespace LuckyNumber
             ShowRunState();
 
             var keyboard = Keyboard.current;
-            if (running && !Ended && !choosing && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
-                SetPaused(!paused);
+            bool pausePressed = keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
+            if (hud.Touch.TakePause()) pausePressed = true;
+            if (running && !Ended && !choosing && pausePressed) SetPaused(!paused);
         }
 
         void ShowRunState()
@@ -756,7 +758,8 @@ namespace LuckyNumber
             Mechanic.OnRoomStarted(isBoss);
 
             RoomsEntered++;
-            if (!isBoss) Teach("lesson.hand");
+            if (!isBoss && hud.Touch.Active) Teach("lesson.touch");
+            if (!isBoss) Teach(hud.Touch.Active ? "lesson.hand_touch" : "lesson.hand");
             GameSound.Play(isBoss ? level.BossMusic : level.CombatMusic);
 
             roomLabel = isBoss ? Loc.F("hud.boss", level.Name) : Loc.F("hud.floor", level.Name, floor + 1, RunMap.FloorsIn(endless));
