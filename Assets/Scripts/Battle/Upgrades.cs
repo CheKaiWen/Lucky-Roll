@@ -13,7 +13,7 @@ namespace LuckyNumber
         public float dieRange = 9f;
         public float blastRadius = 1.25f;
         public float curseSeconds = 2f;
-        public float regenSeconds = 5f;
+        public float regenSeconds = 12f;
         public float bustStunScale = 1f;
         public float coinScale = 1f;
         public float enemyHpScale = 1f;

@@ -16,7 +16,9 @@ namespace LuckyNumber
         public const int PillarsLayout = 1;
         public const int CenterLayout = 2;
         public const int SplitLayout = 3;
-        public const int BossLayout = 4;
+        public const int MarketLayout = 4;
+        public const int ScatterLayout = 5;
+        public const int BossLayout = 6;
         public static readonly Vector2 PlayerStart = new Vector2(0f, -7f);
 
         const int Columns = 36;
@@ -29,6 +31,12 @@ namespace LuckyNumber
         const float PropSize = 0.9f;
         const float SpawnClearance = 1.5f;
         const char BlockMark = '#';
+        const char LowMark = '=';
+        const char FeatureMark = 'o';
+        const char MireMark = '~';
+        const float MireSpeed = 0.55f;
+        const int ObstacleOrder = 3;
+        const int MireOrder = 1;
 
         // Where the night market painting sits: its floor is 1330 by 665 pixels, which is the
         // room's 36 by 18 tiles at this scale, and (836, 507) is the middle of that floor.
@@ -44,8 +52,9 @@ namespace LuckyNumber
         const float GateOpenWidth = 0.22f;
         static readonly Color GateLight = new Color(1f, 0.8f, 0.4f);
 
-        // Four layouts shared by every region. Blocks stay short and convex, and the door and the
-        // player's start stay clear, so nothing needs real pathfinding.
+        // Six layouts shared by every region, each drawn as a mirrored half. Walls stay short and
+        // convex, and the door and the player's start stay clear, so nothing needs real pathfinding.
+        // '#' is a wall, '=' a low barrier, 'o' the land's feature and '~' slow ground.
         static readonly string[][] Layouts =
         {
             // Open
@@ -54,18 +63,18 @@ namespace LuckyNumber
                 "....................................",
                 "....................................",
                 "....................................",
+                "......##......o......o......##......",
                 "......##....................##......",
-                "......##....................##......",
                 "....................................",
-                "....................................",
-                "....................................",
+                "...~~~........................~~~...",
+                "...~~~.......o........o.......~~~...",
                 ".............##......##.............",
                 ".............##......##.............",
                 "....................................",
-                "....................................",
+                "......====................====......",
                 "....................................",
                 "......##....................##......",
-                "......##....................##......",
+                "......##.....o........o.....##......",
                 "....................................",
                 "....................................",
                 "....................................",
@@ -99,16 +108,16 @@ namespace LuckyNumber
                 "....................................",
                 "....................................",
                 "....................................",
-                "....................................",
+                "....o..........................o....",
                 "............#####..#####............",
-                "............#..........#............",
-                "............#..........#............",
-                "....###......................###....",
-                "....###......................###....",
-                "............#..........#............",
-                "............#..........#............",
+                "............=..........=............",
+                "............=..~~~~~~..=............",
+                "....###........~~~~~~........###....",
+                "....###........~~~~~~........###....",
+                "............=..~~~~~~..=............",
+                "............=..........=............",
                 "............#####..#####............",
-                "....................................",
+                "....o..........................o....",
                 "....................................",
                 "....................................",
                 "....................................",
@@ -124,16 +133,60 @@ namespace LuckyNumber
                 "...........##..........##...........",
                 "...........##..........##...........",
                 "....................................",
-                "....................................",
+                "...o............................o...",
                 ".....###........#..#........###.....",
                 ".....###........#..#........###.....",
+                "...o............................o...",
+                "....................................",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "...........##..........##...........",
+                "....................................",
+            },
+            // Market
+            new[]
+            {
                 "....................................",
                 "....................................",
-                "...........##..........##...........",
-                "...........##..........##...........",
-                "...........##..........##...........",
-                "...........##..........##...........",
-                "...........##..........##...........",
+                "...o............................o...",
+                "...====....###........###....====...",
+                "...........###........###...........",
+                "....................................",
+                ".......~~~~..............~~~~.......",
+                ".......~~~~....o....o....~~~~.......",
+                "....................................",
+                "..###..........................###..",
+                "..###.....====........====.....###..",
+                "....................................",
+                ".......o....................o.......",
+                "...====....###........###....====...",
+                "...........###........###...........",
+                "....................................",
+                "....................................",
+                "....................................",
+            },
+            // Scatter
+            new[]
+            {
+                "....................................",
+                "....................................",
+                "....................................",
+                "....o..o......##....##......o..o....",
+                "..............##....##..............",
+                "....##........................##....",
+                "....##...~~~............~~~...##....",
+                ".........~~~....o..o....~~~.........",
+                "..o..............................o..",
+                "..........===..........===..........",
+                "....##........................##....",
+                "....##.......o........o.......##....",
+                "..............##....##..............",
+                "...o..o.......##....##.......o..o...",
+                "....................................",
+                "....................................",
+                "....................................",
                 "....................................",
             },
             // Boss
@@ -169,6 +222,8 @@ namespace LuckyNumber
         readonly GameObject openGate;
         readonly float doorHalfWidth;
         readonly List<Sprite> crops = new List<Sprite>();
+        readonly List<Obstacle> obstacles = new List<Obstacle>();
+        readonly bool hasMire;
 
         public bool DoorIsOpen { get; private set; }
         public Vector2 ExitPoint => new Vector2(0f, HalfHeight + 0.5f);
@@ -189,6 +244,7 @@ namespace LuckyNumber
             this.backdrop = backdrop;
             doorHalfWidth = backdrop != null ? PaintedDoorHalfWidth : TileDoorHalfWidth;
             string art = $"room/{region.id}_";
+            hasMire = HasMire(region);
 
             BuildWallColliders();
 
@@ -211,6 +267,7 @@ namespace LuckyNumber
                 openDoor = Art.Get(art + "door_open");
             }
 
+            BuildObstacles(art, region);
             doorBlocker = AddCollider(new Vector2(0f, HalfHeight + 0.5f), new Vector2(doorHalfWidth * 2f, 1f));
             AddCollider(new Vector2(0f, HalfHeight + 1.5f), new Vector2(doorHalfWidth * 2f, 1f));
         }
@@ -256,11 +313,81 @@ namespace LuckyNumber
             {
                 for (int column = 0; column < Columns; column++)
                 {
-                    bool block = layout[row][column] == BlockMark;
+                    bool block = IsSolidMark(layout[row][column]);
                     if (block && Vector2.Distance(CellCenter(column, row), point) < SpawnClearance) return false;
                 }
             }
             return true;
+        }
+
+        /// <summary>How fast anything can walk here: slow ground holds everyone back alike.</summary>
+        public float SpeedAt(Vector2 point)
+        {
+            if (!hasMire) return 1f;
+
+            int column = Mathf.FloorToInt(point.x + HalfWidth);
+            int row = Mathf.FloorToInt(HalfHeight - point.y);
+            if (column < 0 || column >= Columns || row < 0 || row >= Rows) return 1f;
+            return layout[row][column] == MireMark ? MireSpeed : 1f;
+        }
+
+        /// <summary>Breaks or sets off whatever breakable things a blast reaches.</summary>
+        public void BlastObstacles(Vector2 center, float radius, ArenaGame game)
+        {
+            foreach (Obstacle obstacle in obstacles.ToArray())
+            {
+                if (obstacle == null) continue;
+                if (Vector2.Distance(obstacle.transform.position, center) <= radius + 0.5f) obstacle.Blasted(game);
+            }
+        }
+
+        static bool IsSolidMark(char mark) => mark == BlockMark || mark == LowMark || mark == FeatureMark;
+
+        /// <summary>Each land's feature does something different when dice reach it.</summary>
+        static ObstacleKind FeatureOf(LevelRules region)
+        {
+            switch (region.id)
+            {
+                case "china":
+                case "arabia":
+                    return ObstacleKind.Explosive;
+                case "vegas":
+                    return ObstacleKind.Bumper;
+                default:
+                    return ObstacleKind.Breakable;
+            }
+        }
+
+        static bool HasMire(LevelRules region) => region.id != "vegas" && region.id != "arabia";
+
+        void BuildObstacles(string art, LevelRules region)
+        {
+            Sprite low = Art.Get(art + "low");
+            Sprite feature = Art.Get(art + "feature");
+            Sprite mire = hasMire ? Art.Get(art + "mire") : null;
+            ObstacleKind featureKind = FeatureOf(region);
+
+            for (int row = 0; row < Rows; row++)
+            {
+                for (int column = 0; column < Columns; column++)
+                {
+                    char mark = layout[row][column];
+                    Vector2 position = CellCenter(column, row);
+                    if (mark == LowMark) AddObstacle(position, low, ObstacleKind.Low);
+                    else if (mark == FeatureMark) AddObstacle(position, feature, featureKind);
+                    else if (mark == MireMark && hasMire) AddTile(position, mire, MireOrder);
+                }
+            }
+        }
+
+        void AddObstacle(Vector2 position, Sprite sprite, ObstacleKind kind)
+        {
+            GameObject solid = AddCollider(position, Vector2.one);
+            solid.name = kind.ToString();
+            SpriteRenderer renderer = Greybox.AddSprite(solid, sprite, Color.white, ObstacleOrder);
+            Obstacle obstacle = solid.AddComponent<Obstacle>();
+            obstacle.Init(kind, renderer);
+            obstacles.Add(obstacle);
         }
 
         public void Destroy()

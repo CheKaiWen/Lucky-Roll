@@ -24,13 +24,32 @@ namespace LuckyNumber
     {
         const int MaxFace = 6;
 
+        /// <summary>How many dice the player holds, face up, to choose from.</summary>
+        public const int HandSize = 3;
+
         readonly Random rng;
+        readonly int[] hand = new int[HandSize];
+        int[] faces = { 1, 2, 3, 4, 5, 6 };
 
         public LevelRules Rules { get; set; }
         public int Total { get; private set; }
         public int BustLimitBonus { get; set; }
         public int LuckyMultiplierBonus { get; set; }
-        public int[] Faces { get; set; } = { 1, 2, 3, 4, 5, 6 };
+        /// <summary>The faces a die can show. Changing them deals a fresh hand, so no old face lingers.</summary>
+        public int[] Faces
+        {
+            get => faces;
+            set
+            {
+                faces = value;
+                DealHand();
+            }
+        }
+
+        /// <summary>Which die in the hand the next throw uses.</summary>
+        public int Selected { get; private set; }
+        public int SelectedFace => hand[Selected];
+        public int HandFace(int slot) => hand[slot];
         public float NudgeChance { get; set; }
         public bool BustKeepsHalf { get; set; }
 
@@ -48,10 +67,34 @@ namespace LuckyNumber
         {
             Rules = rules;
             this.rng = rng;
+            DealHand();
         }
 
-        /// <summary>The face of a die being thrown. It only counts if the die lands.</summary>
-        public int RollFace() => Faces[rng.Next(Faces.Length)];
+        /// <summary>A random face, for dice that do not come from the hand.</summary>
+        public int RollFace() => faces[rng.Next(faces.Length)];
+
+        /// <summary>Throws the chosen die. A fresh one takes its place, so the hand always holds three.</summary>
+        public int TakeDie()
+        {
+            int face = hand[Selected];
+            hand[Selected] = RollFace();
+            return face;
+        }
+
+        public void Select(int slot)
+        {
+            Selected = Math.Max(0, Math.Min(HandSize - 1, slot));
+        }
+
+        public void SelectNext(int step)
+        {
+            Selected = ((Selected + step) % HandSize + HandSize) % HandSize;
+        }
+
+        void DealHand()
+        {
+            for (int i = 0; i < HandSize; i++) hand[i] = RollFace();
+        }
 
         /// <summary>Sometimes turns a landed die into the face that reaches a lucky number.</summary>
         public int Nudge(int face)

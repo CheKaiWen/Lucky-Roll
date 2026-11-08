@@ -56,6 +56,8 @@ namespace LuckyNumber
 
         void OnTriggerEnter2D(Collider2D other)
         {
+            var obstacle = other.GetComponent<Obstacle>();
+            if (obstacle != null && obstacle.LetsDiceThrough) return;
             if (other.GetComponent<EnemyController>() != null || other.attachedRigidbody == null) Explode();
         }
 
@@ -70,6 +72,7 @@ namespace LuckyNumber
             game.Feel.Shake(blast.IsLucky ? 1f : 0.45f);
             game.ShowBlast(center, blast.IsLucky, radius);
             thrower.LandBlast(game.EnemiesWithin(center, radius), center, blast, bonusDamage, radius);
+            game.BreakObstacles(center, radius);
             Destroy(gameObject);
         }
     }

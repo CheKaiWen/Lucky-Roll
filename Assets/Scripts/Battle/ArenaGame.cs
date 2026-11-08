@@ -59,8 +59,6 @@ namespace LuckyNumber
         const int CoinsPerEliteRoom = 15;
         const int RerollCost = 6;
         const int SkipCoins = 8;
-        const int HealPrice = 12;
-        const int HealAmount = 3;
         const int CommonPrice = 22;
         const int RarePrice = 38;
         const int LegendaryPrice = 70;
@@ -71,7 +69,7 @@ namespace LuckyNumber
         const float HagglePerLevel = 0.1f;
         const float RareBonusPerLevel = 0.06f;
         const float ThrowSpeedPerLevel = 0.05f;
-        const float RegenPerLevel = 0.5f;
+        const float RegenPerLevel = 1f;
         const float ChargePerLevel = 0.2f;
         const float RadiusPerLevel = 0.1f;
         const float InterestPerLevel = 0.1f;
@@ -758,6 +756,7 @@ namespace LuckyNumber
             Mechanic.OnRoomStarted(isBoss);
 
             RoomsEntered++;
+            if (!isBoss) Teach("lesson.hand");
             GameSound.Play(isBoss ? level.BossMusic : level.CombatMusic);
 
             roomLabel = isBoss ? Loc.F("hud.boss", level.Name) : Loc.F("hud.floor", level.Name, floor + 1, RunMap.FloorsIn(endless));
@@ -872,7 +871,11 @@ namespace LuckyNumber
         /// <summary>The first time a kind of enemy turns up, says in one line what it does.</summary>
         void TeachEnemy(EnemyKind kind)
         {
-            string key = $"enemy.{level.id}.{kind.ToString().ToLowerInvariant()}";
+            Teach($"enemy.{level.id}.{kind.ToString().ToLowerInvariant()}");
+        }
+
+        void Teach(string key)
+        {
             if (!Loc.Has(key) || !enemiesTaught.Add(key)) return;
 
             lessons.Enqueue(Loc.T(key));
@@ -915,6 +918,7 @@ namespace LuckyNumber
             foreach (var enemy in EnemiesWithin(center, radius))
                 enemy.TakeDamage(enemyDamage, ((Vector2)enemy.transform.position - center).normalized);
             if (Vector2.Distance(Player.Position, center) <= radius) Player.TakeHit(center, "cause.burst");
+            BreakObstacles(center, radius);
         }
 
         GameObject AddSpawnMarker(Vector2 point)
@@ -1000,6 +1004,7 @@ namespace LuckyNumber
             ShowBlast(center, false, radius);
             foreach (var enemy in EnemiesWithin(center, radius))
                 enemy.TakeDamage(damage, ((Vector2)enemy.transform.position - center).normalized);
+            BreakObstacles(center, radius);
         }
 
         /// <summary>Shows a line of text for a moment, unless something else takes the banner.</summary>
@@ -1190,7 +1195,8 @@ namespace LuckyNumber
         /// </summary>
         IEnumerator VisitShop(bool big)
         {
-            if (!big && coins < Price(HealPrice)) yield break;
+            // Healing is no longer for sale, so a small shop with nothing affordable is skipped.
+            if (!big && coins < Price(CommonPrice)) yield break;
 
             choosing = true;
             Feel.Frozen = true;
@@ -1201,16 +1207,12 @@ namespace LuckyNumber
             var stock = deck.Draw(big ? BigShopBlessings : ShopBlessings, Rarity.Common);
             Upgrade curio = big ? deck.DrawCurio(stock) : null;
             if (curio != null) stock.Add(curio);
-            bool healed = false;
-
             while (true)
             {
                 var cards = stock.Select(upgrade => $"{DescribeBlessing(upgrade)}\n\n<size=20><color=#e08a00>{Loc.F("shop.price", PriceOf(upgrade))}</color></size>").ToList();
 
-                int healChoice = healed ? -1 : stock.Count;
-                int enhanceChoice = deck.CanStillEnhance().Count > 0 ? stock.Count + (healed ? 0 : 1) : -1;
+                int enhanceChoice = deck.CanStillEnhance().Count > 0 ? stock.Count : -1;
                 var extras = new List<string>();
-                if (!healed) extras.Add(Loc.F("shop.buy", Loc.T("shop.heal"), Price(HealPrice)));
                 if (enhanceChoice >= 0) extras.Add(Loc.T("shop.enhance"));
                 extras.Add(Loc.T("shop.leave"));
 
@@ -1228,16 +1230,6 @@ namespace LuckyNumber
                         GameSound.Play(GameSound.LootUpgrade);
                         stock.RemoveAt(picked);
                         TakeBlessing(upgrade, true);
-                    }
-                    else GameSound.Play(GameSound.UiDeny);
-                }
-                else if (picked == healChoice)
-                {
-                    if (SpendCoins(Price(HealPrice)))
-                    {
-                        healed = true;
-                        GameSound.Play(GameSound.LootCoin);
-                        Player.Heal(HealAmount);
                     }
                     else GameSound.Play(GameSound.UiDeny);
                 }
@@ -1376,6 +1368,22 @@ namespace LuckyNumber
             GameSound.Play(GameSound.LootUpgrade);
             TakeBlessing(reward, true);
         }
+
+        /// <summary>Coins shaken out of something broken.</summary>
+        public void FindCoins(Vector2 at, int amount)
+        {
+            AddCoins(amount);
+            GameSound.Play(GameSound.LootCoin);
+            Feel.Popup(at + Vector2.up, "+" + amount, Gold);
+        }
+
+        /// <summary>Breaks anything breakable the blast reaches, which can set off a chain.</summary>
+        public void BreakObstacles(Vector2 center, float radius)
+        {
+            if (room != null) room.BlastObstacles(center, radius, this);
+        }
+
+        public float GroundSpeedAt(Vector2 point) => room != null ? room.SpeedAt(point) : 1f;
 
         public void AddCoins(int amount)
         {

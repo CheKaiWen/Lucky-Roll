@@ -32,7 +32,8 @@ namespace LuckyNumber
             }
             else if (other.attachedRigidbody == null)
             {
-                Destroy(gameObject);
+                var obstacle = other.GetComponent<Obstacle>();
+                if (obstacle == null || !obstacle.LetsDiceThrough) Destroy(gameObject);
             }
         }
     }

@@ -20,7 +20,7 @@ namespace LuckyNumber
         const int FirstWaveCount = 2;
         const int LaterWaveCount = 3;
         const int ThreeWaveDepth = 3;
-        const int LayoutCount = 4;
+        const int LayoutCount = 6;
         const int MaxWaveSize = 14;
         const int FirstSpecialDepth = 1;
         const int SecondSpecialDepth = 6;

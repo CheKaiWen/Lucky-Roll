@@ -9,6 +9,7 @@ namespace LuckyNumber
     public class PlayerController : MonoBehaviour
     {
         const int StartingHp = 6;
+        const float WheelStepSeconds = 0.12f;
         const float DashSpeedScale = 3f;
         const float DashSeconds = 0.15f;
         const float HurtInvulnerableSeconds = 0.7f;
@@ -89,6 +90,7 @@ namespace LuckyNumber
         float cursedUntil;
         float invulnerableUntil;
         float nextRegenAt;
+        float nextWheelStepAt;
         float movedAt;
         bool passingThroughEnemies;
         int freeLuckyBlastsLeft;
@@ -125,6 +127,7 @@ namespace LuckyNumber
         public int FreeLuckyBlasts => freeLuckyBlastsLeft;
         public Vector2 Position => transform.position;
         public AttackEffects Effects => game.Effects;
+        public ArenaGame Game => game;
 
         /// <summary>The way the player is facing.</summary>
         public Vector2 Aim => aimDirection;
@@ -245,6 +248,7 @@ namespace LuckyNumber
             }
 
             UpdateAim(mouse.position.ReadValue());
+            ChooseDie(keyboard, mouse);
 
             if (IsStunned)
             {
@@ -271,13 +275,31 @@ namespace LuckyNumber
             if (keyboard.qKey.wasPressedThisFrame) UseSignature();
         }
 
+        /// <summary>The wheel steps through the hand, and 1, 2 and 3 pick a die directly.</summary>
+        void ChooseDie(Keyboard keyboard, Mouse mouse)
+        {
+            int before = Meter.Selected;
+            if (keyboard.digit1Key.wasPressedThisFrame) Meter.Select(0);
+            else if (keyboard.digit2Key.wasPressedThisFrame) Meter.Select(1);
+            else if (keyboard.digit3Key.wasPressedThisFrame) Meter.Select(2);
+
+            float wheel = mouse.scroll.ReadValue().y;
+            if (wheel != 0f && Time.unscaledTime >= nextWheelStepAt)
+            {
+                Meter.SelectNext(wheel < 0f ? 1 : -1);
+                nextWheelStepAt = Time.unscaledTime + WheelStepSeconds;
+            }
+
+            if (Meter.Selected != before) GameSound.Play(GameSound.UiHover);
+        }
+
         void FixedUpdate()
         {
             if (passingThroughEnemies && !IsDashing) SetPassThroughEnemies(false);
 
             if (Time.time < knockbackUntil) body.linearVelocity = knockback;
             else if (IsDashing) body.linearVelocity = dashDirection * (Stats.moveSpeed * DashSpeedScale);
-            else body.linearVelocity = moveInput * (IsCursed && !Stats.curseNoSlow ? Stats.moveSpeed * CursedSpeedScale : Stats.moveSpeed);
+            else body.linearVelocity = moveInput * (IsCursed && !Stats.curseNoSlow ? Stats.moveSpeed * CursedSpeedScale : Stats.moveSpeed) * game.GroundSpeedAt(Position);
         }
 
         /// <summary>Health slowly returns while the player is not being hit.</summary>

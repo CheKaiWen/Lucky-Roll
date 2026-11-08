@@ -1580,13 +1580,13 @@ def japan_tiles():
     for x in (3, 11):
         wall.rect(x, 4, x + 1, 11, "#4a3226")
 
-    block = Pixels(16, 16)  # stone lantern
-    block.rect(5, 12, 10, 14, "#7a7d82")
-    block.rect(6, 7, 9, 11, "#8c8f94")
-    block.rect(7, 8, 8, 9, "#ffd76a")
-    block.rect(3, 4, 12, 6, "#6c6f74")
-    block.rect(6, 2, 9, 3, "#6c6f74")
-    block.rect(7, 1, 8, 1, "#8c8f94")
+    block = Pixels(16, 16)  # a vermilion shrine post, bright against the grey paving
+    block.rect(2, 0, 13, 15, "#d9412b")
+    block.rect(2, 0, 4, 15, "#f26a4a")
+    block.rect(11, 0, 13, 15, "#9e2a1c")
+    block.rect(2, 0, 13, 2, "#2b2230")
+    block.rect(2, 13, 13, 15, "#2b2230")
+    block.rect(2, 7, 13, 7, "#ffd76a")
     block = block.outlined()
 
     decor = Pixels(16, 16)  # fallen maple leaves
@@ -1598,16 +1598,21 @@ def japan_tiles():
 
 
 def malaysia_tiles():
-    a = Pixels(16, 16)  # kampung house boards
-    a.fill("#8a5e3c")
-    for y in (3, 7, 11, 15):
-        a.rect(0, y, 15, y, "#6c4630")
-    speckle(a, ["#9a6c46", "#7c5236"], 21)
-    b = Pixels(16, 16)  # the same boards, a little worn
-    b.fill("#845a39")
-    for y in (3, 7, 11, 15):
-        b.rect(0, y, 15, y, "#6c4630")
-    speckle(b, ["#936844", "#775034"], 34)
+    a = Pixels(16, 16)  # a pale woven mengkuang mat
+    a.fill("#e2c98f")
+    for y in range(16):
+        for x in range(16):
+            if (x // 2 + y // 2) % 2 == 0 and (x + y) % 2 == 0:
+                a.set(x, y, "#d4b878")
+    a.rect(0, 15, 15, 15, "#c8a96a")
+    b = Pixels(16, 16)  # the same mat with a dyed stripe
+    b.fill("#ddc488")
+    for y in range(16):
+        for x in range(16):
+            if (x // 2 + y // 2) % 2 == 1 and (x + y) % 2 == 0:
+                b.set(x, y, "#cfb272")
+    b.rect(0, 7, 15, 7, "#d08a6a")
+    b.rect(0, 9, 15, 9, "#a8b070")
 
     wall = Pixels(16, 16)  # woven panel under a thatch eave
     wall.fill("#c9a26a")
@@ -1622,12 +1627,13 @@ def malaysia_tiles():
     wall.rect(0, 12, 15, 15, "#6c4630")
     wall.rect(0, 12, 15, 12, "#4e3220")
 
-    block = Pixels(16, 16)  # tempayan, a big clay water jar
-    block.ellipse(7.5, 8, 6, 6, "#a8583a")
-    block.rect(5, 1, 10, 3, "#8e4630")
-    block.rect(4, 1, 11, 1, "#c67350")
-    block.rect(3, 7, 12, 7, "#c67350")
-    block.rect(5, 13, 10, 14, "#7c3c28")
+    block = Pixels(16, 16)  # a banana clump, green leaves over a stout trunk
+    block.rect(6, 9, 9, 15, "#7a5a2e")
+    block.rect(6, 9, 6, 15, "#9a7440")
+    block.ellipse(7.5, 6, 7, 5, "#3f9e3a")
+    block.ellipse(4, 5, 3, 3, "#5cc24a")
+    block.ellipse(11, 4, 3, 3, "#5cc24a")
+    block.rect(7, 1, 8, 9, "#2f7a2a")
     block = block.outlined()
 
     decor = Pixels(16, 16)  # a woven ketupat hanging from the eave
@@ -1641,20 +1647,20 @@ def malaysia_tiles():
 
 
 def india_tiles():
-    a = Pixels(16, 16)  # warm laterite paving
-    a.fill("#c98a52")
-    a.rect(0, 7, 15, 7, "#a86f3e")
-    a.rect(0, 15, 15, 15, "#a86f3e")
-    a.rect(7, 0, 7, 7, "#a86f3e")
-    a.rect(15, 8, 15, 15, "#a86f3e")
-    speckle(a, ["#d69a60", "#bd7e48"], 41)
+    a = Pixels(16, 16)  # deep terracotta paving
+    a.fill("#9a4a32")
+    a.rect(0, 7, 15, 7, "#7a3424")
+    a.rect(0, 15, 15, 15, "#7a3424")
+    a.rect(7, 0, 7, 7, "#7a3424")
+    a.rect(15, 8, 15, 15, "#7a3424")
+    speckle(a, ["#a8553a", "#8c412c"], 41)
     b = Pixels(16, 16)
-    b.fill("#c4854e")
-    b.rect(0, 7, 15, 7, "#a86f3e")
-    b.rect(0, 15, 15, 15, "#a86f3e")
-    b.rect(3, 0, 3, 7, "#a86f3e")
-    b.rect(11, 8, 11, 15, "#a86f3e")
-    speckle(b, ["#d09258", "#b87a44"], 53)
+    b.fill("#944630")
+    b.rect(0, 7, 15, 7, "#7a3424")
+    b.rect(0, 15, 15, 15, "#7a3424")
+    b.rect(3, 0, 3, 7, "#7a3424")
+    b.rect(11, 8, 11, 15, "#7a3424")
+    speckle(b, ["#a45038", "#86402a"], 53)
 
     wall = Pixels(16, 16)  # painted temple wall under a carved band
     wall.fill("#e8b24e")
@@ -1666,11 +1672,12 @@ def india_tiles():
     wall.rect(0, 12, 15, 15, "#a86f3e")
     wall.rect(0, 12, 15, 12, "#7a4e2c")
 
-    block = Pixels(16, 16)  # a stone pillar hung with a marigold garland
-    block.rect(3, 0, 12, 15, "#b9a58c")
-    block.rect(3, 0, 12, 1, "#d6c6ae")
-    block.rect(3, 14, 12, 15, "#8e7c66")
-    block.rect(10, 2, 12, 13, "#9e8c74")
+    block = Pixels(16, 16)  # a white marble pillar with a teal band and a marigold garland
+    block.rect(3, 0, 12, 15, "#f2eee6")
+    block.rect(3, 0, 12, 1, "#ffffff")
+    block.rect(10, 2, 12, 13, "#cfc8ba")
+    block.rect(3, 12, 12, 15, "#2f8a8a")
+    block.rect(3, 12, 12, 12, "#4fb0b0")
     for x in range(3, 13):
         drop = 4 + (2 if 5 <= x <= 10 else 1 if 4 <= x <= 11 else 0)
         block.rect(x, drop, x, drop + 1, "#f2922e" if x % 2 else "#ffd24e")
@@ -1803,6 +1810,160 @@ def make_rooms():
         save(f"room/{region}_door_open", door(True, frame_color, inner))
 
 
+# --- Obstacles: a low barrier, a feature that reacts to dice, and slow ground ------------------
+
+def low_fence(rail, post, cap=None):
+    """A low barrier: it stops feet, and dice fly over it."""
+    p = Pixels(16, 16)
+    p.rect(0, 8, 15, 9, rail)
+    p.rect(0, 12, 15, 12, rail)
+    for x in (1, 7, 13):
+        p.rect(x, 6, x + 1, 14, post)
+        if cap:
+            p.rect(x, 5, x + 1, 5, cap)
+    return p.outlined()
+
+
+def china_obstacles():
+    low = Pixels(16, 16)  # a red lacquer bench
+    low.rect(0, 7, 15, 9, "#c8323a")
+    low.rect(0, 7, 15, 7, "#ea5a5a")
+    low.rect(1, 10, 2, 14, "#f2c14e")
+    low.rect(13, 10, 14, 14, "#f2c14e")
+    feature = Pixels(16, 16)  # a firecracker barrel, which goes off
+    feature.rect(3, 3, 12, 15, "#d62f4b")
+    feature.rect(3, 3, 5, 15, "#f05a6a")
+    for y in (5, 13):
+        feature.rect(3, y, 12, y, "#f2c14e")
+    feature.rect(6, 7, 9, 10, "#f2c14e")
+    feature.rect(7, 8, 8, 9, "#d62f4b")
+    feature.rect(8, 0, 8, 2, "#3a2a20")
+    feature.set(9, 0, "#ffe066")
+    mire = Pixels(16, 16)  # a rain puddle holding the lanterns' light
+    mire.fill("#2a3a6a")
+    mire.rect(0, 0, 15, 0, "#1f2c52")
+    for x, y, color in ((3, 4, "#ff6a5a"), (11, 9, "#ffd76a"), (6, 12, "#ff6a5a"), (12, 3, "#9fb6ff")):
+        mire.rect(x, y, x + 1, y, color)
+    return low.outlined(), feature.outlined(), mire
+
+
+def vegas_obstacles():
+    low = low_fence("#d62f4b", "#f2c14e", "#fff0a8")  # a velvet rope between brass posts
+    feature = Pixels(16, 16)  # a tower of chips: dice bounce off it
+    for index, (y, color) in enumerate(((12, "#d62f4b"), (9, "#2f6fd6"), (6, "#f4efe6"), (3, "#2a9d5a"))):
+        feature.rect(2, y, 13, y + 2, color)
+        feature.rect(2, y + 2, 13, y + 2, "#1a1423")
+        for x in (4, 8, 12):
+            feature.set(x, y + 1, "#f4efe6" if color != "#f4efe6" else "#d62f4b")
+    return low, feature.outlined(), None
+
+
+def japan_obstacles():
+    low = low_fence("#3f7a2a", "#7cc24a", "#a8e070")  # a low bamboo fence
+    feature = Pixels(16, 16)  # a sake barrel, which breaks
+    feature.rect(2, 3, 13, 15, "#f2e6c8")
+    feature.rect(2, 3, 13, 4, "#d9c7a0")
+    feature.rect(2, 6, 13, 7, "#c23a3a")
+    feature.rect(2, 12, 13, 13, "#2b2230")
+    feature.rect(6, 8, 9, 10, "#2b2230")
+    feature.rect(2, 3, 3, 15, "#fff8e6")
+    mire = Pixels(16, 16)  # a koi pond
+    mire.fill("#2f7fc2")
+    mire.rect(0, 0, 15, 0, "#2566a0")
+    for x, y in ((2, 5), (9, 11), (12, 3)):
+        mire.rect(x, y, x + 2, y, "#7cc4f2")
+    mire.rect(5, 8, 7, 9, "#ff8a3a")
+    mire.set(4, 8, "#ffffff")
+    return low, feature.outlined(), mire
+
+
+def malaysia_obstacles():
+    low = low_fence("#6c4630", "#8e5a30", "#f2e6c8")  # a wooden pagar
+    feature = Pixels(16, 16)  # a tempayan, the big clay water jar, which breaks
+    feature.ellipse(7.5, 8, 6, 6, "#a8583a")
+    feature.rect(5, 1, 10, 3, "#8e4630")
+    feature.rect(4, 1, 11, 1, "#c67350")
+    feature.rect(3, 7, 12, 7, "#f2e6c8")
+    feature.rect(5, 13, 10, 14, "#7c3c28")
+    mire = Pixels(16, 16)  # paddy mud
+    mire.fill("#5a3a22")
+    mire.rect(0, 0, 15, 0, "#4a2e1a")
+    for x, y in ((3, 4), (10, 10), (12, 4)):
+        mire.rect(x, y, x + 1, y, "#8a6a42")
+    mire.rect(6, 7, 6, 9, "#5cc24a")
+    mire.rect(8, 6, 8, 9, "#5cc24a")
+    return low, feature.outlined(), mire
+
+
+def india_obstacles():
+    low = Pixels(16, 16)  # a whitewashed tulsi planter
+    low.rect(2, 8, 13, 14, "#f2eee6")
+    low.rect(2, 8, 13, 8, "#ffffff")
+    low.rect(2, 11, 13, 11, "#c8323a")
+    low.ellipse(7.5, 5, 4, 3, "#3f9e3a")
+    low.rect(7, 2, 8, 7, "#2f7a2a")
+    feature = Pixels(16, 16)  # a brass kalash pot, which breaks
+    feature.ellipse(7.5, 9, 6, 5, "#e8b24e")
+    feature.ellipse(5.5, 8, 2, 2, "#ffe08a")
+    feature.rect(5, 2, 10, 4, "#c8902e")
+    feature.rect(4, 2, 11, 2, "#ffe08a")
+    feature.rect(3, 10, 12, 10, "#c8323a")
+    mire = Pixels(16, 16)  # a shallow water channel
+    mire.fill("#3a7ab8")
+    mire.rect(0, 0, 15, 0, "#2c6298")
+    for x, y in ((3, 5), (10, 10)):
+        mire.rect(x, y, x + 2, y, "#8cc4f0")
+    mire.ellipse(11, 4, 2, 1, "#ff9ab8")
+    return low.outlined(), feature.outlined(), mire
+
+
+def arabia_obstacles():
+    low = Pixels(16, 16)  # a low divan cushion
+    low.rect(0, 7, 15, 13, "#6a3a8e")
+    low.rect(0, 7, 15, 8, "#8e5ab8")
+    low.rect(0, 13, 15, 13, "#e8b24e")
+    for x in (3, 8, 13):
+        low.set(x, 10, "#e8b24e")
+    feature = Pixels(16, 16)  # a jar of lamp oil, which goes up in flames
+    feature.ellipse(7.5, 9, 6, 5, "#2a5aa8")
+    feature.ellipse(5.5, 8, 2, 2, "#5a8ad8")
+    feature.rect(6, 2, 9, 4, "#1f4280")
+    feature.rect(3, 10, 12, 10, "#e8b24e")
+    feature.rect(7, 0, 8, 1, "#ff9a2a")
+    feature.set(7, 0, "#ffe066")
+    return low.outlined(), feature.outlined(), None
+
+
+def russia_obstacles():
+    low = low_fence("#6e4628", "#8e5a30", "#f4f8ff")  # a log fence with snow on the posts
+    feature = Pixels(16, 16)  # a block of river ice, which breaks
+    feature.rect(2, 2, 13, 14, "#9fe3ff")
+    feature.rect(2, 2, 13, 3, "#e6f8ff")
+    feature.rect(11, 4, 13, 14, "#6cc0e8")
+    feature.rect(4, 5, 5, 9, "#ffffff")
+    feature.rect(7, 10, 9, 10, "#e6f8ff")
+    mire = Pixels(16, 16)  # a snowdrift
+    mire.fill("#eef4ff")
+    mire.rect(0, 12, 15, 15, "#c9d8ee")
+    mire.rect(0, 0, 15, 1, "#ffffff")
+    for x, y in ((3, 6), (11, 8)):
+        mire.rect(x, y, x + 2, y, "#d6e2f4")
+    return low, feature.outlined(), mire
+
+
+def make_obstacles():
+    makers = {
+        "china": china_obstacles, "vegas": vegas_obstacles, "japan": japan_obstacles, "malaysia": malaysia_obstacles,
+        "india": india_obstacles, "arabia": arabia_obstacles, "russia": russia_obstacles,
+    }
+    for region, maker in makers.items():
+        low, feature, mire = maker()
+        save(f"room/{region}_low", low)
+        save(f"room/{region}_feature", feature)
+        if mire is not None:
+            save(f"room/{region}_mire", mire)
+
+
 # --- Dice and interface ----------------------------------------------------------------------
 
 PIPS = {
@@ -1876,6 +2037,7 @@ if __name__ == "__main__":
     make_players()
     make_enemies()
     make_rooms()
+    make_obstacles()
     make_dice()
     make_icons()
     make_scenes()

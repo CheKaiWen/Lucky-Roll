@@ -131,6 +131,16 @@ namespace LuckyNumber
         /// <summary>A horizontal position, swapped to the other side for right-to-left reading.</summary>
         static float Side(float x) => Mirrored ? -x : x;
 
+        const float HandX = 360f;
+        const float HandStep = 52f;
+        const float HandY = -286f;
+        const float HandLift = 6f;
+        const float HandDieSize = 40f;
+        const float HandFrameSize = 48f;
+        const float PreviewPulseSpeed = 8f;
+        const float PreviewLight = 0.55f;
+        static readonly Color HandResting = new Color(1f, 1f, 1f, 0.55f);
+        static readonly Color PreviewBust = new Color(1f, 0.25f, 0.3f);
         static readonly Color CellNormal = new Color(0.16f, 0.15f, 0.22f, 0.9f);
         static readonly Color FlashGold = new Color(1f, 0.82f, 0.25f, 0f);
         static readonly Color Shade = new Color(0.05f, 0.04f, 0.09f, 0.86f);
@@ -186,6 +196,8 @@ namespace LuckyNumber
         int focusedChoice;
         int gridColumns;
         int targetNumber;
+        readonly Image[] handDice = new Image[LuckMeter.HandSize];
+        Image handFrame;
         int stayOpenChoice = NoChoice;
         bool zoomIntoCards;
 
@@ -235,6 +247,7 @@ namespace LuckyNumber
             lessonText = AddText(battleHud, new Vector2(0f, LessonY), new Vector2(1100f, 40f), StatusFontSize);
             lessonText.color = ArenaGame.Gold;
             BuildBadge();
+            BuildHand();
             scoreBack = AddImage(battleHud, new Vector2(ScoreX, StatusLineY), new Vector2(ScoreWidth, StatusHeight), Shade);
             scoreBack.enabled = false;
             scoreText = AddText(battleHud, new Vector2(ScoreX, StatusLineY), new Vector2(ScoreWidth, StatusHeight), StatusFontSize);
@@ -273,6 +286,26 @@ namespace LuckyNumber
                 AddText(cells[i].transform, Vector2.zero, new Vector2(size, size), fontSize).text = (i + 1).ToString();
                 trackObjects.Add(cells[i].gameObject);
             }
+        }
+
+        /// <summary>The three dice in hand, face up, with a frame round the one the next throw uses.</summary>
+        void BuildHand()
+        {
+            handFrame = AddImage(battleHud, Vector2.zero, Vector2.one * HandFrameSize, ArenaGame.Gold);
+            for (int i = 0; i < handDice.Length; i++)
+                handDice[i] = AddImage(battleHud, new Vector2(Side(HandX + HandStep * i), HandY), Vector2.one * HandDieSize, Color.white);
+        }
+
+        void UpdateHand()
+        {
+            for (int i = 0; i < handDice.Length; i++)
+            {
+                bool chosen = i == meter.Selected;
+                handDice[i].sprite = Art.Get("ui/die_" + meter.HandFace(i));
+                handDice[i].color = chosen ? Color.white : HandResting;
+                handDice[i].rectTransform.anchoredPosition = new Vector2(Side(HandX + HandStep * i), HandY + (chosen ? HandLift : 0f));
+            }
+            handFrame.rectTransform.anchoredPosition = handDice[meter.Selected].rectTransform.anchoredPosition;
         }
 
         /// <summary>The signature move: a big picture in a ring that fills as it charges.</summary>
@@ -905,12 +938,19 @@ namespace LuckyNumber
 
         void Update()
         {
+            // Where the chosen die would take the total, pulsing, so each throw can be planned.
+            int preview = meter.Total + meter.SelectedFace;
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * PreviewPulseSpeed);
             for (int i = 0; i < cells.Length; i++)
             {
                 int number = i + 1;
                 Color color = number == targetNumber ? TargetCell : ArenaGame.FortuneColor(meter.Rules.Judge(number), CellNormal);
-                cells[i].color = number == meter.Total ? Color.Lerp(color, Color.white, 0.65f) : color;
+                if (number == meter.Total) color = Color.Lerp(color, Color.white, 0.65f);
+                else if (number == preview) color = Color.Lerp(color, Color.white, PreviewLight * pulse);
+                if (preview > cells.Length && i == cells.Length - 1) color = Color.Lerp(color, PreviewBust, pulse);
+                cells[i].color = color;
             }
+            if (battleHud.gameObject.activeSelf) UpdateHand();
 
             Color flashColor = flash.color;
             flashColor.a = Mathf.Max(0f, flashColor.a - FlashFadePerSecond * Time.unscaledDeltaTime);

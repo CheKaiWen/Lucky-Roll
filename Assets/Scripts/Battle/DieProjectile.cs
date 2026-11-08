@@ -10,6 +10,7 @@ namespace LuckyNumber
         const float SpinDegreesPerSecond = 900f;
         const float CatchDistance = 1f;
         const int EveryEnemy = 99;
+        const float BounceFlightSeconds = 0.3f;
 
         PlayerController thrower;
         Rigidbody2D body;
@@ -102,6 +103,17 @@ namespace LuckyNumber
         {
             if (spent) return;
 
+            var obstacle = other.GetComponent<Obstacle>();
+            if (obstacle != null)
+            {
+                if (returning || obstacle.LetsDiceThrough) return;
+
+                obstacle.Strike(thrower.Game);
+                if (obstacle.Bounces) BounceOff(other.transform.position);
+                else EndFlight();
+                return;
+            }
+
             var prop = other.GetComponent<RoomProp>();
             if (prop != null)
             {
@@ -134,6 +146,16 @@ namespace LuckyNumber
             {
                 EndFlight();
             }
+        }
+
+        /// <summary>Turns the die aside along the face it struck, and gives it a little more flight.</summary>
+        void BounceOff(Vector2 bumper)
+        {
+            Vector2 away = (Vector2)transform.position - bumper;
+            Vector2 normal = Mathf.Abs(away.x) > Mathf.Abs(away.y) ? new Vector2(Mathf.Sign(away.x), 0f) : new Vector2(0f, Mathf.Sign(away.y));
+            direction = Vector2.Reflect(direction, normal);
+            body.linearVelocity = direction * Speed;
+            expiresAt = Mathf.Max(expiresAt, Time.time + BounceFlightSeconds);
         }
 
         void Miss()

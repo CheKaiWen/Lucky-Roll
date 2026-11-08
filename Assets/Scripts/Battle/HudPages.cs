@@ -91,7 +91,9 @@ namespace LuckyNumber
             string[] parts = Loc.T("page.rules").Split(new[] { ParagraphBreak }, StringSplitOptions.RemoveEmptyEntries);
 
             AddSection(Loc.T("rules.basics"));
-            AddBasics(parts[0].Split(LineBreak));
+            var basics = new System.Collections.Generic.List<string>(parts[0].Split(LineBreak));
+            basics.Insert(1, Loc.T("rules.hand"));
+            AddBasics(basics.ToArray());
             AddSection(Loc.T("rules.fortune"));
             AddFortuneCards(parts[1].Split(LineBreak));
             AddSection(Loc.T("rules.run"));
@@ -205,7 +207,7 @@ namespace LuckyNumber
 
         void AddBasics(string[] lines)
         {
-            string[] icons = { ":die:", ":blast:", ":sig_traveller:" };
+            string[] icons = { ":die:", ":reroll:", ":blast:", ":sig_traveller:" };
             float iconX = (BasicsIconWidth - StoryWidth) / 2f;
             float textWidth = StoryWidth - BasicsIconWidth;
 

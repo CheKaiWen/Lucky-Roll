@@ -63,7 +63,7 @@ namespace LuckyNumber
         /// <summary>Throws a die, returning the one that holds up the next throw.</summary>
         public virtual DieProjectile Throw(Vector2 start, Vector2 aim)
         {
-            return DieProjectile.Spawn(player, start, aim, player.Meter.RollFace(), player.Stats.dieRange);
+            return DieProjectile.Spawn(player, start, aim, player.Meter.TakeDie(), player.Stats.dieRange);
         }
 
         /// <summary>A scoring die hit an enemy.</summary>
@@ -91,6 +91,7 @@ namespace LuckyNumber
             game.ShowRing(center, PopColor, radius);
             foreach (var enemy in game.EnemiesWithin(center, radius))
                 enemy.TakeDamage(damage, ((Vector2)enemy.transform.position - center).normalized);
+            game.BreakObstacles(center, radius);
         }
 
         /// <summary>A die that deals damage but adds nothing to the total.</summary>
@@ -198,7 +199,8 @@ namespace LuckyNumber
 
         public override DieProjectile Throw(Vector2 start, Vector2 aim)
         {
-            DieProjectile.Spawn(player, start, Rotate(aim, SpreadDegrees), player.Meter.RollFace(), player.Stats.dieRange);
+            // The chosen die, and a second straight from the bag.
+            DieProjectile.Spawn(player, start, Rotate(aim, SpreadDegrees), player.Meter.TakeDie(), player.Stats.dieRange);
             return DieProjectile.Spawn(player, start, Rotate(aim, -SpreadDegrees), player.Meter.RollFace(), player.Stats.dieRange);
         }
 

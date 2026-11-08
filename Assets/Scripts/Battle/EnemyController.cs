@@ -335,7 +335,7 @@ namespace LuckyNumber
             }
 
             if (game.Ended || IsStunned) body.linearVelocity = Vector2.zero;
-            else body.linearVelocity = boss != null ? boss.Velocity : DesiredVelocity();
+            else body.linearVelocity = (boss != null ? boss.Velocity : DesiredVelocity()) * game.GroundSpeedAt(transform.position);
         }
 
         Vector2 DesiredVelocity()
