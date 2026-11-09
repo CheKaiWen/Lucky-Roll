@@ -14,6 +14,8 @@ namespace LuckyNumber
     {
         const float ReferenceWidth = 1280f;
         const float ReferenceHeight = 720f;
+        const float CornerShare = 0.03f;
+        const float MinimumScale = 0.1f;
         const float CellSize = 36f;
         const float CellSpacing = 3f;
         const float TrackY = -336f;
@@ -159,6 +161,7 @@ namespace LuckyNumber
         readonly Image[] hearts = new Image[MaxHearts];
 
         Transform root;
+        CanvasScaler scaler;
         Transform battleHud;
         LuckMeter meter;
         Image[] cells = new Image[0];
@@ -211,10 +214,9 @@ namespace LuckyNumber
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.pixelPerfect = true;
 
-            var scaler = canvasObject.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(ReferenceWidth, ReferenceHeight);
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler = canvasObject.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            FitToScreen();
 
             var eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             eventSystem.transform.SetParent(transform, false);
@@ -225,10 +227,11 @@ namespace LuckyNumber
 
             battleHud = new GameObject("Battle HUD", typeof(RectTransform)).transform;
             Place((RectTransform)battleHud, root, Vector2.zero, Vector2.zero);
+            StretchAcross((RectTransform)battleHud);
 
             // Keeps the text readable over a busy painted backdrop.
-            AddImage(battleHud, new Vector2(0f, (ReferenceHeight - TopStripHeight) / 2f), new Vector2(ReferenceWidth, TopStripHeight), StripColor);
-            AddImage(battleHud, new Vector2(0f, (BottomStripHeight - ReferenceHeight) / 2f), new Vector2(ReferenceWidth, BottomStripHeight), StripColor);
+            AddStrip(new Vector2(0f, (ReferenceHeight - TopStripHeight) / 2f), TopStripHeight);
+            AddStrip(new Vector2(0f, (BottomStripHeight - ReferenceHeight) / 2f), BottomStripHeight);
 
             for (int i = 0; i < MaxHearts; i++)
             {
@@ -287,6 +290,55 @@ namespace LuckyNumber
                 AddText(cells[i].transform, Vector2.zero, new Vector2(size, size), fontSize).text = (i + 1).ToString();
                 trackObjects.Add(cells[i].gameObject);
             }
+        }
+
+        /// <summary>
+        /// Scales the whole 1280 by 720 layout so it fits inside the part of the screen that is safe to
+        /// draw on: clear of notches, punch-hole cameras and the home bar, which Screen.safeArea reports,
+        /// and on phones a little in from the rounded corners too. The space is kept even on both sides,
+        /// so everything placed from the middle stays inside however lopsided the screen is.
+        /// </summary>
+        void FitToScreen()
+        {
+            if (scaler == null || Screen.width <= 0 || Screen.height <= 0) return;
+
+            Rect safe = SafeAreaOverride ?? Screen.safeArea;
+            bool phone = Application.isMobilePlatform || Touch.Active;
+            float scale = FitScale(Screen.width, Screen.height, safe, phone ? CornerShare : 0f);
+            if (!Mathf.Approximately(scaler.scaleFactor, scale)) scaler.scaleFactor = scale;
+        }
+
+        /// <summary>Set by tests to stand in for a phone's safe area.</summary>
+        public static Rect? SafeAreaOverride { get; set; }
+
+        /// <summary>The largest scale at which the layout fits inside the safe area, kept centred on the screen.</summary>
+        /// <param name="cornerShare">A margin for rounded corners, as a share of the screen's shorter side.</param>
+        public static float FitScale(float width, float height, Rect safe, float cornerShare)
+        {
+            float corner = cornerShare * Mathf.Min(width, height);
+            float sides = Mathf.Max(corner, Mathf.Max(safe.xMin, width - safe.xMax));
+            float ends = Mathf.Max(corner, Mathf.Max(safe.yMin, height - safe.yMax));
+            float scale = Mathf.Min((width - sides * 2f) / ReferenceWidth, (height - ends * 2f) / ReferenceHeight);
+            return Mathf.Max(scale, MinimumScale);
+        }
+
+        /// <summary>A dark band across the whole width of the screen, however wide it is.</summary>
+        void AddStrip(Vector2 position, float height)
+        {
+            Image strip = AddImage(battleHud, position, new Vector2(0f, height), StripColor);
+            strip.name = "Strip";
+            strip.rectTransform.anchorMin = new Vector2(0f, 0.5f);
+            strip.rectTransform.anchorMax = new Vector2(1f, 0.5f);
+            strip.rectTransform.sizeDelta = new Vector2(0f, height);
+            strip.rectTransform.anchoredPosition = position;
+        }
+
+        static void StretchAcross(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
         }
 
         /// <summary>The three dice in hand, face up, with a frame round the one the next throw uses.</summary>
@@ -940,6 +992,7 @@ namespace LuckyNumber
 
         void Update()
         {
+            FitToScreen();
             // Where the chosen die would take the total, pulsing, so each throw can be planned.
             int preview = meter.Total + meter.SelectedFace;
             float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * PreviewPulseSpeed);
