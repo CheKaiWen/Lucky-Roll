@@ -198,6 +198,16 @@ Codex 如果要替换 PV 的画面或配乐,改 `Tools/PV/` 前请先在协作�
 - 网页模板改用 `visualViewport` 的实际可见尺寸,不再用 100vh,因为手机浏览器的 100vh 包括地址栏后面那一截。模板还读取 CSS `env(safe-area-inset-*)`,配合 `viewport-fit=cover`,把画面放在安全区内的最大 16:9 区域。WebGL 里的 `Screen.safeArea` 不包含刘海信息,所以网页这一层是必须的。
 - 验证:新测试 `AM_InterfaceFitsPhoneScreens` 按 iPhone、安卓宽屏、小屏和 4:3 平板四种尺寸验算缩放,并模拟一个带刘海和手势条的屏幕,检查主菜单、选关、故事页和战斗画面(含触控按钮)的每个元素都在安全区内。其余测试全部通过,包括中国和马来西亚全流程。真手机和 Device Simulator 都没有实测;网页模板的改动没有在构建中跑过。
 
+## 网页存档跨上传保留(2026-11-09)
+
+- 原因:Unity 网页版的 PlayerPrefs 存在浏览器 IndexedDB 的 `/idbfs/<哈希>/PlayerPrefs`,哈希是页面所在目录网址的 MD5(本地实测 `http://localhost:8093` 对上了)。itch 每次上传换一个编号(线上是 `html-classic.itch.zone/html/20387254/4th/`),所以每次更新玩家都像新玩家。
+- 新的 `SaveStore.cs` 接管了 `GameSettings`、`MetaProgress`、`SaveGame` 里全部的 PlayerPrefs 读写。网页版把进度写进浏览器 localStorage,名字固定为 `LuckyRoll.Store/<原来的键>`,不随网址变化;同时照旧写 PlayerPrefs 作为第二份。编辑器、其他平台、浏览器禁止存储时,仍然只用 PlayerPrefs。JS 部分在 `Assets/Plugins/WebGL/LuckyStorage.jslib`。
+- 旧存档搬家:新版本第一次运行时,读取 `/idbfs` 下每个旧上传留下的 PlayerPrefs 文件(Unity 启动时会把整个 IndexedDB 载入内存),只取含 `LuckyRoll.` 键的文件,合并后写进 localStorage 并打上 `LuckyRoll.Store/gathered` 标记,以后不再重复。合并规则:数字(碎片、天赋、通关、无尽纪录)取各份里最好的;语言取最近一份;未打完的跑局只取最近一份,避免已结束的旧跑局复活。流派解锁跟着通关记录走,所以也保留。
+- PlayerPrefs 文件格式是从 11-07 旧构建在浏览器里实际存下的 265 字节读出来的:`UnityPrf` 加 8 字节头,每条是键长度、键、类型标记(FE 整数,80 加 4 字节长度的字符串,小于 80 是短字符串长度,FD 推测是浮点数),然后是值。遇到不认识的内容就安静停下。
+- 用户的构建方式:用户用 Build Profiles 构建(Brotli、无解压兜底、Unity 默认网页、产品名仍是 Space Bar Pirates),不是 Tools 菜单。实测线上 4th 构建在 itch 上能正常加载,所以 Brotli 没问题。新加 `Assets/Editor/WebPageCheck.cs`:任何方式构建网页版都会自动改用 LuckyRoll 网页模板(手机适配、安全区、横屏提示都在模板里),模板标题固定为 Lucky Roll。没有改产品名,因为编辑器里的 PlayerPrefs 位置跟产品名挂钩,改了会让用户在编辑器里的测试进度消失。
+- 验证:新测试 `AN_ProgressSurvivesNewUploads` 用那份真实旧存档验证读取,再模拟两个旧上传加一个别的游戏的存档,检查合并结果、之后的读写、下一次上传时进度仍在,以及浏览器拒绝存储时退回 PlayerPrefs。真实构建也测过:在工作区副本里用用户的项目设置(默认模板)做了一次网页构建,构建钩子把模板换成了 LuckyRoll。同一份构建放在本地两个不同网址下模拟两次上传。第一个网址读到了 11-07 旧构建留下的存档(语言和未打完的跑局),控制台显示 `kept 2 values from 1 earlier copies`,菜单以淡米尔语打开并有“继续”;在游戏里改语言会写进 localStorage。第二个网址直接读 localStorage,没有重新收集(标记时间没变)。测试文件已删除。没有测:真的上传到 itch,以及天赋、碎片、通关在真实构建里的读写(单元测试覆盖,走的是同一条路径)。
+- 已知限制:Safari 对第三方框架里的存储有 7 天不访问就清除的规则,localStorage 和 IndexedDB 都受影响,这个没法从游戏里解决。玩家清除浏览器数据、换浏览器或换设备也会丢进度。
+
 ## 验证(2026-11-07)
 
 最终代码(含故事页、菜单三页和强化特效)在隔离副本中通过全部 37 组 PlayMode 测试,分两轮跑完,中间游戏代码没有变。其中一次 `A_MenusAndLanguage` 失败是测试过时:设置按钮在提交 0f27508 里改成了“语言”,测试还在找旧文字,改测试后通过。机器人完整打通全部 7 关,每关都是 9 个房间,每关的音乐都是战斗曲、Boss 曲、胜利曲,换房间不重播。机器人每帧回满血,所以这只证明流程走得通,不代表数值平衡。

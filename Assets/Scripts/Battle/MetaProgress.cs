@@ -25,7 +25,7 @@ namespace LuckyNumber
 
         public string Name => Loc.T($"talent.{Id}.name");
         public string Description => Loc.T($"talent.{Id}.desc");
-        public int Level => PlayerPrefs.GetInt(MetaProgress.TalentKey + Id, 0);
+        public int Level => SaveStore.GetInt(MetaProgress.TalentKey + Id, 0);
         public bool IsMaxed => Level >= MaxLevel;
         public int NextCost => BaseCost * (Level + 1);
 
@@ -74,13 +74,13 @@ namespace LuckyNumber
             LastStand, ShardHoard, BigBang, HeadStart,
         };
 
-        public static int Shards => PlayerPrefs.GetInt(ShardKey, 0);
+        public static int Shards => SaveStore.GetInt(ShardKey, 0);
         public static int LevelsLearned => All.Sum(talent => talent.Level);
 
         public static void AddShards(int amount)
         {
-            PlayerPrefs.SetInt(ShardKey, Shards + amount);
-            PlayerPrefs.Save();
+            SaveStore.SetInt(ShardKey, Shards + amount);
+            SaveStore.Save();
         }
 
         /// <summary>Buys the next level of a talent, if it is open and can be afforded.</summary>
@@ -88,9 +88,9 @@ namespace LuckyNumber
         {
             if (talent.IsMaxed || !talent.IsOpen || Shards < talent.NextCost) return false;
 
-            PlayerPrefs.SetInt(ShardKey, Shards - talent.NextCost);
-            PlayerPrefs.SetInt(TalentKey + talent.Id, talent.Level + 1);
-            PlayerPrefs.Save();
+            SaveStore.SetInt(ShardKey, Shards - talent.NextCost);
+            SaveStore.SetInt(TalentKey + talent.Id, talent.Level + 1);
+            SaveStore.Save();
             return true;
         }
     }

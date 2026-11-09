@@ -18,11 +18,11 @@ namespace LuckyNumber
 
         public static Language Language
         {
-            get => (Language)PlayerPrefs.GetInt(LanguageKey, (int)Language.English);
+            get => (Language)SaveStore.GetInt(LanguageKey, (int)Language.English);
             set
             {
-                PlayerPrefs.SetInt(LanguageKey, (int)value);
-                PlayerPrefs.Save();
+                SaveStore.SetInt(LanguageKey, (int)value);
+                SaveStore.Save();
             }
         }
 
